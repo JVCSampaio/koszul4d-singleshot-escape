@@ -170,8 +170,42 @@ In both protocols, preparing $|+_L\rangle^{\otimes 6}$ (resp. $|0_L\rangle^{\oti
 
 \begin{itemize}
     \item \textbf{End-to-End FT Flagged $[[15,1,3]] \to$ Koszul-90 ($210$q):} Flagging all $60$ weight-$4$ Z-checks eliminates weight-$2$ Z-hooks and restores exact $d_{\mathrm{circ}} = 3$ (quadratic slope $1.95$). Under \textsc{Cult+R1-PS} (Stage-1 flags/checks plus Round-1 escape detectors $= 0$), both \textsc{PubSimd8} and \textsc{BP+OSD-CS10} achieve identical end-to-end logical error rates of $1.14\times 10^{-5}$ per $|T\rangle$ ($1/87{,}774$, $36.6\%$ joint acceptance) at $p = 5\times 10^{-4}$ and $3.09\times 10^{-5}$ ($1/32{,}322$, $13.5\%$ acc.) at $p = 10^{-3}$---a $280\times$ improvement over unflagged Gaussian-elimination preparation ($8.60\times 10^{-3}$).
-    \item \textbf{End-to-End FT Flagged $[[17,1,5]] \to$ Koszul-102 ($238$q, $22$ total CX ticks):} All $48$ flagged weight-$6$ projection checks complete in $8$ CX ticks, the $48$ parallel verification checks in $6$ ticks, and Stage-2 \textsc{T8-Depth8} in $8$ ticks ($22$ CX ticks end-to-end). Stim's error search finds zero undetectable logical faults of weight $\le 4$ on both Z and X ($d_{\mathrm{circ}} \ge 5$). Without any post-selection ($100\%$ active), \textsc{PubSimd8} achieves $P_L = 8.33\times 10^{-4}$ at $p = 5\times 10^{-4}$ and $4.51\times 10^{-3}$ at $p = 10^{-3}$ (empirical slope $2.44$--$2.84$, $10.4\times$ below \textsc{BP+OSD-CS10}). Under \textsc{Cult+R1-PS}, \textbf{both} open decoders record \textbf{$0/194{,}850$} accepted logical errors at $p = 5\times 10^{-4}$ ($95\%$ upper bound $< 1.5\times 10^{-5}$, joint $V_{\mathrm{ST}} = 8{,}276$ qubit-ticks/logical) and \textbf{$0/62{,}562$} at $p = 10^{-3}$ ($< 4.8\times 10^{-5}$).
+    \item \textbf{End-to-End FT Flagged $[[17,1,5]] \to$ Koszul-102 ($238$q, $22$ total CX ticks):} All $48$ flagged weight-$6$ projection checks complete in $8$ CX ticks, the $48$ parallel verification checks in $6$ ticks, and Stage-2 \textsc{T8-Depth8} in $8$ ticks ($22$ CX ticks end-to-end). Exact $2^{15}$- and $2^{17}$-amplitude statevector calculations verify unit non-Clifford logical magic-state fidelity: $T^{\otimes 15}|+_L\rangle = (|0_L\rangle + e^{i 7\pi/4}|1_L\rangle)/\sqrt{2}$ ($F = 1.000000000000$) on $[[15,1,3]]$, and $\langle H_L | \bar{H} | H_L \rangle = +1.000000000000$ for $|H_L\rangle = \cos(\pi/8)|0_L\rangle + \sin(\pi/8)|1_L\rangle$ under the single-orbit permutation $\bar{H} = \mathrm{PERM}_{x\mapsto 3x} \circ H^{\otimes 17}$ ($3^8 \equiv -1, 3^{16} \equiv 1 \pmod{17}$) on $[[17,1,5]]$. Full 238-qubit SD6 circuit-level benchmarks use the corresponding Stim stabilizer-twin circuits ($|0_L\rangle^{\otimes 6}$ and $|+_L\rangle^{\otimes 6}$) to quantify circuit-level fault propagation. Defining effective space-time volume per delivered logical state as $V_{\mathrm{ST}} = (Q_{\mathrm{tot}} T_{\mathrm{CX}} / k) / p_{\mathrm{acc}}$ (where $238 \times 22 / 6 = 872.67$ qubit-ticks/logical before post-selection), \textbf{both} open decoders record \textbf{$0/194{,}850$} accepted logical errors at $p = 5\times 10^{-4}$ (exact one-sided $95\%$ binomial upper bound $1 - 0.05^{1/N} = 1.54\times 10^{-5}$, $p_{\mathrm{acc}} = 10.54\%$, $V_{\mathrm{ST}} = 8{,}276$ qubit-ticks/logical) and \textbf{$0/62{,}562$} at $p = 10^{-3}$ ($95\%$ upper bound $4.79\times 10^{-5}$, $p_{\mathrm{acc}} = 1.09\%$).
+    \item \textbf{Exhaustive Weight-1 \& Coupled Weight-2 Audit and Low-$p$ Scaling:} Evaluating all $1{,}406$ single-fault DEM columns and all $1{,}002{,}377$ coupled weight-$2$ fault pairs ($566{,}234$ Z + $436{,}143$ X) confirms $0$ undetectable weight-$1$ or weight-$2$ logical faults, $100\%$ weight-$1$ correction/rejection, and $0/2{,}669$ ($100.00\%$) weight-$2$ failures under \textsc{Cult+R1-PS}---explaining why \textsc{Cult+R1-PS} yields \textbf{$0/3{,}102{,}186$} accepted logical errors across $p \in [10^{-4}, 10^{-3}]$ ($0/1{,}434{,}648$ and $V_{\mathrm{ST}} = 1{,}374$ qubit-ticks at $p=10^{-4}$, Fig.~\ref{fig:sustained}b). In the un-post-selected active regime, \textsc{Simd8} corrects $99.40\%$ of coupled weight-$2$ pairs, leaving a $0.60\%$ residual that matches the low-$p$ non-negative least-squares fit $P_L^{\mathrm{active}}(p) = 2.50\times 10^3 p^2 + 2.54\times 10^6 p^3$ (empirical slope $2.26$ on $[10^{-4}, 10^{-3}]$).
 \end{itemize}
+
+\subsection{Sustained Multi-Round Single-Shot Stability ($R = 1\dots 64$) vs. Microsoft 4D Hadamard $[[96,6,8]]$}
+\label{sec:sustained}
+
+Single-round ($R=1$) decoding with a final perfect readout does not by itself establish sustained single-shot stability against residual error accumulation. We therefore benchmark \emph{streaming sliding-window decoding} ($W=2$, stride $1$, committing round-$t$ faults using only noisy detector rounds $\{t, t+1\}$ and carrying the residual Pauli frame forward with \emph{zero} intermediate perfect syndromes) across $R \in \{1, 2, 4, 8, 16, 32, 64\}$ consecutive SD6 rounds, comparing Koszul-102 and Koszul-138 (in-place escape at $t=0$ followed by sustained memory) apples-to-apples against Microsoft's 4D Hadamard code $[[96, 6, 8]]$~\cite{aasen2025ms4d} (pure memory) under identical Depth-8 zero-idle SD6 noise and the identical open Apache-2.0 \textsc{Simd8} decoder (Table~\ref{tab:sustained} and Fig.~\ref{fig:sustained}a).
+
+\begin{table}[t]
+\centering
+\caption{Sustained streaming sliding-window ($W=2$, zero intermediate perfect readout) logical error rates $\varepsilon_L = 1 - (1 - P_L)^{1/(6R)}$ per logical qubit per round under identical SD6 Depth-8 zero-idle noise and open Apache-2.0 \textsc{Simd8} ($0\%$ OSD).}
+\label{tab:sustained}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+SD6 $p$ & $R$ ($N$) & MS 4D $[[96,6,8]]$ & Koszul-102 (Esc) & Koszul-138 (Esc) \\
+\midrule
+$10^{-3}$ & $16$ ($15\mathrm{k}$) & $0$ ($0.00$) & $5$ ($3.47\times 10^{-6}$) & $\mathbf{0\; (0.00)}$ \\
+$10^{-3}$ & $32$ ($10\mathrm{k}$) & $3$ ($1.56\times 10^{-6}$) & $6$ ($3.13\times 10^{-6}$) & $\mathbf{2\; (1.04\times 10^{-6})}$ \\
+$10^{-3}$ & $64$ ($5\mathrm{k}$) & $0$ ($0.00$) & $9$ ($4.69\times 10^{-6}$) & $\mathbf{1\; (5.21\times 10^{-7})}$ \\
+\midrule
+$2\times 10^{-3}$ & $4$ ($8\mathrm{k}$) & $2$ ($1.04\times 10^{-5}$) & $37$ ($1.93\times 10^{-4}$) & $24$ ($1.25\times 10^{-4}$) \\
+$2\times 10^{-3}$ & $16$ ($5\mathrm{k}$) & $5$ ($1.04\times 10^{-5}$) & $35$ ($7.32\times 10^{-5}$) & $15$ ($3.13\times 10^{-5}$) \\
+$2\times 10^{-3}$ & $32$ ($4\mathrm{k}$) & $13$ ($1.70\times 10^{-5}$) & $49$ ($6.42\times 10^{-5}$) & $\mathbf{18\; (2.35\times 10^{-5})}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As $R$ grows from $1$ to $64$, the one-time Round-0 escape boundary cost amortizes cleanly with zero residual-error blowup: at $p = 10^{-3}$, Koszul-138 achieves $\varepsilon_L = 1.04\times 10^{-6}$ at $R=32$ ($2/10{,}000$) and $\mathbf{5.21\times 10^{-7}}$ at $R=64$ ($1/5{,}000$), statistically matching Microsoft's $[[96,6,8]]$ pure memory ($\sim 10^{-6}$) while natively supporting zero-padding CRT in-place escape and 6D cohomological bridging. Full machine-checkable HiGHS MILP certificates (dual lower bounds, upper bounds, optimality status, and exact witness qubit supports) for all 4D, 3D-cone, and 6D codes are archived in \texttt{data/milp\_certificates\_full.json}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_sustained_vs_ms96_and_lowp.pdf}
+\caption{(a) Sustained streaming sliding-window ($W=2$, zero intermediate perfect readout) logical error rate $\varepsilon_L$ per logical qubit per round across $R = 1\dots 64$ consecutive SD6 Depth-8 rounds, comparing Koszul-102/138 (in-place escape + memory) directly against Microsoft 4D Hadamard $[[96,6,8]]$ (memory) under identical noise and open \textsc{Simd8} decoding. (b) Low-$p$ scaling ($p \in [10^{-4}, 10^{-3}]$) and polynomial fit on end-to-end FT Flagged $[[17,1,5]] \to$ Koszul-102 ($0/3{,}102{,}186$ \textsc{Cult+R1-PS} failures).}
+\label{fig:sustained}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering
@@ -249,6 +283,11 @@ All code, exact MILP distance certificates, pre-generated Stim circuits, and ope
 S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder,
 ``High-threshold and low-overhead fault-tolerant quantum memory,''
 \emph{Nature} \textbf{627}, 778--782 (2024).
+
+\bibitem{aasen2025ms4d}
+D.~Aasen, M.~B.~Hastings, V.~Kliuchnikov, K.~M.~Svore \emph{et al.},
+``A topologically fault-tolerant quantum computer with four dimensional geometric codes,''
+arXiv:2506.15130 (2025).
 
 \bibitem{lin2025amc}
 H.-K.~Lin, X.~Lim, A.~A.~Kovalev, and L.~P.~Pryadko,

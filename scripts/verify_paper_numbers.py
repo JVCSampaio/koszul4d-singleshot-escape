@@ -67,7 +67,26 @@ def main():
     inv460 = s2b[1]["slice_4d_to_6d_bridges"]["c3=|0>, c1=|+>"]
     assert inv460["d_switch_X"] == 3 and inv460["d_switch_X_exact"] and inv460["d_switch_Z"] == 3 and inv460["d_switch_Z_exact"]
 
-    print("[PASS] ALL 100% OF PAPER & README NUMBERS MATCH RAW OPEN JSON DATASETS EXACTLY!")
+    # 7. v0.2.0 Sustained Streaming W=2 (R=1..64) vs MS [[96,6,8]], Exact Statevectors, Wt-1/2, Full MILP Certs
+    v02 = json.loads((DATA / "v02_sota_4d_upgrades.json").read_text(encoding="utf-8"))
+    certs = json.loads((DATA / "milp_certificates_full.json").read_text(encoding="utf-8"))
+    s_map = {(r["p"], r["R"]): r["codes"] for r in v02["part1_sustained_w2_vs_ms96"]}
+    assert s_map[(1e-3, 32)]["Koszul-138-Escape"]["fails"] == 2
+    assert s_map[(1e-3, 32)]["MS-Hadamard-96"]["fails"] == 3
+    assert s_map[(1e-3, 64)]["Koszul-138-Escape"]["fails"] == 1
+    assert abs(v02["part2_exact_nonclifford_statevector"]["tetra15_T_statevector"]["fidelity"] - 1.0) < 1e-12
+    assert abs(v02["part2_exact_nonclifford_statevector"]["qr17_foldH_statevector"]["magic_H_expectation"] - 1.0) < 1e-12
+    for b in ("Z", "X"):
+        w = v02["part3_qr17_wt1_wt2_audit"][b]
+        assert w["wt1_active_fails"] == 0 and w["wt1_ps_fails"] == 0
+        assert w["wt2_undetectable_logical"] == 0 and w["wt2_coupled_ps_fails"] == 0
+    tot_ps_log = sum(r["combined_both_ps_n_log"] for r in v02["part4_qr17_low_p_poly_fit"]["points"])
+    tot_ps_f = sum(r["combined_both_ps_fails"] for r in v02["part4_qr17_low_p_poly_fit"]["points"])
+    assert tot_ps_f == 0 and tot_ps_log == 3102186
+    assert certs["Koszul-138"]["d_T_X"]["exact_optimal"] and certs["Koszul-138"]["d_T_X"]["upper_bound"] == 9
+    assert certs["Koszul-6D-300-Matched-2x4D"]["d_switch_X"]["exact_optimal"] and certs["Koszul-6D-300-Matched-2x4D"]["d_switch_Z"]["exact_optimal"]
+
+    print("[PASS] ALL 100% OF v0.2.0 PAPER & README NUMBERS MATCH RAW OPEN JSON DATASETS EXACTLY!")
 
 
 if __name__ == "__main__":

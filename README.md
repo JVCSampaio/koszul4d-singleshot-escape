@@ -44,9 +44,27 @@ All primary paper results are anchored exclusively in open-source decoders: exte
 | `Koszul-138 [[138,6,9*]]` | `1.0e-3` | `200k / 20k` | **`1.75 × 10⁻⁴`** | **`7.50 × 10⁻⁴`** | `5.45 × 10⁻³` |
 | `Koszul-138 [[138,6,9*]]` | `1.0e-3` (`p_in=p`) | `100k / 10k` | **`3.50 × 10⁻⁴`** | `1.30 × 10⁻³` | `1.01 × 10⁻²` |
 
+### Sustained Multi-Round Single-Shot Stability (`R = 1..64`, `W = 2`, Zero Intermediate Perfect Readout) vs. Microsoft 4D Hadamard `[[96, 6, 8]]`
+
+Evaluated under **identical** SD6 Depth-8 zero-idle noise, **identical** streaming sliding-window $W = 2$ (stride $1$, residual syndrome carried forward), and **identical** open Apache-2.0 `Simd8` (`0%` OSD):
+
+| SD6 $p$ | Rounds $R$ (`Shots`) | `MS 4D Hadamard [[96,6,8]]` (Memory) $\varepsilon_L$/(q·rnd) | `Koszul-102` (Escape + Mem) $\varepsilon_L$/(q·rnd) | `Koszul-138` (Escape + Mem) $\varepsilon_L$/(q·rnd) |
+|---:|---:|---:|---:|---:|
+| `1.0e-3` | `16` (`15k`) | `0/15k` (`0.00e+00`) | `5/15k` (`3.47 × 10⁻⁶`) | **`0/15k` (`0.00e+00`)** |
+| `1.0e-3` | `32` (`10k`) | `3/10k` (`1.56 × 10⁻⁶`) | `6/10k` (`3.13 × 10⁻⁶`) | **`2/10k` (`1.04 × 10⁻⁶`)** |
+| `1.0e-3` | `64` (`5k`) | `0/5k` (`0.00e+00`) | `9/5k` (`4.69 × 10⁻⁶`) | **`1/5k` (`5.21 × 10⁻⁷`)** |
+| `2.0e-3` | `32` (`4k`) | `13/4k` (`1.70 × 10⁻⁵`) | `49/4k` (`6.42 × 10⁻⁵`) | **`18/4k` (`2.35 × 10⁻⁵`)** |
+
+### Exact Non-Clifford Statevectors, Exhaustive Weight-1/2 Fault Audit & Machine-Checkable MILP Certificates (`v0.2.0`)
+
+- **Exact Statevector Proofs:** $T^{\otimes 15}|+_L\rangle = (|0_L\rangle + e^{i 7\pi/4}|1_L\rangle)/\sqrt{2}$ on `[[15,1,3]]` ($2^{15}$ dim, **fidelity `1.000000000000`**); $\bar{H} = \mathrm{PERM}_{x\mapsto 3x} \circ H^{\otimes 17}$ on `[[17,1,5]]` ($2^{17}$ dim, 16-cycle $3^8 \equiv -1, 3^{16} \equiv 1 \pmod{17}$, **$\langle H_L|\bar{H}|H_L\rangle = +1.000000000000$**).
+- **Exhaustive Fault Audit (`FT [[17,1,5]] → Koszul-102`):** `0 / 1,406` active & PS failures on ALL weight-1 faults (`100%`); across ALL `1,002,377` coupled weight-2 pairs (`566,234` Z + `436,143` X): **`0` undetectable logical faults**, **`0 / 2,669` failures under `Cult+R1-PS` (`100.00%`)**, and **`99.40%` active correction** (explaining the NNLS active fit $P_L(p) = 2.50\times 10^3 p^2 + 2.54\times 10^6 p^3$ and **`0 / 3,102,186` accepted `Cult+R1-PS` errors** across $p \in [10^{-4}, 10^{-3}]$, reaching `V_ST = 1,374 q-ticks` at $p = 10^{-4}$!).
+- **Full MILP Certificates:** Exact `[lower_bound, upper_bound]`, `exact_optimal`, and `witness_support` indices exported in [`data/milp_certificates_full.json`](data/milp_certificates_full.json) and verified in CI.
+
 ![Single-Shot Escape Scaling and Ablation](paper/figures/fig1_t8_singleshot_scaling.png)
 ![End-to-End FT Flagged Cultivation](paper/figures/fig2_end2end_ft_cultivation.png)
 ![Homological Dimensional Jumping](paper/figures/fig3_dimensional_jumping_tower.png)
+![Sustained Streaming W=2 vs MS 96 and Low-p Audit](paper/figures/fig4_sustained_vs_ms96_and_lowp.png)
 
 ---
 

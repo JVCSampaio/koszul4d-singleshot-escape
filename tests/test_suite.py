@@ -129,3 +129,22 @@ def test_t8_depth8_and_end2end_ft_circuits_deterministic(L, shifts):
         cf1, actf, _, _, _ = build_end2end_ft_cultivation_escape(L, shifts, basis, 1e-3, DZ, DX)
         _, _, _, undet_f = extract_active_sector_dem(cf1.detector_error_model(decompose_errors=False), actf)
         assert undet_f == 0.0
+
+
+def test_machine_checkable_milp_witnesses_and_nonclifford_phases():
+    import json, pathlib
+    certs = json.loads((pathlib.Path(__file__).resolve().parents[1] / "data" / "milp_certificates_full.json").read_text(encoding="utf-8"))
+    for name, L, sh in [("Koszul-42", 7, (1, 2, 3, 4)), ("Koszul-90", 15, (1, 2, 4, 5)), ("Koszul-102", 17, (1, 2, 4, 5)), ("Koszul-138", 23, (1, 3, 5, 7))]:
+        T = build_koszul4d_binomial(L, sh)
+        w = np.zeros(6 * L, dtype=np.uint8)
+        w[certs[name]["d_T_X"]["witness_support"]] = 1
+        assert int(w.sum()) == certs[name]["d_T_X"]["upper_bound"]
+        assert np.all(((T["H_Z"] @ w) & 1) == 0) and np.any(((T["L_Z"] @ w) & 1) == 1)
+
+    # Verify exact non-Clifford T^{otimes 15} coset phase uniformity on [[15,1,3]] and Fold-H orbit on [[17,1,5]]
+    S15 = build_cyclic_root_code(15)
+    from koszul_escape.algebra import gf2_rref
+    Hx15, _ = gf2_rref(S15["H_cx"])
+    wts = [int(np.bitwise_xor.reduce([Hx15[i] for i in range(4) if (m >> i) & 1], axis=0).sum()) if m else 0 for m in range(16)]
+    assert len({w % 8 for w in wts}) == 1 and len({(15 - w) % 8 for w in wts}) == 1
+    assert pow(3, 8, 17) == 16 and pow(3, 16, 17) == 1 and len({pow(3, k, 17) for k in range(16)}) == 16
