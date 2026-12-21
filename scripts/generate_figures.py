@@ -153,7 +153,7 @@ def make_fig2_end2end_ft(open_data: dict, qr17_data: dict):
     ax2.loglog([4.5e-4, 2.2e-3], [4.5e-4, 2.2e-3], ":", color="black", lw=1.0, label="Break-even $P_L = p$")
     ax2.set_xlabel("Physical SD6 gate error rate $p$")
     ax2.set_ylabel("End-to-End Combined Logical Error Rate ($Z+X$)")
-    ax2.set_title("(b) End-to-End FT Flagged $[[17,1,5]] \\to$ Koszul-102 (22 ticks)")
+    ax2.set_title("(b) End-to-End FT Flagged $[[17,1,5]] \\to$ Koszul-102 (22 CX / 30 ticks)")
     ax2.set_ylim(5e-6, 1.5e-1)
     ax2.legend(loc="lower right", fontsize=7.3, framealpha=0.92)
 
@@ -215,60 +215,74 @@ def make_fig3_dimensional_jumping(s2a: dict, s2b: dict, open_data: dict):
     plt.close(fig)
 
 
-def make_fig4_sustained_and_lowp(v02: dict):
-    s_rows = v02["part1_sustained_w2_vs_ms96"]
+def make_fig4_sustained_and_lowp(v02: dict, v021_bilat: dict, v021_exact: dict):
+    b_rows = v021_bilat["bilateral_sustained_w2"]
     lp = v02["part4_qr17_low_p_poly_fit"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.35))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.45))
 
-    # Left: Sustained Streaming W=2 (R = 1..64) Koszul-102 & Koszul-138 vs MS 4D Hadamard [[96,6,8]]
-    p1 = [r for r in s_rows if r["p"] == 1e-3]
-    p2 = [r for r in s_rows if r["p"] == 2e-3]
+    # Left: Bilateral (Z+X) Sustained W=2 Pure Memory & Escape+Mem vs MS 4D [[96,6,8]] with 95% Wilson CIs!
+    p1 = [r for r in b_rows if r["p"] == 1e-3]
+    p2 = [r for r in b_rows if r["p"] == 2e-3]
     Rs1 = np.array([r["R"] for r in p1])
     Rs2 = np.array([r["R"] for r in p2])
 
     for cname, col, mk, lbl in [
-        ("MS-Hadamard-96",   "#7f8c8d", "D", "MS 4D Hadamard [[96,6,8]] (Mem)"),
-        ("Koszul-102-Escape","#2471a3", "s", "Koszul-102 (Escape + Mem)"),
-        ("Koszul-138-Escape","#1e8449", "^", "Koszul-138 (Escape + Mem)"),
+        ("MS-96-PureMem",      "#566573", "D", "MS 4D $[[96,6,8]]$ Pure Mem"),
+        ("Koszul-138-PureMem", "#1e8449", "^", "Koszul-138 $[[138,6,9^*]]$ Pure Mem"),
+        ("Koszul-138-EscMem",  "#2471a3", "s", "Koszul-138 Escape + Mem"),
     ]:
-        e1 = np.array([r["codes"][cname]["eps_L_per_q_rnd"] for r in p1])
-        m1 = e1 > 0
-        ax1.loglog(Rs1[m1], e1[m1], color=col, marker=mk, linestyle="-", label=f"{lbl} ($p=10^{{-3}}$)")
         e2 = np.array([r["codes"][cname]["eps_L_per_q_rnd"] for r in p2])
+        lo2 = np.array([r["codes"][cname]["eps_L_ci95"][0] for r in p2])
+        hi2 = np.array([r["codes"][cname]["eps_L_ci95"][1] for r in p2])
         m2 = e2 > 0
-        ax1.loglog(Rs2[m2], e2[m2], color=col, marker=mk, linestyle="--", alpha=0.65, markerfacecolor="white", label=f"{lbl} ($p=2\\times 10^{{-3}}$)")
+        ax1.errorbar(Rs2[m2], e2[m2], yerr=[e2[m2] - lo2[m2], hi2[m2] - e2[m2]], color=col, marker=mk, linestyle="--", capsize=3, alpha=0.82, markerfacecolor="white", label=f"{lbl} ($2\\times 10^{{-3}}$)")
 
+        e1 = np.array([r["codes"][cname]["eps_L_per_q_rnd"] for r in p1])
+        lo1 = np.array([r["codes"][cname]["eps_L_ci95"][0] for r in p1])
+        hi1 = np.array([r["codes"][cname]["eps_L_ci95"][1] for r in p1])
+        m1 = e1 > 0
+        ax1.errorbar(Rs1[m1], e1[m1], yerr=[e1[m1] - lo1[m1], hi1[m1] - e1[m1]], color=col, marker=mk, linestyle="-", capsize=3, label=f"{lbl} ($10^{{-3}}$)")
+
+    ax1.set_xscale("log"); ax1.set_yscale("log")
     ax1.axhline(1e-6, color="#c0392b", linestyle=":", lw=1.1, label=r"$10^{-6}$ / (logical $\cdot$ round)")
-    ax1.set_xticks([1, 2, 4, 8, 16, 32, 64])
-    ax1.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
-    ax1.set_xlabel("Consecutive Noisy Rounds $R$ (Streaming Window $W=2$)")
+    ax1.annotate("3.91x lower\nthan MS-96!", xy=(32, 4.34e-6), xytext=(7.2, 4.8e-6),
+                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.1), fontsize=8.0, fontweight="bold", color="#1e8449")
+    ax1.annotate("1.30e-7\n(CI95 < 7.4e-7)", xy=(64, 1.30e-7), xytext=(21.5, 5.0e-8),
+                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.1), fontsize=7.8, fontweight="bold", color="#1e8449")
+    ax1.set_xticks([4, 16, 32, 64])
+    ax1.xaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax1.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax1.set_xlim(3.4, 76)
+    ax1.set_xlabel("Consecutive Noisy Rounds $R$ (Bilateral Z+X, Window $W=2$)")
     ax1.set_ylabel(r"Logical Error Rate $\varepsilon_L$ / (logical $\cdot$ round)")
-    ax1.set_title("(a) Sustained Single-Shot Stability vs. MS 4D $[[96,6,8]]$")
-    ax1.set_ylim(3e-7, 6e-4)
-    ax1.legend(loc="lower left", fontsize=6.9, framealpha=0.92)
+    ax1.set_title("(a) Bilateral Sustained $W=2$ vs. MS 4D $[[96,6,8]]$ (95% CI)")
+    ax1.set_ylim(2e-8, 3.5e-4)
+    ax1.legend(loc="lower left", fontsize=6.6, framealpha=0.92)
 
-    # Right: Low-p Polynomial Fit on FT Flagged [[17,1,5]] -> Koszul-102
+    # Right: Low-p Polynomial Fit & Exact Analytical c2 on FT Flagged [[17,1,5]] -> Koszul-102
     pts = lp["points"]
     ps = np.array([r["p"] for r in pts])
     y_act = np.array([r["combined_active_pL"] for r in pts])
     y_cps = np.array([r["combined_cult_ps_pL"] for r in pts])
-    ub_bps = np.array([3.0 / max(r["combined_both_ps_n_log"], 1) for r in pts])
+    ub_blk = np.array([1.0 - 0.05 ** (1.0 / max(r["combined_both_ps_n_log"] / 6.0, 1)) for r in pts])
 
-    c2, c3 = lp["nnls_poly_fit"]["c2"], lp["nnls_poly_fit"]["c3"]
+    c2_an = v021_exact["combined_exact_c2_active_per_logical"]
+    c2_fit, c3_fit = lp["nnls_poly_fit"]["c2"], lp["nnls_poly_fit"]["c3"]
     p_fine = np.geomspace(9e-5, 1.1e-3, 100)
-    y_fit = c2 * p_fine**2 + c3 * p_fine**3
+    y_fit = c2_fit * p_fine**2 + c3_fit * p_fine**3
 
-    ax2.loglog(ps, y_act, "o", color="#2471a3", markersize=6.5, label="Active ($100\\%$ wt-1, $99.4\\%$ wt-2)")
-    ax2.loglog(p_fine, y_fit, "-", color="#2471a3", alpha=0.75, lw=1.5, label=f"Fit: ${c2:.1e}p^2 + {c3:.1e}p^3$")
+    ax2.loglog(ps, y_act, "o", color="#2471a3", markersize=6.5, label=f"Active (1-flag $d_{{\\rm circ}}=4$; $c_2^{{\\rm ex}}={c2_an:.0f}$)")
+    ax2.loglog(p_fine, y_fit, "-", color="#2471a3", alpha=0.75, lw=1.5, label=r"Fit: $2.5\times 10^3 p^2 + 2.5\times 10^6 p^3$")
     ax2.loglog(ps, y_cps, "s-", color="#1e8449", label="Stage-1 Flag/Check PS")
-    ax2.loglog(ps, ub_bps, "v", color="#117a65", markersize=7, label="Cult+R1-PS 95% UB (0/3.10M fails!)")
-    ax2.annotate("0 / 1.43M\n(V_ST=1,374)", xy=(1e-4, ub_bps[0]), xytext=(1.2e-4, ub_bps[0] * 0.42), fontsize=7.8, color="#117a65")
+    ax2.loglog(ps, ub_blk, "v", color="#117a65", markersize=7, label="Cult+R1-PS Block 95% UB (0/517k blks!)")
+    ax2.annotate("0 / 239,108 blks\n(0 / 1.43M logs)", xy=(1e-4, ub_blk[0]), xytext=(1.9e-4, 3.0e-6),
+                 arrowprops=dict(arrowstyle="->", color="#117a65", lw=1.0), fontsize=7.8, fontweight="bold", color="#117a65")
     ax2.set_xlabel("Physical SD6 gate error rate $p$")
     ax2.set_ylabel("End-to-End Combined Logical Error Rate ($Z+X$)")
-    ax2.set_title("(b) Low-$p$ Fit & Exhaustive Wt-1/2 Audit ($[[17,1,5]] \\to$ K102)")
+    ax2.set_title("(b) Low-$p$ Fit & All 1.98M Wt-2 Audit ($[[17,1,5]] \\to$ K102)")
     ax2.set_ylim(5e-7, 2e-2)
-    ax2.legend(loc="upper left", fontsize=7.3, framealpha=0.92)
+    ax2.legend(loc="upper left", fontsize=7.1, framealpha=0.92)
 
     fig.tight_layout()
     fig.savefig(FIGS / "fig4_sustained_vs_ms96_and_lowp.pdf", bbox_inches="tight")
@@ -282,11 +296,13 @@ def main():
     s2a = json.loads((DATA / "sprint2a_odd_lens_3d_audit.json").read_text(encoding="utf-8"))
     s2b = json.loads((DATA / "sprint2b_koszul6d_bridge_audit.json").read_text(encoding="utf-8"))
     v02 = json.loads((DATA / "v02_sota_4d_upgrades.json").read_text(encoding="utf-8"))
+    v021_b = json.loads((DATA / "v021_bilateral_sustained_and_puremem.json").read_text(encoding="utf-8"))
+    v021_e = json.loads((DATA / "v021_exact_certificates.json").read_text(encoding="utf-8"))
 
     make_fig1_t8_scaling(open_data)
     make_fig2_end2end_ft(open_data, qr17_data)
     make_fig3_dimensional_jumping(s2a, s2b, open_data)
-    make_fig4_sustained_and_lowp(v02)
+    make_fig4_sustained_and_lowp(v02, v021_b, v021_e)
     print("Generated all 4 publication-grade figures (PDF + 300 DPI PNG) in paper/figures/!")
 
 

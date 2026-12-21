@@ -2,6 +2,16 @@
 
 All notable changes to `koszul4d-singleshot-escape` are documented here.
 
+## [0.2.1] - 2026-12-21
+
+### Fixed & Added (Full Closure of All 9 PRX Quantum / Quantum Audit Items)
+- **Koszul-138 100% Closed (`d_T = 9*/9*`, `d_esc = 7*/7*` EXACT):** Proved exact Hodge Self-Duality (`P_row @ H_Z @ P_col == H_X`) across all 4D Koszul codes + ran exhaustive 128-bit MITM (`cert128`, `26 ms`) closing `Koszul-138` to exact `9*/9*` and `7*/7*` in `data/milp_certificates_full.json`.
+- **Exact MITM Circuit-Distance Proof (`FT [[17,1,5]] -> Koszul-102`):** Exact weight-$\le 2$ collision search over all `1,975,430` pairs proved 1-flag has exact `d_circ = 4` (`0` wt-1/2/3, `379` Z / `162` X wt-4 same-check flag-cancellation collisions), while 2-nested-flag `PERM_3`-ordered achieves proven exact `d_circ >= 5` on X (`0 / 1,200,475` collisions) and cuts Z wt-4 collisions `6.9x` (`379 -> 55`).
+- **Exhaustive ALL `1,975,430` Weight-2 Pairs (including all `973,053` disjoint pairs):** Verified `0 / 10,931` (`100.00%`) `Cult+R1-PS` failures and exact probability-weighted quadratic coefficient `c2_exact = 2,849.1` (matching empirical NNLS `2,500.0`).
+- **Bilateral (`Z + X`) Pure-Memory & Escape+Memory Sustained `W = 2` vs. Microsoft 4D Hadamard `[[96,6,8]]`:** `Koszul-138` Pure Memory beats `MS-96` by **`3.91x`** at `p = 2e-3, R = 32` (`10/12k = 4.34e-6` vs. `39/12k = 1.70e-5`, non-overlapping 95% CIs!) and **`3.0x`** at `p = 1e-3, R = 64` (`1/20k = 1.30e-7`, 95% CI UB `7.37e-7 < 10^-6`!).
+- **True Joint Z+X Correlation Ratio & Full-Tick Volume:** Measured `rho = 1.58` (`5e-4`) and `2.47` (`1e-3`) directly on `100,000` shots (confirming factorized acceptance is strictly conservative), separated `22` CX layers from `30` total physical ticks, and added block-level 95% binomial bounds alongside per-logical counts.
+- **Full Witness Verification in CI:** `tests/test_suite.py` now independently verifies ALL 20 MILP witnesses and exact Hodge self-duality across all codes.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

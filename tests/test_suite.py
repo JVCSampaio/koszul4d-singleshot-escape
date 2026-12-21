@@ -133,17 +133,66 @@ def test_t8_depth8_and_end2end_ft_circuits_deterministic(L, shifts):
 
 def test_machine_checkable_milp_witnesses_and_nonclifford_phases():
     import json, pathlib
+    from koszul_escape.algebra import SEC_IDX_4D, gf2_rref
     certs = json.loads((pathlib.Path(__file__).resolve().parents[1] / "data" / "milp_certificates_full.json").read_text(encoding="utf-8"))
+
+    # Independently verify EVERY SINGLE witness (d_T^X, d_T^Z, d_esc^X, d_esc^Z) AND exact Hodge Self-Duality!
     for name, L, sh in [("Koszul-42", 7, (1, 2, 3, 4)), ("Koszul-90", 15, (1, 2, 4, 5)), ("Koszul-102", 17, (1, 2, 4, 5)), ("Koszul-138", 23, (1, 3, 5, 7))]:
         T = build_koszul4d_binomial(L, sh)
-        w = np.zeros(6 * L, dtype=np.uint8)
-        w[certs[name]["d_T_X"]["witness_support"]] = 1
-        assert int(w.sum()) == certs[name]["d_T_X"]["upper_bound"]
-        assert np.all(((T["H_Z"] @ w) & 1) == 0) and np.any(((T["L_Z"] @ w) & 1) == 1)
+        S = build_cyclic_root_code(L)
+        IX = gf2_rowspace_intersection(S["H_SX"], T["H_X"])
+        IZ = gf2_rowspace_intersection(S["H_SZ"], T["H_Z"])
+
+        # Exact Hodge Self-Duality P_row @ H_Z @ P_col == H_X
+        col_p = np.array([SEC_IDX_4D[tuple(x for x in range(4) if x not in pair)] * L + ((-t) % L) for pair in SECTORS_4D for t in range(L)], dtype=np.int32)
+        row_p = np.array([b * L + ((-t) % L) for b in range(4) for t in range(L)], dtype=np.int32)
+        assert np.array_equal(T["H_Z"][np.ix_(row_p, col_p)], T["H_X"])
+
+        for key, H_m, L_m in [("d_T_X", T["H_Z"], T["L_Z"]), ("d_T_Z", T["H_X"], T["L_X"]), ("d_esc_X", IZ, T["L_Z"]), ("d_esc_Z", IX, T["L_X"])]:
+            c = certs[name][key]
+            assert c["exact_optimal"] and c["lower_bound"] == c["upper_bound"]
+            w = np.zeros(6 * L, dtype=np.uint8)
+            w[c["witness_support"]] = 1
+            assert int(w.sum()) == c["upper_bound"]
+            assert np.all(((H_m @ w) & 1) == 0) and np.any(((L_m @ w) & 1) == 1)
+
+    # Verify Cone 3D->4D L=15 & Koszul-6D [[300,20]] witnesses!
+    L, sh = 15, (1, 2, 4, 5)
+    T3 = build_odd_lens_3d(L, sh[:3]); T4 = build_koszul4d_binomial(L, sh)
+    c2_s, c1_s = [0, 1, 3], [2, 4, 5]
+    c2_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in c2_s])
+    c1_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in c1_s])
+    A = [circulant_matrix(L, [0, s]) for s in sh[:3]]
+    HZ_c1 = np.hstack(A); HX_c1 = T3["H_Z"].T.copy()
+    HcX = np.zeros((T3["H_X"].shape[0] + HX_c1.shape[0], 6 * L), dtype=np.uint8)
+    HcX[: T3["H_X"].shape[0], c2_c] = T3["H_X"]; HcX[T3["H_X"].shape[0] :, c1_c] = HX_c1
+    HcZ = np.zeros((T3["H_Z"].shape[0] + HZ_c1.shape[0], 6 * L), dtype=np.uint8)
+    HcZ[: T3["H_Z"].shape[0], c2_c] = T3["H_Z"]; HcZ[T3["H_Z"].shape[0] :, c1_c] = HZ_c1
+    for key, H_m, L_m in [("d_jump_X", gf2_rowspace_intersection(HcZ, T4["H_Z"]), T4["L_Z"][c2_s]), ("d_jump_Z", gf2_rowspace_intersection(HcX, T4["H_X"]), T4["L_X"][c2_s])]:
+        c = certs["Koszul-Cone-3D-to-4D-L15"][key]
+        w = np.zeros(90, dtype=np.uint8); w[c["witness_support"]] = 1
+        assert int(w.sum()) == c["upper_bound"] and c["exact_optimal"]
+        assert np.all(((H_m @ w) & 1) == 0) and np.any(((L_m @ w) & 1) == 1)
+
+    K6 = build_koszul6d_binomial(15, (1, 2, 4, 5, 3, 6))
+    sA = [K6["idx3"][(i, j, 5)] for (i, j) in SECTORS_4D]; sB = [K6["idx3"][(i, j, 4)] for (i, j) in SECTORS_4D]
+    c3_i = [K6["idx3"][t] for t in itertools.combinations(range(4), 3)]; c1_i = [K6["idx3"][(i, 4, 5)] for i in range(4)]
+    sA_c = np.concatenate([np.arange(s * 15, (s + 1) * 15) for s in sA]); sB_c = np.concatenate([np.arange(s * 15, (s + 1) * 15) for s in sB])
+    c3_c = np.concatenate([np.arange(s * 15, (s + 1) * 15) for s in c3_i]); c1_c = np.concatenate([np.arange(s * 15, (s + 1) * 15) for s in c1_i])
+    hx = [np.zeros((T4["H_X"].shape[0], 300), dtype=np.uint8) for _ in range(2)]; hz = [np.zeros((T4["H_Z"].shape[0], 300), dtype=np.uint8) for _ in range(2)]
+    hx[0][:, sA_c] = T4["H_X"]; hx[1][:, sB_c] = T4["H_X"]; hz[0][:, sA_c] = T4["H_Z"]; hz[1][:, sB_c] = T4["H_Z"]
+    ex3 = np.zeros((len(c3_c), 300), dtype=np.uint8); ez1 = np.zeros((len(c1_c), 300), dtype=np.uint8)
+    for k, q in enumerate(c3_c): ex3[k, q] = 1
+    for k, q in enumerate(c1_c): ez1[k, q] = 1
+    L12 = K6["L_Z"][sA + sB]
+    for key, H_m in [("d_switch_X", gf2_rowspace_intersection(np.vstack(hz + [ez1]), K6["H_Z"])), ("d_switch_Z", gf2_rowspace_intersection(np.vstack(hx + [ex3]), K6["H_X"]))]:
+        c = certs["Koszul-6D-300-Matched-2x4D"][key]
+        w = np.zeros(300, dtype=np.uint8); w[c["witness_support"]] = 1
+        assert int(w.sum()) == 6 and c["exact_optimal"]
+        assert np.all(((H_m @ w) & 1) == 0) and np.any(((L12 @ w) & 1) == 1)
 
     # Verify exact non-Clifford T^{otimes 15} coset phase uniformity on [[15,1,3]] and Fold-H orbit on [[17,1,5]]
     S15 = build_cyclic_root_code(15)
-    from koszul_escape.algebra import gf2_rref
     Hx15, _ = gf2_rref(S15["H_cx"])
     wts = [int(np.bitwise_xor.reduce([Hx15[i] for i in range(4) if (m >> i) & 1], axis=0).sum()) if m else 0 for m in range(16)]
     assert len({w % 8 for w in wts}) == 1 and len({(15 - w) % 8 for w in wts}) == 1

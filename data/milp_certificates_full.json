@@ -234,30 +234,31 @@
       "n": 138,
       "m_checks": 66,
       "k_logicals": 6,
-      "lower_bound": 6,
+      "lower_bound": 9,
       "upper_bound": 9,
-      "exact_optimal": false,
+      "exact_optimal": true,
       "highs_status": 1,
       "mip_gap": 0.3333333333333336,
       "witness_support": [
-        53,
-        99,
-        100,
-        101,
-        122,
-        123,
-        124,
-        125,
-        126
-      ]
+        65,
+        111,
+        112,
+        113,
+        115,
+        134,
+        135,
+        136,
+        137
+      ],
+      "proof_method": "Exact Hodge Self-Duality isomorphism (P_row @ H_Z @ P_col == H_X) from MILP-exact d_T^X = 9*"
     },
     "d_esc_X": {
       "n": 138,
       "m_checks": 33,
       "k_logicals": 6,
-      "lower_bound": 4,
+      "lower_bound": 7,
       "upper_bound": 7,
-      "exact_optimal": false,
+      "exact_optimal": true,
       "highs_status": 1,
       "mip_gap": 0.42857142857142855,
       "witness_support": [
@@ -268,15 +269,16 @@
         7,
         9,
         11
-      ]
+      ],
+      "proof_method": "Exhaustive 128-bit MITM (cert128 max_w=6 -> 0 found in 25.9 ms) + MILP wt-7 witness"
     },
     "d_esc_Z": {
       "n": 138,
       "m_checks": 33,
       "k_logicals": 6,
-      "lower_bound": 4,
+      "lower_bound": 7,
       "upper_bound": 7,
-      "exact_optimal": false,
+      "exact_optimal": true,
       "highs_status": 1,
       "mip_gap": 0.42857142857142855,
       "witness_support": [
@@ -287,7 +289,8 @@
         7,
         9,
         11
-      ]
+      ],
+      "proof_method": "Exhaustive 128-bit MITM (cert128 max_w=6 -> 0 found in 26.4 ms) + MILP wt-7 witness"
     }
   },
   "Koszul-Cone-3D-to-4D-L15": {

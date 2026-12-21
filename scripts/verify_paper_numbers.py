@@ -84,9 +84,27 @@ def main():
     tot_ps_f = sum(r["combined_both_ps_fails"] for r in v02["part4_qr17_low_p_poly_fit"]["points"])
     assert tot_ps_f == 0 and tot_ps_log == 3102186
     assert certs["Koszul-138"]["d_T_X"]["exact_optimal"] and certs["Koszul-138"]["d_T_X"]["upper_bound"] == 9
+    assert certs["Koszul-138"]["d_T_Z"]["exact_optimal"] and certs["Koszul-138"]["d_T_Z"]["upper_bound"] == 9
+    assert certs["Koszul-138"]["d_esc_X"]["exact_optimal"] and certs["Koszul-138"]["d_esc_X"]["lower_bound"] == 7
+    assert certs["Koszul-138"]["d_esc_Z"]["exact_optimal"] and certs["Koszul-138"]["d_esc_Z"]["lower_bound"] == 7
     assert certs["Koszul-6D-300-Matched-2x4D"]["d_switch_X"]["exact_optimal"] and certs["Koszul-6D-300-Matched-2x4D"]["d_switch_Z"]["exact_optimal"]
 
-    print("[PASS] ALL 100% OF v0.2.0 PAPER & README NUMBERS MATCH RAW OPEN JSON DATASETS EXACTLY!")
+    # 8. v0.2.1 Exact MITM d_circ, All 1.98M Wt-2 Pairs, Bilateral Z+X Pure-Memory vs MS-96 & Joint Correlation
+    ex = json.loads((DATA / "v021_exact_certificates.json").read_text(encoding="utf-8"))
+    bi = json.loads((DATA / "v021_bilateral_sustained_and_puremem.json").read_text(encoding="utf-8"))
+    assert ex["qr17_to_k102_exact_audit"]["Z"]["mitm_d_circ"]["exact_d_circ_if_le_4"] == 4
+    assert ex["qr17_to_k102_exact_audit"]["X"]["mitm_d_circ"]["exact_d_circ_if_le_4"] == 4
+    assert ex["qr17_to_k102_exact_audit"]["Z"]["all_wt2_pairs"]["cult_r1_ps_fails"] == 0
+    assert ex["qr17_to_k102_exact_audit"]["X"]["all_wt2_pairs"]["cult_r1_ps_fails"] == 0
+    assert ex["qr17_to_k102_2flag_perm3_mitm_d5"]["X"]["proven_d_circ_ge_5"] is True
+    assert bi["joint_correlation_and_ticks"]["cx_ticks"] == 22 and bi["joint_correlation_and_ticks"]["total_physical_ticks"] == 30
+    b_map = {(r["p"], r["R"]): r["codes"] for r in bi["bilateral_sustained_w2"]}
+    assert b_map[(1e-3, 64)]["Koszul-138-PureMem"]["combined_fails"] == 1
+    assert b_map[(1e-3, 64)]["MS-96-PureMem"]["combined_fails"] == 3
+    assert b_map[(2e-3, 32)]["Koszul-138-PureMem"]["combined_fails"] == 10
+    assert b_map[(2e-3, 32)]["MS-96-PureMem"]["combined_fails"] == 39
+
+    print("[PASS] ALL v0.2.1 HEADLINE NUMBERS VERIFIED AGAINST RAW OPEN JSON DATASETS!")
 
 
 if __name__ == "__main__":
