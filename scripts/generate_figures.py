@@ -215,74 +215,86 @@ def make_fig3_dimensional_jumping(s2a: dict, s2b: dict, open_data: dict):
     plt.close(fig)
 
 
-def make_fig4_sustained_and_lowp(v02: dict, v021_bilat: dict, v021_exact: dict):
-    b_rows = v021_bilat["bilateral_sustained_w2"]
+def make_fig4_sustained_and_lowp(v02: dict, v022_h: dict, v022_e: dict):
+    h_map = {(r["noise_model"], r["p"], r["R"]): r for r in v022_h["highstat_showdown"]}
     lp = v02["part4_qr17_low_p_poly_fit"]
+    mc2 = v022_e["mc_1flag_vs_2flag_sd6"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.45))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.55))
 
-    # Left: Bilateral (Z+X) Sustained W=2 Pure Memory & Escape+Mem vs MS 4D [[96,6,8]] with 95% Wilson CIs!
-    p1 = [r for r in b_rows if r["p"] == 1e-3]
-    p2 = [r for r in b_rows if r["p"] == 2e-3]
-    Rs1 = np.array([r["R"] for r in p1])
-    Rs2 = np.array([r["R"] for r in p2])
+    # Left: High-Statistics Bilateral (Z+X) Pure-Memory Showdown (SD6 & SI1000, W=2, 95% Wilson CIs!)
+    regimes = [
+        ("SD6\n$10^{-3}, R=32$\n(160k)", ("SD6", 1e-3, 32)),
+        ("SD6\n$10^{-3}, R=64$\n(60k)",  ("SD6", 1e-3, 64)),
+        ("SD6\n$2\\times 10^{-3}, R=32$\n(40k)", ("SD6", 2e-3, 32)),
+        ("SI1000\n$2\\times 10^{-3}, R=32$\n(20k)", ("SI1000", 2e-3, 32)),
+    ]
+    x = np.arange(len(regimes))
+    w = 0.25
+    series = [
+        ("MS-96",      "#566573", -w, "MS 4D $[[96,6,8]]$ ($d=8$)"),
+        ("Koszul-138", "#2471a3",  0, "Koszul-138 $[[138,6,9^*]]$ ($d=9^*$)"),
+        ("Koszul-174", "#1e8449", +w, "Koszul-174 $[[174,6,11^*]]$ ($d=11^*$)"),
+    ]
+    for cname, col, dx, lbl in series:
+        xs_p, ys_p, lo_p, hi_p = [], [], [], []
+        for idx_r, (_, key) in enumerate(regimes):
+            row = h_map[key]["codes"]
+            if cname not in row:
+                continue
+            r = row[cname]
+            eps = r["eps_L_per_q_rnd"]
+            ci = r["eps_L_ci95"]
+            xs_p.append(idx_r + dx)
+            ys_p.append(eps)
+            lo_p.append(max(eps - ci[0], 0.0))
+            hi_p.append(max(ci[1] - eps, 0.0))
+        ax1.bar(xs_p, ys_p, w * 0.92, color=col, alpha=0.88, label=lbl, zorder=3)
+        ax1.errorbar(xs_p, ys_p, yerr=[lo_p, hi_p], fmt="none", ecolor="black", elinewidth=1.0, capsize=2.8, zorder=4)
 
-    for cname, col, mk, lbl in [
-        ("MS-96-PureMem",      "#566573", "D", "MS 4D $[[96,6,8]]$ Pure Mem"),
-        ("Koszul-138-PureMem", "#1e8449", "^", "Koszul-138 $[[138,6,9^*]]$ Pure Mem"),
-        ("Koszul-138-EscMem",  "#2471a3", "s", "Koszul-138 Escape + Mem"),
-    ]:
-        e2 = np.array([r["codes"][cname]["eps_L_per_q_rnd"] for r in p2])
-        lo2 = np.array([r["codes"][cname]["eps_L_ci95"][0] for r in p2])
-        hi2 = np.array([r["codes"][cname]["eps_L_ci95"][1] for r in p2])
-        m2 = e2 > 0
-        ax1.errorbar(Rs2[m2], e2[m2], yerr=[e2[m2] - lo2[m2], hi2[m2] - e2[m2]], color=col, marker=mk, linestyle="--", capsize=3, alpha=0.82, markerfacecolor="white", label=f"{lbl} ($2\\times 10^{{-3}}$)")
-
-        e1 = np.array([r["codes"][cname]["eps_L_per_q_rnd"] for r in p1])
-        lo1 = np.array([r["codes"][cname]["eps_L_ci95"][0] for r in p1])
-        hi1 = np.array([r["codes"][cname]["eps_L_ci95"][1] for r in p1])
-        m1 = e1 > 0
-        ax1.errorbar(Rs1[m1], e1[m1], yerr=[e1[m1] - lo1[m1], hi1[m1] - e1[m1]], color=col, marker=mk, linestyle="-", capsize=3, label=f"{lbl} ($10^{{-3}}$)")
-
-    ax1.set_xscale("log"); ax1.set_yscale("log")
+    ax1.set_yscale("log")
     ax1.axhline(1e-6, color="#c0392b", linestyle=":", lw=1.1, label=r"$10^{-6}$ / (logical $\cdot$ round)")
-    ax1.annotate("3.91x lower\nthan MS-96!", xy=(32, 4.34e-6), xytext=(7.2, 4.8e-6),
-                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.1), fontsize=8.0, fontweight="bold", color="#1e8449")
-    ax1.annotate("1.30e-7\n(CI95 < 7.4e-7)", xy=(64, 1.30e-7), xytext=(21.5, 5.0e-8),
-                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.1), fontsize=7.8, fontweight="bold", color="#1e8449")
-    ax1.set_xticks([4, 16, 32, 64])
-    ax1.xaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
-    ax1.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax1.set_xlim(3.4, 76)
-    ax1.set_xlabel("Consecutive Noisy Rounds $R$ (Bilateral Z+X, Window $W=2$)")
+    ax1.annotate("18.0x lower\n($p=7.6\\times 10^{-5}$)", xy=(0 + w, 1.95e-7), xytext=(-0.05, 2.5e-6),
+                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.1), fontsize=7.2, fontweight="bold", color="#1e8449")
+    ax1.annotate("9.0x\n($p=0.021$)", xy=(1, 2.55e-7), xytext=(1.08, 2.0e-6),
+                 arrowprops=dict(arrowstyle="->", color="#2471a3", lw=1.1), fontsize=7.2, fontweight="bold", color="#2471a3")
+    ax1.annotate("2.42x\n($p=2.2\\times 10^{-12}$)", xy=(3 + w, 2.75e-5), xytext=(2.42, 9.0e-5),
+                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.1), fontsize=7.2, fontweight="bold", color="#1e8449")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([r[0] for r in regimes], fontsize=7.8)
     ax1.set_ylabel(r"Logical Error Rate $\varepsilon_L$ / (logical $\cdot$ round)")
-    ax1.set_title("(a) Bilateral Sustained $W=2$ vs. MS 4D $[[96,6,8]]$ (95% CI)")
-    ax1.set_ylim(2e-8, 3.5e-4)
-    ax1.legend(loc="lower left", fontsize=6.6, framealpha=0.92)
+    ax1.set_title("(a) High-Stat Bilateral $W=2$ Pure Memory vs. MS-96 (95% CI)")
+    ax1.set_ylim(4e-9, 3.0e-4)
+    ax1.legend(loc="upper left", fontsize=6.8, framealpha=0.92)
 
-    # Right: Low-p Polynomial Fit & Exact Analytical c2 on FT Flagged [[17,1,5]] -> Koszul-102
+    # Right: Low-p Scaling, Converged c2_dem, and 1-Flag (22 CX, d=4*) vs 2-Flag (34 CX, d=5*)
     pts = lp["points"]
     ps = np.array([r["p"] for r in pts])
     y_act = np.array([r["combined_active_pL"] for r in pts])
     y_cps = np.array([r["combined_cult_ps_pL"] for r in pts])
     ub_blk = np.array([1.0 - 0.05 ** (1.0 / max(r["combined_both_ps_n_log"] / 6.0, 1)) for r in pts])
 
-    c2_an = v021_exact["combined_exact_c2_active_per_logical"]
+    p2f = np.array([r["p"] for r in mc2])
+    y2_act = np.array([r["variants"]["2flag_hodge_34cx_d5"]["combined_active_pL_log"] for r in mc2])
+    y2_cps = np.array([r["variants"]["2flag_hodge_34cx_d5"]["combined_cult_ps_pL_log"] for r in mc2])
+
     c2_fit, c3_fit = lp["nnls_poly_fit"]["c2"], lp["nnls_poly_fit"]["c3"]
     p_fine = np.geomspace(9e-5, 1.1e-3, 100)
     y_fit = c2_fit * p_fine**2 + c3_fit * p_fine**3
 
-    ax2.loglog(ps, y_act, "o", color="#2471a3", markersize=6.5, label=f"Active (1-flag $d_{{\\rm circ}}=4$; $c_2^{{\\rm ex}}={c2_an:.0f}$)")
-    ax2.loglog(p_fine, y_fit, "-", color="#2471a3", alpha=0.75, lw=1.5, label=r"Fit: $2.5\times 10^3 p^2 + 2.5\times 10^6 p^3$")
-    ax2.loglog(ps, y_cps, "s-", color="#1e8449", label="Stage-1 Flag/Check PS")
-    ax2.loglog(ps, ub_blk, "v", color="#117a65", markersize=7, label="Cult+R1-PS Block 95% UB (0/517k blks!)")
-    ax2.annotate("0 / 239,108 blks\n(0 / 1.43M logs)", xy=(1e-4, ub_blk[0]), xytext=(1.9e-4, 3.0e-6),
-                 arrowprops=dict(arrowstyle="->", color="#117a65", lw=1.0), fontsize=7.8, fontweight="bold", color="#117a65")
+    ax2.loglog(ps, y_act, "o", color="#2471a3", markersize=6.0, label=r"1-Flag Active (22 CX, $d=4^*$; $c_2^{\rm DEM}\!\approx\!2779$)")
+    ax2.loglog(p_fine, y_fit, "-", color="#2471a3", alpha=0.72, lw=1.4, label=r"NNLS Fit: $2.5\times 10^3 p^2 + 2.5\times 10^6 p^3$")
+    ax2.loglog(p2f, y2_act, "^--", color="#c0392b", markersize=6.0, label=r"2-Flag Active (34 CX, $d=5^*$ bilateral)")
+    ax2.loglog(ps, y_cps, "s-", color="#1e8449", markersize=5.2, label="1-Flag Stage-1 PS")
+    ax2.loglog(p2f, y2_cps, "D--", color="#d35400", markersize=5.2, label="2-Flag Stage-1 PS (3.1x lower at $10^{-3}$)")
+    ax2.loglog(ps, ub_blk, "v", color="#117a65", markersize=6.5, label="Cult+R1-PS Block 95% UB (0/517k blks)")
+    ax2.annotate("0 / 239,108 blks\n(0 / 1.43M logs)", xy=(1e-4, ub_blk[0]), xytext=(1.9e-4, 2.2e-6),
+                 arrowprops=dict(arrowstyle="->", color="#117a65", lw=1.0), fontsize=7.4, fontweight="bold", color="#117a65")
     ax2.set_xlabel("Physical SD6 gate error rate $p$")
     ax2.set_ylabel("End-to-End Combined Logical Error Rate ($Z+X$)")
-    ax2.set_title("(b) Low-$p$ Fit & All 1.98M Wt-2 Audit ($[[17,1,5]] \\to$ K102)")
-    ax2.set_ylim(5e-7, 2e-2)
-    ax2.legend(loc="upper left", fontsize=7.1, framealpha=0.92)
+    ax2.set_title("(b) 1-Flag ($d=4^*$) vs. 2-Flag ($d=5^*$) & Low-$p$ Audit")
+    ax2.set_ylim(5e-7, 4e-2)
+    ax2.legend(loc="upper left", fontsize=6.4, framealpha=0.92)
 
     fig.tight_layout()
     fig.savefig(FIGS / "fig4_sustained_vs_ms96_and_lowp.pdf", bbox_inches="tight")
@@ -296,13 +308,13 @@ def main():
     s2a = json.loads((DATA / "sprint2a_odd_lens_3d_audit.json").read_text(encoding="utf-8"))
     s2b = json.loads((DATA / "sprint2b_koszul6d_bridge_audit.json").read_text(encoding="utf-8"))
     v02 = json.loads((DATA / "v02_sota_4d_upgrades.json").read_text(encoding="utf-8"))
-    v021_b = json.loads((DATA / "v021_bilateral_sustained_and_puremem.json").read_text(encoding="utf-8"))
-    v021_e = json.loads((DATA / "v021_exact_certificates.json").read_text(encoding="utf-8"))
+    v022_h = json.loads((DATA / "v022_highstat_vs_ms96.json").read_text(encoding="utf-8"))
+    v022_e = json.loads((DATA / "v022_exact_2flag_and_family.json").read_text(encoding="utf-8"))
 
     make_fig1_t8_scaling(open_data)
     make_fig2_end2end_ft(open_data, qr17_data)
     make_fig3_dimensional_jumping(s2a, s2b, open_data)
-    make_fig4_sustained_and_lowp(v02, v021_b, v021_e)
+    make_fig4_sustained_and_lowp(v02, v022_h, v022_e)
     print("Generated all 4 publication-grade figures (PDF + 300 DPI PNG) in paper/figures/!")
 
 

@@ -301,6 +301,46 @@ def build_cyclic_root_code(L: int) -> dict:
         H_cx = circulant_matrix(23, exps)
         H_cz = circulant_matrix(23, exps)
         name = "Golay [[23,1,7]]"
+    elif L == 31:
+        # Cyclic Quadratic-Residue self-dual CSS code [[31, 1, 7]] (check weight 8, rank 15)
+        def _gf32_mul(a: int, b: int) -> int:
+            res = 0
+            for _ in range(5):
+                if b & 1:
+                    res ^= a
+                hi = a & 16
+                a = (a << 1) & 31
+                if hi:
+                    a ^= 0b00101
+                b >>= 1
+            return res
+
+        def _gf32_pow(a: int, e: int) -> int:
+            r = 1
+            for _ in range(e):
+                r = _gf32_mul(r, a)
+            return r
+
+        def _min_poly_32(coset: list[int]) -> list[int]:
+            poly = [1]
+            for c_exp in coset:
+                rt = _gf32_pow(2, c_exp)
+                nxt = [0] * (len(poly) + 1)
+                for idx_p, v in enumerate(poly):
+                    nxt[idx_p] ^= _gf32_mul(v, rt)
+                    nxt[idx_p + 1] ^= v
+                poly = nxt
+            return poly
+
+        m1 = _min_poly_32([1, 2, 4, 8, 16])
+        m5 = _min_poly_32([5, 10, 20, 9, 18])
+        m7 = _min_poly_32([7, 14, 28, 25, 19])
+        g31 = poly_mul_mod(poly_mul_mod(m1 + [0] * 25, m5 + [0] * 25, 31), m7 + [0] * 25, 31)
+        p1x = [1, 1] + [0] * 29
+        exps = [i for i, v in enumerate(poly_mul_mod(p1x, g31, 31)) if v]
+        H_cx = circulant_matrix(31, exps)
+        H_cz = circulant_matrix(31, exps)
+        name = "Cyclic QR [[31,1,7]]"
     else:
         raise ValueError(f"Unsupported odd root length L={L}")
 

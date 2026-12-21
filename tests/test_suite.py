@@ -22,6 +22,7 @@ from koszul_escape.sparsifier import compute_r1_detector_space, sparsify_r1_dete
 from koszul_escape.circuits import (
     build_sd6_depth8_escape_circuit,
     build_end2end_ft_cultivation_escape,
+    build_end2end_ft_2flag_escape,
     extract_active_sector_dem,
 )
 
@@ -130,6 +131,15 @@ def test_t8_depth8_and_end2end_ft_circuits_deterministic(L, shifts):
         _, _, _, undet_f = extract_active_sector_dem(cf1.detector_error_model(decompose_errors=False), actf)
         assert undet_f == 0.0
 
+        if L == 17:
+            c2f0, _, _, _, info2 = build_end2end_ft_2flag_escape(L, shifts, basis, 0.0, DZ, DX, use_hodge_t8=True)
+            assert info2["cx_ticks"] == 34
+            d2f0, o2f0 = c2f0.compile_detector_sampler().sample(shots=16, separate_observables=True)
+            assert not np.any(d2f0) and not np.any(o2f0)
+            c2f1, act2f, _, _, _ = build_end2end_ft_2flag_escape(L, shifts, basis, 1e-3, DZ, DX, use_hodge_t8=True)
+            _, _, _, undet_2f = extract_active_sector_dem(c2f1.detector_error_model(decompose_errors=False), act2f)
+            assert undet_2f == 0.0
+
 
 def test_machine_checkable_milp_witnesses_and_nonclifford_phases():
     import json, pathlib
@@ -155,6 +165,29 @@ def test_machine_checkable_milp_witnesses_and_nonclifford_phases():
             w[c["witness_support"]] = 1
             assert int(w.sum()) == c["upper_bound"]
             assert np.all(((H_m @ w) & 1) == 0) and np.any(((L_m @ w) & 1) == 1)
+
+    # Verify Koszul-174 [[174,6,11*]] & Koszul-186 [[186,6,d_T in [7,11]]] witnesses and exact Hodge Self-Duality!
+    for name, L, sh, has_root in [("Koszul-174", 29, (1, 3, 7, 12), False), ("Koszul-186", 31, (1, 3, 7, 13), True)]:
+        T = build_koszul4d_binomial(L, sh)
+        assert T["c4_X"] == 0 and T["c4_Z"] == 0
+        col_p = np.array([SEC_IDX_4D[tuple(x for x in range(4) if x not in pair)] * L + ((-t) % L) for pair in SECTORS_4D for t in range(L)], dtype=np.int32)
+        row_p = np.array([b * L + ((-t) % L) for b in range(4) for t in range(L)], dtype=np.int32)
+        assert np.array_equal(T["H_Z"][np.ix_(row_p, col_p)], T["H_X"])
+        for key, H_m, L_m in [("d_T_X", T["H_Z"], T["L_Z"]), ("d_T_Z", T["H_X"], T["L_X"])]:
+            c = certs[name][key]
+            w = np.zeros(6 * L, dtype=np.uint8); w[c["witness_support"]] = 1
+            assert int(w.sum()) == c["upper_bound"] == 11
+            assert np.all(((H_m @ w) & 1) == 0) and np.any(((L_m @ w) & 1) == 1)
+        if has_root:
+            S = build_cyclic_root_code(L)
+            IX = gf2_rowspace_intersection(S["H_SX"], T["H_X"])
+            IZ = gf2_rowspace_intersection(S["H_SZ"], T["H_Z"])
+            assert IX.shape[0] == 45 and IZ.shape[0] == 45
+            for key, H_m, L_m in [("d_esc_X", IZ, T["L_Z"]), ("d_esc_Z", IX, T["L_X"])]:
+                c = certs[name][key]
+                assert c["exact_optimal"] and c["lower_bound"] == c["upper_bound"] == 7
+                w = np.zeros(6 * L, dtype=np.uint8); w[c["witness_support"]] = 1
+                assert int(w.sum()) == 7 and np.all(((H_m @ w) & 1) == 0) and np.any(((L_m @ w) & 1) == 1)
 
     # Verify Cone 3D->4D L=15 & Koszul-6D [[300,20]] witnesses!
     L, sh = 15, (1, 2, 4, 5)

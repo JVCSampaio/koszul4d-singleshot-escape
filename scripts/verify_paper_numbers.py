@@ -104,7 +104,33 @@ def main():
     assert b_map[(2e-3, 32)]["Koszul-138-PureMem"]["combined_fails"] == 10
     assert b_map[(2e-3, 32)]["MS-96-PureMem"]["combined_fails"] == 39
 
-    print("[PASS] ALL v0.2.1 HEADLINE NUMBERS VERIFIED AGAINST RAW OPEN JSON DATASETS!")
+    # 9. v0.2.2 Exact Bilateral d_circ=5* (2-Flag + DEPTH8_T8_HODGE), c2 Convergence, Full Cult+R1, d_T=11* Family & High-Stat Showdown
+    v22e = json.loads((DATA / "v022_exact_2flag_and_family.json").read_text(encoding="utf-8"))
+    v22h = json.loads((DATA / "v022_highstat_vs_ms96.json").read_text(encoding="utf-8"))
+    for b in ("Z", "X"):
+        u2 = v22e["unified_2flag_hodge_d5_exact"][b]
+        assert u2["ticks"]["cx_ticks"] == 34 and u2["mitm_d_circ"]["proven_d_circ_ge_5"] is True
+        assert u2["exact_d_circ"] == 5 and u2["exact_wt5_witness_len"] == 5
+        assert u2["all_wt2_pairs"]["cult_r1_ps_fails"] == 0
+    assert v22e["extended_d11_family"]["Koszul-174"]["d_T_X"]["exact_optimal"] is True
+    assert v22e["extended_d11_family"]["Koszul-174"]["d_T_X"]["upper_bound"] == 11
+    assert v22e["extended_d11_family"]["Koszul-186"]["d_esc_X"]["exact_optimal"] is True
+    assert v22e["extended_d11_family"]["Koszul-186"]["d_esc_X"]["lower_bound"] == 7
+    assert "milp_solver_result" in certs["Koszul-138"]["d_esc_X"] and "highs_status" not in certs["Koszul-138"]["d_esc_X"]
+
+    h_map = {(r["noise_model"], r["p"], r["R"]): r for r in v22h["highstat_showdown"]}
+    assert h_map[("SD6", 1e-3, 32)]["codes"]["MS-96"]["combined_fails"] == 18
+    assert h_map[("SD6", 1e-3, 32)]["codes"]["Koszul-138"]["combined_fails"] == 5
+    assert h_map[("SD6", 1e-3, 32)]["codes"]["Koszul-174"]["combined_fails"] == 1
+    assert h_map[("SD6", 1e-3, 64)]["codes"]["MS-96"]["combined_fails"] == 9
+    assert h_map[("SD6", 1e-3, 64)]["codes"]["Koszul-138"]["combined_fails"] == 1
+    assert h_map[("SD6", 2e-3, 32)]["codes"]["MS-96"]["combined_fails"] == 134
+    assert h_map[("SD6", 2e-3, 32)]["codes"]["Koszul-138"]["combined_fails"] == 59
+    assert h_map[("SD6", 2e-3, 32)]["codes"]["Koszul-186"]["combined_fails"] == 50
+    assert h_map[("SI1000", 2e-3, 32)]["codes"]["MS-96"]["combined_fails"] == 200
+    assert h_map[("SI1000", 2e-3, 32)]["codes"]["Koszul-174"]["combined_fails"] == 83
+
+    print("[PASS] ALL v0.2.2 HEADLINE NUMBERS VERIFIED AGAINST RAW OPEN JSON DATASETS!")
 
 
 if __name__ == "__main__":

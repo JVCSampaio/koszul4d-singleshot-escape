@@ -1,0 +1,735 @@
+{
+  "highstat_showdown": [
+    {
+      "noise_model": "SD6",
+      "p": 0.002,
+      "R": 32,
+      "shots_per_basis": 20000,
+      "total_shots_ZX": 40000,
+      "codes": {
+        "MS-96": {
+          "Z": {
+            "shots": 20000,
+            "fails": 77,
+            "pL_block": 0.00385,
+            "eps_L_per_q_rnd": 2.0090581136278374e-05,
+            "eps_L_ci95": [
+              1.6075772235168984e-05,
+              2.5105633146504935e-05
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 57,
+            "pL_block": 0.00285,
+            "eps_L_per_q_rnd": 1.4864832136640693e-05,
+            "eps_L_ci95": [
+              1.1473933754224674e-05,
+              1.9255984100019496e-05
+            ]
+          },
+          "combined_fails": 134,
+          "combined_shots": 40000,
+          "pL_block": 0.00335,
+          "ci95_block": [
+            0.002829459465693028,
+            0.00396592440014204
+          ],
+          "eps_L_per_q_rnd": 1.747705463572835e-05,
+          "eps_L_ci95": [
+            1.4757547111110547e-05,
+            2.0696710471779234e-05
+          ],
+          "resources": {
+            "n_data": 96,
+            "Q_tot": 224,
+            "d": 8
+          },
+          "cost_weighted_eps_data": 0.0002796328741716536,
+          "cost_weighted_eps_total": 0.0006524767064005251
+        },
+        "Koszul-138": {
+          "Z": {
+            "shots": 20000,
+            "fails": 21,
+            "pL_block": 0.00105,
+            "eps_L_per_q_rnd": 5.471608135798611e-06,
+            "eps_L_ci95": [
+              3.5788119115975903e-06,
+              8.364676751138056e-06
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 38,
+            "pL_block": 0.0019,
+            "eps_L_per_q_rnd": 9.905197243198494e-06,
+            "eps_L_ci95": [
+              7.216690507627632e-06,
+              1.3593967493563675e-05
+            ]
+          },
+          "combined_fails": 59,
+          "combined_shots": 40000,
+          "pL_block": 0.001475,
+          "ci95_block": [
+            0.001143763821395524,
+            0.0019019801466210414
+          ],
+          "eps_L_per_q_rnd": 7.687933381905765e-06,
+          "eps_L_ci95": [
+            5.960494832146779e-06,
+            9.915530047144294e-06
+          ],
+          "resources": {
+            "n_data": 138,
+            "Q_tot": 322,
+            "d": 9
+          },
+          "cost_weighted_eps_data": 0.0001768224677838326,
+          "cost_weighted_eps_total": 0.00041258575816227605
+        },
+        "Koszul-174": {
+          "Z": {
+            "shots": 20000,
+            "fails": 28,
+            "pL_block": 0.0014,
+            "eps_L_per_q_rnd": 7.296748980811785e-06,
+            "eps_L_ci95": [
+              5.048431810261711e-06,
+              1.0545334888978353e-05
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 31,
+            "pL_block": 0.00155,
+            "eps_L_per_q_rnd": 8.079147013173582e-06,
+            "eps_L_ci95": [
+              5.691765617821254e-06,
+              1.1466795579728739e-05
+            ]
+          },
+          "combined_fails": 59,
+          "combined_shots": 40000,
+          "pL_block": 0.001475,
+          "ci95_block": [
+            0.001143763821395524,
+            0.0019019801466210414
+          ],
+          "eps_L_per_q_rnd": 7.687933381905765e-06,
+          "eps_L_ci95": [
+            5.960494832146779e-06,
+            9.915530047144294e-06
+          ],
+          "resources": {
+            "n_data": 174,
+            "Q_tot": 406,
+            "d": 11
+          },
+          "cost_weighted_eps_data": 0.00022295006807526718,
+          "cost_weighted_eps_total": 0.0005202168255089568
+        },
+        "Koszul-186": {
+          "Z": {
+            "shots": 20000,
+            "fails": 24,
+            "pL_block": 0.0012,
+            "eps_L_per_q_rnd": 6.253733447980636e-06,
+            "eps_L_ci95": [
+              4.202528225305535e-06,
+              9.305209496268674e-06
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 26,
+            "pL_block": 0.0013,
+            "eps_L_per_q_rnd": 6.775215241061616e-06,
+            "eps_L_ci95": [
+              4.623631689737451e-06,
+              9.927068574056008e-06
+            ]
+          },
+          "combined_fails": 50,
+          "combined_shots": 40000,
+          "pL_block": 0.00125,
+          "ci95_block": [
+            0.0009483541590302142,
+            0.001647433021248131
+          ],
+          "eps_L_per_q_rnd": 6.514467851825856e-06,
+          "eps_L_ci95": [
+            4.941675973979542e-06,
+            8.587419019878695e-06
+          ],
+          "resources": {
+            "n_data": 186,
+            "Q_tot": 434,
+            "d": 11
+          },
+          "cost_weighted_eps_data": 0.00020194850340660153,
+          "cost_weighted_eps_total": 0.0004712131746154035
+        }
+      },
+      "comparisons_vs_ms96": {
+        "Koszul-138": {
+          "error_reduction_factor": 2.273,
+          "fisher_exact_p_two_sided": 6.679914595707797e-08,
+          "total_qubit_ratio": 1.4375,
+          "cost_error_product_gain": 1.581
+        },
+        "Koszul-174": {
+          "error_reduction_factor": 2.273,
+          "fisher_exact_p_two_sided": 6.679914595707797e-08,
+          "total_qubit_ratio": 1.8125,
+          "cost_error_product_gain": 1.254
+        },
+        "Koszul-186": {
+          "error_reduction_factor": 2.683,
+          "fisher_exact_p_two_sided": 4.516190976141616e-10,
+          "total_qubit_ratio": 1.9375,
+          "cost_error_product_gain": 1.385
+        }
+      }
+    },
+    {
+      "noise_model": "SD6",
+      "p": 0.001,
+      "R": 32,
+      "shots_per_basis": 80000,
+      "total_shots_ZX": 160000,
+      "codes": {
+        "MS-96": {
+          "Z": {
+            "shots": 80000,
+            "fails": 7,
+            "pL_block": 8.75e-05,
+            "eps_L_per_q_rnd": 4.557490020928867e-07,
+            "eps_L_ci95": [
+              2.2076726924336043e-07,
+              9.408194466820063e-07
+            ]
+          },
+          "X": {
+            "shots": 80000,
+            "fails": 11,
+            "pL_block": 0.0001375,
+            "eps_L_per_q_rnd": 7.161948164524645e-07,
+            "eps_L_ci95": [
+              3.9992221445572795e-07,
+              1.282555999737589e-06
+            ]
+          },
+          "combined_fails": 18,
+          "combined_shots": 160000,
+          "pL_block": 0.0001125,
+          "ci95_block": [
+            7.116589020132508e-05,
+            0.00017783724908235205
+          ],
+          "eps_L_per_q_rnd": 5.859702897348384e-07,
+          "eps_L_ci95": [
+            3.706687990989721e-07,
+            9.263176126150796e-07
+          ],
+          "resources": {
+            "n_data": 96,
+            "Q_tot": 224,
+            "d": 8
+          },
+          "cost_weighted_eps_data": 9.375524635757415e-06,
+          "cost_weighted_eps_total": 2.1876224150100636e-05
+        },
+        "Koszul-138": {
+          "Z": {
+            "shots": 80000,
+            "fails": 1,
+            "pL_block": 1.25e-05,
+            "eps_L_per_q_rnd": 6.510457140063153e-08,
+            "eps_L_ci95": [
+              1.1492514384592312e-08,
+              3.6880553555551643e-07
+            ]
+          },
+          "X": {
+            "shots": 80000,
+            "fails": 4,
+            "pL_block": 5e-05,
+            "eps_L_per_q_rnd": 2.6042314338337036e-07,
+            "eps_L_ci95": [
+              1.0127280192229193e-07,
+              6.696622942836683e-07
+            ]
+          },
+          "combined_fails": 5,
+          "combined_shots": 160000,
+          "pL_block": 3.125e-05,
+          "ci95_block": [
+            1.3348203629889783e-05,
+            7.315883704173324e-05
+          ],
+          "eps_L_per_q_rnd": 1.6276294656503154e-07,
+          "eps_L_ci95": [
+            6.952235553914221e-08,
+            3.8104947575057224e-07
+          ],
+          "resources": {
+            "n_data": 138,
+            "Q_tot": 322,
+            "d": 9
+          },
+          "cost_weighted_eps_data": 3.7435477709957254e-06,
+          "cost_weighted_eps_total": 8.734944798990025e-06
+        },
+        "Koszul-174": {
+          "Z": {
+            "shots": 80000,
+            "fails": 0,
+            "pL_block": 0.0,
+            "eps_L_per_q_rnd": 0.0,
+            "eps_L_ci95": [
+              0.0,
+              2.500889396683803e-07
+            ]
+          },
+          "X": {
+            "shots": 80000,
+            "fails": 1,
+            "pL_block": 1.25e-05,
+            "eps_L_per_q_rnd": 6.510457140063153e-08,
+            "eps_L_ci95": [
+              1.1492514384592312e-08,
+              3.6880553555551643e-07
+            ]
+          },
+          "combined_fails": 1,
+          "combined_shots": 160000,
+          "pL_block": 6.25e-06,
+          "ci95_block": [
+            1.1032793203074938e-06,
+            3.5404961778375815e-05
+          ],
+          "eps_L_per_q_rnd": 3.255218450348707e-08,
+          "eps_L_ci95": [
+            5.746249587268437e-09,
+            1.844040899978694e-07
+          ],
+          "resources": {
+            "n_data": 174,
+            "Q_tot": 406,
+            "d": 11
+          },
+          "cost_weighted_eps_data": 9.44013350601125e-07,
+          "cost_weighted_eps_total": 2.202697818069292e-06
+        }
+      },
+      "comparisons_vs_ms96": {
+        "Koszul-138": {
+          "error_reduction_factor": 3.6,
+          "fisher_exact_p_two_sided": 0.010619317087649358,
+          "total_qubit_ratio": 1.4375,
+          "cost_error_product_gain": 2.504
+        },
+        "Koszul-174": {
+          "error_reduction_factor": 18.001,
+          "fisher_exact_p_two_sided": 7.6261334751856e-05,
+          "total_qubit_ratio": 1.8125,
+          "cost_error_product_gain": 9.932
+        }
+      }
+    },
+    {
+      "noise_model": "SD6",
+      "p": 0.001,
+      "R": 64,
+      "shots_per_basis": 30000,
+      "total_shots_ZX": 60000,
+      "codes": {
+        "MS-96": {
+          "Z": {
+            "shots": 30000,
+            "fails": 6,
+            "pL_block": 0.0002,
+            "eps_L_per_q_rnd": 5.208852879023951e-07,
+            "eps_L_ci95": [
+              2.3872162924210016e-07,
+              1.1364871630448192e-06
+            ]
+          },
+          "X": {
+            "shots": 30000,
+            "fails": 3,
+            "pL_block": 0.0001,
+            "eps_L_per_q_rnd": 2.604296545083429e-07,
+            "eps_L_ci95": [
+              8.856815281177433e-08,
+              7.657295461038771e-07
+            ]
+          },
+          "combined_fails": 9,
+          "combined_shots": 60000,
+          "pL_block": 0.00015,
+          "ci95_block": [
+            7.891983669841205e-05,
+            0.0002850811720650591
+          ],
+          "eps_L_per_q_rnd": 3.906542235254662e-07,
+          "eps_L_ci95": [
+            2.0552849722133004e-07,
+            7.42504452033721e-07
+          ],
+          "resources": {
+            "n_data": 96,
+            "Q_tot": 224,
+            "d": 8
+          },
+          "cost_weighted_eps_data": 6.250467576407459e-06,
+          "cost_weighted_eps_total": 1.4584424344950738e-05
+        },
+        "Koszul-138": {
+          "Z": {
+            "shots": 30000,
+            "fails": 0,
+            "pL_block": 0.0,
+            "eps_L_per_q_rnd": 0.0,
+            "eps_L_ci95": [
+              0.0,
+              3.3343856375989134e-07
+            ]
+          },
+          "X": {
+            "shots": 30000,
+            "fails": 1,
+            "pL_block": 3.3333333333333335e-05,
+            "eps_L_per_q_rnd": 8.680699858931717e-08,
+            "eps_L_ci95": [
+              1.5323420088364514e-08,
+              4.917290828965193e-07
+            ]
+          },
+          "combined_fails": 1,
+          "combined_shots": 60000,
+          "pL_block": 1.6666666666666667e-05,
+          "ci95_block": [
+            2.942081974003757e-06,
+            9.440933218008819e-05
+          ],
+          "eps_L_per_q_rnd": 4.3403138527686735e-08,
+          "eps_L_ci95": [
+            7.661683065762759e-09,
+            2.458692119899908e-07
+          ],
+          "resources": {
+            "n_data": 138,
+            "Q_tot": 322,
+            "d": 9
+          },
+          "cost_weighted_eps_data": 9.98272186136795e-07,
+          "cost_weighted_eps_total": 2.329301767652521e-06
+        }
+      },
+      "comparisons_vs_ms96": {
+        "Koszul-138": {
+          "error_reduction_factor": 9.001,
+          "fisher_exact_p_two_sided": 0.021479248260722967,
+          "total_qubit_ratio": 1.4375,
+          "cost_error_product_gain": 6.261
+        }
+      }
+    },
+    {
+      "noise_model": "SI1000",
+      "p": 0.002,
+      "R": 32,
+      "shots_per_basis": 10000,
+      "total_shots_ZX": 20000,
+      "codes": {
+        "MS-96": {
+          "Z": {
+            "shots": 10000,
+            "fails": 103,
+            "pL_block": 0.0103,
+            "eps_L_per_q_rnd": 5.392256737346557e-05,
+            "eps_L_ci95": [
+              4.446239025179821e-05,
+              6.538290181545836e-05
+            ]
+          },
+          "X": {
+            "shots": 10000,
+            "fails": 97,
+            "pL_block": 0.0097,
+            "eps_L_per_q_rnd": 5.0766166848736916e-05,
+            "eps_L_ci95": [
+              4.161537959046502e-05,
+              6.191712411862671e-05
+            ]
+          },
+          "combined_fails": 200,
+          "combined_shots": 20000,
+          "pL_block": 0.01,
+          "ci95_block": [
+            0.008712066073618286,
+            0.011476129261364248
+          ],
+          "eps_L_per_q_rnd": 5.23441292352711e-05,
+          "eps_L_ci95": [
+            4.557311769681771e-05,
+            6.0115319133413614e-05
+          ],
+          "resources": {
+            "n_data": 96,
+            "Q_tot": 224,
+            "d": 8
+          },
+          "cost_weighted_eps_data": 0.0008375060677643376,
+          "cost_weighted_eps_total": 0.0019541808247834544
+        },
+        "Koszul-138": {
+          "Z": {
+            "shots": 10000,
+            "fails": 56,
+            "pL_block": 0.0056,
+            "eps_L_per_q_rnd": 2.924821177119341e-05,
+            "eps_L_ci95": [
+              2.252372920741319e-05,
+              3.7972950764908475e-05
+            ]
+          },
+          "X": {
+            "shots": 10000,
+            "fails": 72,
+            "pL_block": 0.0072,
+            "eps_L_per_q_rnd": 3.763494330721873e-05,
+            "eps_L_ci95": [
+              2.9885623497705183e-05,
+              4.738448588592625e-05
+            ]
+          },
+          "combined_fails": 128,
+          "combined_shots": 20000,
+          "pL_block": 0.0064,
+          "ci95_block": [
+            0.005385667761260222,
+            0.007603910233326265
+          ],
+          "eps_L_per_q_rnd": 3.343989818105353e-05,
+          "eps_L_ci95": [
+            2.8125764631514727e-05,
+            3.975424806512695e-05
+          ],
+          "resources": {
+            "n_data": 138,
+            "Q_tot": 322,
+            "d": 9
+          },
+          "cost_weighted_eps_data": 0.0007691176581642312,
+          "cost_weighted_eps_total": 0.0017946078690498726
+        },
+        "Koszul-174": {
+          "Z": {
+            "shots": 10000,
+            "fails": 32,
+            "pL_block": 0.0032,
+            "eps_L_per_q_rnd": 1.6693251025268196e-05,
+            "eps_L_ci95": [
+              1.1824352022737905e-05,
+              2.356245679724367e-05
+            ]
+          },
+          "X": {
+            "shots": 10000,
+            "fails": 51,
+            "pL_block": 0.0051,
+            "eps_L_per_q_rnd": 2.6630110968706155e-05,
+            "eps_L_ci95": [
+              2.0254289246013357e-05,
+              3.500619962359952e-05
+            ]
+          },
+          "combined_fails": 83,
+          "combined_shots": 20000,
+          "pL_block": 0.00415,
+          "ci95_block": [
+            0.003349280597342023,
+            0.005141161559496935
+          ],
+          "eps_L_per_q_rnd": 2.165932350040034e-05,
+          "eps_L_ci95": [
+            1.7473295219727625e-05,
+            2.6845591745705555e-05
+          ],
+          "resources": {
+            "n_data": 174,
+            "Q_tot": 406,
+            "d": 11
+          },
+          "cost_weighted_eps_data": 0.0006281203815116099,
+          "cost_weighted_eps_total": 0.0014656142235270897
+        }
+      },
+      "comparisons_vs_ms96": {
+        "Koszul-138": {
+          "error_reduction_factor": 1.565,
+          "fisher_exact_p_two_sided": 7.782533432911265e-05,
+          "total_qubit_ratio": 1.4375,
+          "cost_error_product_gain": 1.089
+        },
+        "Koszul-174": {
+          "error_reduction_factor": 2.417,
+          "fisher_exact_p_two_sided": 2.2114218087609483e-12,
+          "total_qubit_ratio": 1.8125,
+          "cost_error_product_gain": 1.333
+        }
+      }
+    },
+    {
+      "noise_model": "SI1000",
+      "p": 0.001,
+      "R": 32,
+      "shots_per_basis": 20000,
+      "total_shots_ZX": 40000,
+      "codes": {
+        "MS-96": {
+          "Z": {
+            "shots": 20000,
+            "fails": 3,
+            "pL_block": 0.00015,
+            "eps_L_per_q_rnd": 7.813082943952665e-07,
+            "eps_L_ci95": [
+              2.657089193114359e-07,
+              2.2971894465539933e-06
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 1,
+            "pL_block": 5e-05,
+            "eps_L_per_q_rnd": 2.6042314338337036e-07,
+            "eps_L_ci95": [
+              4.597042202458823e-08,
+              1.4751586840944242e-06
+            ]
+          },
+          "combined_fails": 4,
+          "combined_shots": 40000,
+          "pL_block": 0.0001,
+          "ci95_block": [
+            3.8888712534214e-05,
+            0.00025711933041544944
+          ],
+          "eps_L_per_q_rnd": 5.208592410710366e-07,
+          "eps_L_ci95": [
+            2.0254929578022995e-07,
+            1.3393344742151925e-06
+          ],
+          "resources": {
+            "n_data": 96,
+            "Q_tot": 224,
+            "d": 8
+          },
+          "cost_weighted_eps_data": 8.333747857136586e-06,
+          "cost_weighted_eps_total": 1.9445411666652035e-05
+        },
+        "Koszul-138": {
+          "Z": {
+            "shots": 20000,
+            "fails": 1,
+            "pL_block": 5e-05,
+            "eps_L_per_q_rnd": 2.6042314338337036e-07,
+            "eps_L_ci95": [
+              4.597042202458823e-08,
+              1.4751586840944242e-06
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 4,
+            "pL_block": 0.0002,
+            "eps_L_per_q_rnd": 1.0417703045773052e-06,
+            "eps_L_ci95": [
+              4.051133605242896e-07,
+              2.6787085046775516e-06
+            ]
+          },
+          "combined_fails": 5,
+          "combined_shots": 40000,
+          "pL_block": 0.000125,
+          "ci95_block": [
+            5.339367280112279e-05,
+            0.00029260956878612073
+          ],
+          "eps_L_per_q_rnd": 6.510821481953144e-07,
+          "eps_L_ci95": [
+            2.7809943159429196e-07,
+            1.5242300223095029e-06
+          ],
+          "resources": {
+            "n_data": 138,
+            "Q_tot": 322,
+            "d": 9
+          },
+          "cost_weighted_eps_data": 1.4974889408492231e-05,
+          "cost_weighted_eps_total": 3.4941408619815206e-05
+        },
+        "Koszul-174": {
+          "Z": {
+            "shots": 20000,
+            "fails": 1,
+            "pL_block": 5e-05,
+            "eps_L_per_q_rnd": 2.6042314338337036e-07,
+            "eps_L_ci95": [
+              4.597042202458823e-08,
+              1.4751586840944242e-06
+            ]
+          },
+          "X": {
+            "shots": 20000,
+            "fails": 0,
+            "pL_block": 0.0,
+            "eps_L_per_q_rnd": 0.0,
+            "eps_L_ci95": [
+              0.0,
+              1.0002833402689149e-06
+            ]
+          },
+          "combined_fails": 1,
+          "combined_shots": 40000,
+          "pL_block": 2.5e-05,
+          "ci95_block": [
+            4.413127504847555e-06,
+            0.00014160931953207583
+          ],
+          "eps_L_per_q_rnd": 1.3020995248691491e-07,
+          "eps_L_ci95": [
+            2.298508949838407e-08,
+            7.376004940162773e-07
+          ],
+          "resources": {
+            "n_data": 174,
+            "Q_tot": 406,
+            "d": 11
+          },
+          "cost_weighted_eps_data": 3.7760886221205325e-06,
+          "cost_weighted_eps_total": 8.810873451614576e-06
+        }
+      },
+      "comparisons_vs_ms96": {
+        "Koszul-138": {
+          "error_reduction_factor": 0.8,
+          "fisher_exact_p_two_sided": 1.0,
+          "total_qubit_ratio": 1.4375,
+          "cost_error_product_gain": 0.557
+        },
+        "Koszul-174": {
+          "error_reduction_factor": 4.0,
+          "fisher_exact_p_two_sided": 0.37498437451170163,
+          "total_qubit_ratio": 1.8125,
+          "cost_error_product_gain": 2.207
+        }
+      }
+    }
+  ],
+  "elapsed_s": 1240.8
+}
