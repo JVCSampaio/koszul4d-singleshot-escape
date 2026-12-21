@@ -2,6 +2,13 @@
 
 All notable changes to `koszul4d-singleshot-escape` are documented here.
 
+## [0.2.4] - 2026-12-21
+
+### Polished (Camera-Ready arXiv Submission)
+- **Tightened arXiv Abstract (~1,640 chars):** Concise scholarly abstract aligned with arXiv metadata guidelines.
+- **Tightened Cubic Scaling Theorem ($\Theta(p^3)$):** Added exact weight-5 witness partition proof ($\binom{5}{2}=10$ colliding weight-2/weight-3 pairs), clarified raw payload (`37.41 MiB`/sector) vs. Python `dict` memory overhead, separated per-logical vs. per-block rates at $p=10^{-4}$ (`observed crossover`, Fisher $p=0.374$), and explicitly bounded the finite-interval empirical slope (`2.63`) against the exact combinatorial proof ($c_1 = c_2 = 0$).
+- **Complete Literature Attribution:** Added Campbell (2019) single-shot foundation and Mian–Gwilliam–Krastanov Koszul–AMC equivalence references; zero esoteric or non-mathematical terminology.
+
 ## [0.2.3] - 2026-12-21
 
 ### Added & Polished (Certified Exact Weight-2 Lookup Decoder -> Cubic $O(p^3)$ Crossover & Final arXiv Polish)

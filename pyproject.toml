@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "koszul4d-singleshot-escape"
-version = "0.2.3"
+version = "0.2.4"
 description = "Single-Shot In-Place Escape and Homological Dimensional Jumping in Odd-Length 3D/4D/6D Koszul qLDPC Codes"
 readme = "README.md"
 license = {text = "Apache-2.0"}
