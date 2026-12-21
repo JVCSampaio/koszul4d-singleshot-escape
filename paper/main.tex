@@ -1,0 +1,295 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,longbibliography,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Iaug}{I_{\mathrm{aug}}}
+\newcommand{\oneL}{\mathbf{1}_L}
+
+\begin{document}
+
+\title{Single-Shot In-Place Escape and Homological Dimensional Jumping\\ in Odd-Length Binomial Koszul qLDPC Codes}
+
+\author{Jo\~ao Vitor Sampaio}
+\email{costa.sampaio163@gmail.com}
+\affiliation{Independent Researcher, Brazil}
+
+\date{December 21, 2026}
+
+\begin{abstract}
+Fault-tolerant state injection and magic-state transfer into high-rate quantum low-density parity-check (qLDPC) memories face a fundamental space-time bottleneck: two-dimensional bivariate bicycle and 2BGA codes support in-place escape but lack bilateral metachecks (requiring multi-round extraction or heavy post-selection), whereas existing 3D-to-4D single-shot factories double the physical qubit footprint via inter-block teleportation. Here we bridge both regimes by proving an odd-length Chinese Remainder Theorem (CRT) decomposition for $D$-dimensional binomial Koszul complexes over $\F_2[\Z_L]$ ($L$ odd). For $D=4$, replicating any cyclic CSS root code $C = [[L, 1, d_X/d_Z]]$ across the six 2-cell sectors yields exact zero-padding in-place escape into a $4$-cycle-free, weight-6, bilaterally single-shot code $[[6L, 6, d_T]]$ with $n_{\mathcal{I}_X} = 3 r_X^C$ and $n_{\mathcal{I}_Z} = 3 r_Z^C$ shared stabilizers. We certify exact minimum distances via HiGHS integer programming---yielding $[[90, 6, 6^*]]$, $[[102, 6, 7^*]]$, and $[[138, 6, 9^*]]$---and introduce two circuit-level optimizations: a cyclic-orbit MILP sparsifier for Round-1 escape detectors (eliminating weight-$L$ RREF hubs and cutting active DEM edges by $34\%$--$41\%$) and a zero-idle Depth-8 interleaved anti-hook schedule (\textsc{T8-Depth8}). Together they reduce single-round ($R=1$) circuit-level SD6 logical error rates under open external \texttt{ldpc} \textsc{BP+OSD-CS10} (serial) by $39.9\times$--$103.4\times$ at $p = 2\times 10^{-3}$, reaching $P_L = 7.50\times 10^{-4}$ (\textsc{BP+OSD-CS10}) and $1.75\times 10^{-4}$ (open Apache-2.0 zero-OSD \textsc{Simd8}) on $[[138, 6, 9^*]]$ at $p=10^{-3}$ in a single round. Reusing idle opposite-sector ancillas as Chao--Reichardt flags yields zero-extra-qubit end-to-end fault-tolerant cultivation into $[[90, 6, 6^*]]$ ($d_{\mathrm{circ}}=3$, $P_L(|T\rangle) = 3.09\times 10^{-5}$ at $p=10^{-3}$) and into $[[102, 6, 7^*]]$ via cyclic quadratic-residue $[[17,1,5]]$ with fold-transversal Hadamard ($22$ total CX ticks, $0/194{,}850$ accepted logical errors at $p=5\times 10^{-4}$ and $0/62{,}562$ at $p=10^{-3}$). Finally, we prove two general dimensional-jumping theorems: a \emph{zero-divisor Koszul cone rescue} lifting $3\mathrm{D}\to 4\mathrm{D}$ in-place jumps from $d=1^*$ to exact $4^*/3^*$ when $\gcd(s_3, L) > 1$, and a \emph{6D cohomological polarization law} preserving $12/12$ logicals in $2\times 4\mathrm{D}\to 6\mathrm{D}$ jumps with exact $d_{\mathrm{switch}} = 6^*/6^*$ on $[[300,20]]$ versus collapse to $3^*/3^*$ under inverted polarization on $[[460,20]]$. All circuits, certificates, and benchmarks are open-source and reproducible.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+High-rate quantum low-density parity-check (qLDPC) codes dramatically reduce the physical qubit overhead of fault-tolerant quantum memory relative to surface codes~\cite{bravyi2024gross,lin2025amc,sampaio2026koszul4d}. Converting this memory advantage into low-overhead universal fault-tolerant quantum computation, however, hinges on the space-time cost of preparing and injecting high-fidelity logical and non-Clifford magic states ($|T\rangle$, $|H\rangle$, $|CCZ\rangle$) into the qLDPC register.
+
+Very recent advances have sharpened two complementary paradigms. First, \emph{in-place escape}~\cite{gu2026inplace} and \emph{parallel escape}~\cite{parallel2026escape} prepare compact root codes directly on the physical qubits of a larger two-dimensional bivariate bicycle (BB) or two-block group algebra (2BGA) code and ``escape'' into the target memory by measuring the target stabilizers---avoiding spatial qubit doubling ($1\times$ footprint). Because 2D 2BGA codes lack bilateral metachecks, however, escaping faults require multiple rounds of syndrome extraction or restrictive post-selection. Second, four-dimensional single-shot magic-state factories~\cite{quadcycle2026ss} exploit metachecks to suppress time overhead, but inject states from a separate 3D tricycle block into a 4D quadcycle block via teleportation, doubling the physical qubit budget during injection.
+
+In this work, we combine the strengths of both approaches---$1\times$ physical qubit footprint (zero padding) and single-round ($R=1$) bilateral metacheck protection---by establishing an exact algebraic bridge between odd-length cyclic CSS codes and $D$-dimensional binomial Koszul complexes ($D \in \{3, 4, 6\}$) over $\F_2[\Z_L]$. Every claim in this paper is backed by exact $\F_2$ assertions, HiGHS mixed-integer linear programming (MILP) certificates, and Stim 1.16 circuit-level simulations under standard six-step depolarizing noise (SD6), evaluated exclusively with open-source, independently reproducible decoders (\texttt{ldpc 2.4.1}~\cite{roffe2022ldpc} and the Apache-2.0 zero-OSD \textsc{Simd8} decoder of Ref.~\cite{sampaio2026koszul4d}).
+
+% ==============================================================================
+\section{Odd-Length CRT In-Place Escape in 4D Binomial Koszul Codes}
+\label{sec:crt}
+
+\subsection{Chain Complex and Semisimple Algebra}
+For an odd integer $L \ge 7$ and four shifts $s = (s_0, s_1, s_2, s_3) \in \Z_L^4$, let $A_i = I_L + x^{s_i} \in R = \F_2[\Z_L]$. The 4D binomial Koszul complex $K_{4\mathrm{D}}(A_0, A_1, A_2, A_3)$ has graded modules $C_r \cong R^{\binom{4}{r}}$ with $C_2 \cong R^6$ indexing $n = 6L$ physical data qubits across the six ordered planes $\mathcal{P} = \{(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)\}$. Its check and bilateral metacheck matrices are
+\begin{equation}
+H_Z = \partial_2 \in \F_2^{4L \times 6L}, \quad H_X = \partial_3^{\mathsf{T}} \in \F_2^{4L \times 6L},
+\end{equation}
+\begin{equation}
+M_Z = \partial_1 = [A_0, A_1, A_2, A_3], \quad M_X = \partial_4^{\mathsf{T}} = [A_0^{\mathsf{T}}, A_1^{\mathsf{T}}, A_2^{\mathsf{T}}, A_3^{\mathsf{T}}],
+\end{equation}
+satisfying $H_X H_Z^{\mathsf{T}} = 0$, $M_Z H_Z = 0$, and $M_X H_X = 0$ identically, with uniform check weight $6$ and metacheck weight $8$.
+
+Because $L$ is odd, $\gcd(x^L - 1, L x^{L-1}) = 1$ over $\F_2$, so $x^L - 1$ is square-free and the Chinese Remainder Theorem (CRT) yields the exact orthogonal idempotent splitting
+\begin{equation}
+\F_2[\Z_L] \;\cong\; \F_2 \oneL \;\oplus\; \Iaug,
+\label{eq:crt}
+\end{equation}
+where $\oneL = \sum_{t=0}^{L-1} x^t$ has odd weight $L$ ($\oneL^2 = \oneL$) and $\Iaug = \langle 1 + x \rangle$ is the $(L-1)$-dimensional even-weight augmentation ideal.
+
+\begin{theorem}[Odd-Length CRT In-Place Escape]
+\label{thm:crt}
+Let $T = K_{4\mathrm{D}}(A_0, A_1, A_2, A_3)$ over $\F_2[\Z_L]$ ($L$ odd) satisfy exactness on $\Iaug$, i.e., $\mathrm{rank}_{\Iaug}(\partial_2) = \mathrm{rank}_{\Iaug}(\partial_3^{\mathsf{T}}) = 3$, so $T$ encodes $k = 6$ logical qubits with canonical logical basis $\bar{X}_s = \bar{Z}_s = \oneL^{(s)}$ supported on sector $s \in \{0,\dots,5\}$. Let $C = [[L, 1, d_X/d_Z]]$ be any cyclic CSS root code with even-weight stabilizers ($H_X^C, H_Z^C \subset \Iaug$) and logical operators $\bar{X}_C = \bar{Z}_C = \oneL$, and define the zero-padding source code $S = C^{\oplus 6}$ on the same $6L$ physical qubits. Then:
+\begin{enumerate}
+    \item $S$ and $T$ share identical logical operators on all $k = 6$ qubits ($k_{\mathrm{shared}} = 6$, $\Delta k_X = \Delta k_Z = 0$);
+    \item The shared stabilizer subgroups $\mathcal{I}_X = \mathrm{row}(H_X^S) \cap \mathrm{row}(H_X^T)$ and $\mathcal{I}_Z = \mathrm{row}(H_Z^S) \cap \mathrm{row}(H_Z^T)$ have exact dimensions
+    \begin{equation}
+    n_{\mathcal{I}_X} = 3\, r_X^C, \qquad n_{\mathcal{I}_Z} = 3\, r_Z^C,
+    \end{equation}
+    where $r_X^C = \mathrm{rank}(H_X^C)$ and $r_Z^C = \mathrm{rank}(H_Z^C)$;
+    \item Because $M_X H_X^T = 0$ and $M_Z H_Z^T = 0$, the entire bilateral metacheck spaces satisfy $\mathrm{row}(M_X) \subset D_X^{(1)}$ and $\mathrm{row}(M_Z) \subset D_Z^{(1)}$, where $D^{(1)} = \{u \in \F_2^{4L} : u H_T \in \mathrm{row}(H_S)\}$ is the space of deterministic Round-1 escape detectors.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Eq.~\eqref{eq:crt}, every matrix $A_i = 1 + x^{s_i}$ vanishes on $\F_2 \oneL$ and restricts to an endomorphism of $\Iaug$. Exactness on $\Iaug$ forces $\ker(\partial_2) \cap \Iaug^6 = \mathrm{im}(\partial_3) \cap \Iaug^6$, so the homology $H_2(K_{4\mathrm{D}}) \cong (\F_2 \oneL)^6$ coincides identically with the logical space of $C^{\oplus 6}$. On each simple Wedderburn component $\F_2[x]/(f_j(x))$ of $\Iaug$, $H_X^C$ has scalar indicator $\chi_X(f_j) \in \{0,1\}$ while $\partial_3^{\mathsf{T}}$ has rank $3$ over that field; intersecting $(H_X^C)^{\oplus 6}$ with $\mathrm{row}(H_X^T)$ therefore contributes $3\deg(f_j)$ whenever $\chi_X(f_j) = 1$, summing to $3 \sum \chi_X(f_j)\deg(f_j) = 3 r_X^C$. The Z-sector follows symmetrically. Finally, $u \in \mathrm{row}(M)$ implies $u H_T = 0 \in \mathrm{row}(H_S)$, so $\mathrm{row}(M) \subset D^{(1)}$.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\caption{Certified odd-length 4D binomial Koszul CRT escape families (all $k=6$, check weight $6/6$, metacheck weight $8/8$). Asterisks ($^*$) denote globally optimal exact minimum distances certified via HiGHS MILP (\texttt{mip\_rel\_gap=0}); unmarked values denote best verified MILP upper bounds within solver time limits. All three $L \ge 15$ families are completely free of Tanner-graph 4-cycles ($c_4 = 0/0$).}
+\label{tab:algebra}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Family ($n, k$) & Shifts $(s_0,s_1,s_2,s_3)$ & Root $C = [[L,1]]$ & $c_4$ ($X/Z$) & $n_{\mathcal{I}_X}/n_{\mathcal{I}_Z}$ & $d_{\mathrm{esc}}$ ($X/Z$) & $d_T$ ($X/Z$) & $Q_{\mathrm{tot}} = 14L$ \\
+\midrule
+Koszul-42 $[[42,6,4^*]]$ & $(1,2,3,4)$ & Steane $[[7,1,3]]$ & $21/21$ & $9/9$ & $3^*/3^*$ & $4^*/4^*$ & $98$ \\
+Koszul-90 $[[90,6,6^*]]$ & $(1,2,4,5)$ & Tetra $[[15,1,7/3]]$ & $0/0$ & $12/30$ & $6^*/3^*$ & $6^*/6^*$ & $210$ \\
+Koszul-102 $[[102,6,7^*]]$ & $(1,2,4,5)$ & Cyclic QR $[[17,1,5]]$ & $0/0$ & $24/24$ & $5^*/5^*$ & $7^*/7^*$ & $238$ \\
+Koszul-138 $[[138,6,9^*]]$ & $(1,3,5,7)$ & Golay $[[23,1,7]]$ & $0/0$ & $33/33$ & $7/7$ & $9^*/9^*$ & $322$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:algebra} summarizes the four concrete odd-length families certified via HiGHS MILP. Crucially, the cyclic quadratic-residue root $[[17,1,5]]$ of Koszul-102 has $8$ weight-$6$ X-checks and $8$ weight-$6$ Z-checks interrelated by the exact fold-transversal Hadamard
+\begin{equation}
+\bar{H} = \mathrm{PERM}_{x \mapsto 3x} \circ H^{\otimes 17},
+\end{equation}
+which maps $\mathrm{row}(H_X^C) \leftrightarrow \mathrm{row}(H_Z^C)$ and fixes $\mathbf{1}_{17}$, enabling native magic-state cultivation of $|H\rangle$ (Clifford-equivalent to $|T\rangle$) directly on the Koszul-102 root blocks. Conversely, even-length 4D Koszul codes such as $[[144, 12, 8]]$ over $\Z_{24}$ fail Eq.~\eqref{eq:crt} because $x^{24}-1 = (x^3-1)^8$ is non-semisimple, explaining why odd $L$ is algebraically indispensable.
+
+% ==============================================================================
+\section{Round-1 MILP-Orbit Sparsification and Depth-8 Zero-Idle Scheduling}
+\label{sec:circuits}
+
+\subsection{Eliminating Round-1 RREF Hubs via MILP-Orbit Sparsification}
+During the first syndrome-extraction round of in-place escape, deterministic detectors are linear combinations $u \in D^{(1)} = \{u : u H_T \in \mathrm{row}(H_S)\}$. Computing a naive RREF basis of $D^{(1)}$ yields dense global detectors of weight $17$--$21$, producing high-degree hub nodes in the active Detector Error Model (DEM) that trap belief propagation.
+
+Because both $H_S$ and $H_T$ commute with the cyclic shift $x$ of $\Z_L$, $D^{(1)}$ is invariant under cyclic shifts. Our \textsc{MILP-Orbit} algorithm seeds the basis with the exact weight-$8$ metacheck orbit $M$ and iteratively extracts minimum-weight out-of-span orbit representatives via HiGHS MILP. Across Koszul-90, Koszul-102, and Koszul-138, \textsc{MILP-Orbit} compresses maximum Round-1 detector weight from $17$--$21$ down to $7$--$8$ ($3$--$4$ on Koszul-90 Z) and reduces total Round-1 nonzeros by $34\%$--$41\%$.
+
+\subsection{Depth-8 Zero-Idle Interleaved Anti-Hook Schedule (\textsc{T8-Depth8})}
+Every data qubit in a 4D binomial Koszul complex participates in exactly $8$ CNOTs ($4$ Z-checks and $4$ X-checks). Sequential Z-then-X extraction (Depth 12) leaves data qubits idling for half of every round, introduces weight-3 inter-sector hooks (reducing $d_{\mathrm{circ}}$ to $4^*$ on Koszul-90/102 Z), and exposes X-memory to $9\times$--$56\times$ higher noise accumulation. Mapping our verified $6 \times 8$ interleaved anti-hook table \textsc{T8}~\cite{sampaio2026koszul4d} onto odd-length Koszul-4D achieves $100\%$ data-qubit utilization ($0$ idle data ticks across all $8$ CNOT layers), restores Z$\leftrightarrow$X symmetry, and preserves true escape circuit distance under noisy input ($p_{\mathrm{in}} = 10^{-3}$: exact $d_{\mathrm{circ}} = 3^*$ on Koszul-90 X, upper-bounded by $d_{\mathrm{esc}} = 5^*$ on Koszul-102 Z, versus $4^*$ for unflagged Depth-12).
+
+\begin{table}[t]
+\centering
+\caption{Ablation of Round-1 basis (\textsc{RREF} vs. \textsc{MILP-Orbit}) and schedule (\textsc{NoFlg-D12} vs. \textsc{T8-Depth8}) on $R=1$ X-memory escape at SD6 $p = 2\times 10^{-3}$ using 100\% open decoders ($5{,}000$ shots \textsc{PubSimd8}, $3{,}000$ shots \texttt{ldpc}).}
+\label{tab:ablation}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Code & Configuration & \textsc{PubSimd8} & \textsc{OSD10-ser} & \textsc{LSD7-par} \\
+\midrule
+Koszul-102 & D12 [\textsc{RREF}] & $0.0922$ & $0.2273$ & $0.1803$ \\
+Koszul-102 & D12 [\textsc{MILP-Orbit}] & $0.0486$ & $0.0570$ & $0.1147$ \\
+Koszul-102 & \textbf{T8-Depth8} [\textsc{MILP}] & $\mathbf{0.0016}$ & $\mathbf{0.0057}$ & $\mathbf{0.0127}$ \\
+\midrule
+Koszul-138 & D12 [\textsc{RREF}] & $0.1184$ & $0.2793$ & $0.3020$ \\
+Koszul-138 & D12 [\textsc{MILP-Orbit}] & $0.0534$ & $0.0693$ & $0.2240$ \\
+Koszul-138 & \textbf{T8-Depth8} [\textsc{MILP}] & $\mathbf{0.0018}$ & $\mathbf{0.0027}$ & $\mathbf{0.0267}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} and Fig.~\ref{fig:t8_scaling} quantify the impact under strictly open decoders: \textsc{MILP-Orbit} alone cuts external \textsc{BP+OSD-CS10 (ms-serial, 100 iter)} error by $4.0\times$, and combining it with \textsc{T8-Depth8} yields a **$39.9\times$** total reduction on Koszul-102 and **$103.4\times$** on Koszul-138 at $p = 2\times 10^{-3}$. At SD6 $p = 10^{-3}$ in a single round ($R=1$, $0\%$ post-selection), Koszul-138 reaches $P_L(\mathrm{block}) = 7.50\times 10^{-4}$ under \textsc{BP+OSD-CS10 (serial)} ($20{,}000$ blocks) and $1.75\times 10^{-4}$ under public Apache-2.0 zero-OSD \textsc{Simd8} ($200{,}000$ blocks), maintaining $3.50\times 10^{-4}$ even with noisy input $p_{\mathrm{in}} = p = 10^{-3}$ (Table~\ref{tab:open_curves}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_t8_singleshot_scaling.pdf}
+\caption{(a) High-statistics $R=1$ \textsc{T8-Depth8} single-shot in-place escape scaling under SD6 noise using exclusively open decoders: public Apache-2.0 zero-OSD \textsc{Simd8} ($30\mathrm{k}$--$200\mathrm{k}$ blocks/point) and external \texttt{ldpc 2.4.1} \textsc{BP+OSD-CS10 (ms-serial, 100 iter)} ($4\mathrm{k}$--$20\mathrm{k}$ blocks/point). Dotted reference lines show theoretical $p^2$, $p^3$, and $p^4$ slopes. (b) Stage-2 ablation at $p=2\times 10^{-3}$ demonstrating the $39.9\times$--$103.4\times$ error suppression from \textsc{MILP-Orbit} + \textsc{T8-Depth8}.}
+\label{fig:t8_scaling}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Open-decoder $R=1$ \textsc{T8-Depth8} single-shot escape block error rates $P_L$ (averaged over Z and X memories) at SD6 $p = 10^{-3}$ ($0\%$ post-selection).}
+\label{tab:open_curves}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Code & $p_{\mathrm{in}}$ & \textsc{PubSimd8} ($0\%$ OSD) & \textsc{OSD10-ser} & \textsc{LSD7-par} \\
+\midrule
+Koszul-90 & $0$ & $2.74\times 10^{-3}$ & $1.20\times 10^{-2}$ & $9.30\times 10^{-3}$ \\
+Koszul-102 & $0$ & $2.60\times 10^{-4}$ & $1.25\times 10^{-3}$ & $4.20\times 10^{-3}$ \\
+Koszul-138 & $0$ & $\mathbf{1.75\times 10^{-4}}$ & $\mathbf{7.50\times 10^{-4}}$ & $5.45\times 10^{-3}$ \\
+Koszul-102 & $10^{-3}$ & $6.70\times 10^{-4}$ & $2.70\times 10^{-3}$ & $7.90\times 10^{-3}$ \\
+Koszul-138 & $10^{-3}$ & $\mathbf{3.50\times 10^{-4}}$ & $\mathbf{1.30\times 10^{-3}}$ & $1.01\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Zero-Extra-Qubit End-to-End Fault-Tolerant Cultivation}
+\label{sec:end2end}
+
+To eliminate ideal-state-preparation caveats and enable direct end-to-end comparison with Ref.~\cite{gu2026inplace}, we construct full circuit-level Stage-1 fault-tolerant preparation and verification protocols directly on the $14L$ physical qubits of Koszul-90 ($210$ qubits) and Koszul-102 ($238$ qubits), using \emph{zero} additional physical qubits.
+
+In both protocols, preparing $|+_L\rangle^{\otimes 6}$ (resp. $|0_L\rangle^{\otimes 6}$) initializes all $6L$ data qubits in $|+\rangle^{\otimes 6L}$ (resp. $|0\rangle^{\otimes 6L}$), projects into the cyclic root code via one round of Chao--Reichardt flagged opposite-sector stabilizer measurements---reusing the idle opposite-sector ancillas of the 4D block as flags to catch $100\%$ of weight-$2$ and weight-$3$ hooks---verifies via one parallel round of same-sector root checks, applies a noisy transversal gate layer (\texttt{DEPOLARIZE1}$(p)$ modeling $T^{\otimes 90}$ on $[[15,1,3]]$ or fold-transversal $\bar{H}$ on $[[17,1,5]]$), and immediately executes $R=1$ \textsc{T8-Depth8} in-place escape. Random Stage-1 projection outcomes are deterministically folded into the Stage-2 Round-1 detectors via exact GF(2) row-space coordinates.
+
+\begin{itemize}
+    \item \textbf{End-to-End FT Flagged $[[15,1,3]] \to$ Koszul-90 ($210$q):} Flagging all $60$ weight-$4$ Z-checks eliminates weight-$2$ Z-hooks and restores exact $d_{\mathrm{circ}} = 3$ (quadratic slope $1.95$). Under \textsc{Cult+R1-PS} (Stage-1 flags/checks plus Round-1 escape detectors $= 0$), both \textsc{PubSimd8} and \textsc{BP+OSD-CS10} achieve identical end-to-end logical error rates of $1.14\times 10^{-5}$ per $|T\rangle$ ($1/87{,}774$, $36.6\%$ joint acceptance) at $p = 5\times 10^{-4}$ and $3.09\times 10^{-5}$ ($1/32{,}322$, $13.5\%$ acc.) at $p = 10^{-3}$---a $280\times$ improvement over unflagged Gaussian-elimination preparation ($8.60\times 10^{-3}$).
+    \item \textbf{End-to-End FT Flagged $[[17,1,5]] \to$ Koszul-102 ($238$q, $22$ total CX ticks):} All $48$ flagged weight-$6$ projection checks complete in $8$ CX ticks, the $48$ parallel verification checks in $6$ ticks, and Stage-2 \textsc{T8-Depth8} in $8$ ticks ($22$ CX ticks end-to-end). Stim's error search finds zero undetectable logical faults of weight $\le 4$ on both Z and X ($d_{\mathrm{circ}} \ge 5$). Without any post-selection ($100\%$ active), \textsc{PubSimd8} achieves $P_L = 8.33\times 10^{-4}$ at $p = 5\times 10^{-4}$ and $4.51\times 10^{-3}$ at $p = 10^{-3}$ (empirical slope $2.44$--$2.84$, $10.4\times$ below \textsc{BP+OSD-CS10}). Under \textsc{Cult+R1-PS}, \textbf{both} open decoders record \textbf{$0/194{,}850$} accepted logical errors at $p = 5\times 10^{-4}$ ($95\%$ upper bound $< 1.5\times 10^{-5}$, joint $V_{\mathrm{ST}} = 8{,}276$ qubit-ticks/logical) and \textbf{$0/62{,}562$} at $p = 10^{-3}$ ($< 4.8\times 10^{-5}$).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_end2end_ft_cultivation.pdf}
+\caption{Zero-extra-qubit end-to-end fault-tolerant flagged cultivation into $R=1$ \textsc{T8-Depth8} escape under SD6 noise using 100\% open decoders. (a) $[[15,1,3]] \to$ Koszul-90 ($d_{\mathrm{circ}}=3$). (b) $[[17,1,5]] \to$ Koszul-102 ($22$ total CX ticks, $d_{\mathrm{circ}} \ge 5$), reaching $0/194{,}850$ accepted logical errors at $p=5\times 10^{-4}$ and $0/62{,}562$ at $p=10^{-3}$ for both \textsc{BP+OSD-CS10} and \textsc{PubSimd8}.}
+\label{fig:end2end}
+\end{figure*}
+
+% ==============================================================================
+\section{Homological Dimensional Jumping: $3\mathrm{D} \to 4\mathrm{D}$ and $2\times 4\mathrm{D} \to 6\mathrm{D}$}
+\label{sec:dimjump}
+
+We now show that odd-length Koszul in-place switching extends beyond 4D roots into a unified $3\mathrm{D} \leftrightarrow 4\mathrm{D} \leftrightarrow 6\mathrm{D}$ homological hierarchy governed by two exact algebraic laws (Fig.~\ref{fig:dimjump}).
+
+\subsection{Zero-Divisor Koszul Cone Rescue ($3\mathrm{D} \to 4\mathrm{D}$)}
+A 4D Koszul complex factors canonically as the mapping cone of a 3D complex:
+\begin{equation}
+K_{4\mathrm{D}}(A_0, A_1, A_2, A_3) = K_{3\mathrm{D}}(A_0, A_1, A_2) \otimes_R (R \xrightarrow{A_3} R),
+\end{equation}
+splitting its $6L$ qubits into $C_2^{(4\mathrm{D})} = C_2^{(3\mathrm{D})}[0,1,3] \oplus C_1^{(3\mathrm{D})}[2,4,5]$. Exhaustive evaluation of all $720$ sector permutations of two naive copies of 3D Odd Lens $[[45,3,7^*/3^*]]$ into Koszul-90 yields $d_{\mathrm{esc}} = 3^*/1^*$ at best (confirming an algebraic $d=1$ obstruction).
+
+\begin{theorem}[Zero-Divisor Koszul Cone Rescue]
+\label{thm:cone}
+Consider the canonical Koszul cone in-place jump $S_{\mathrm{cone}} = K_{3\mathrm{D}}(C_2)[0,1,3] \oplus K_{3\mathrm{D}}(C_1)[2,4,5] \to K_{4\mathrm{D}}(A_0,A_1,A_2,A_3)$ on the same $6L$ physical qubits ($6/6$ logicals preserved).
+\begin{enumerate}
+    \item If $\gcd(s_3, L) = 1$, then $A_3 = 1 + x^{s_3}$ is invertible on $\Iaug$, restricting shared stabilizers to the $L-1$ uncoupled cone rows ($n_{\mathcal{I}_X} = n_{\mathcal{I}_Z} = L-1$) and forcing $d_{\mathrm{jump}}^X = 1^*$ (verified on $L=23$: $n_{\mathcal{I}} = 22/22$, $d_{\mathrm{jump}} = 1^*/4^*$).
+    \item If $\gcd(s_3, L) = g > 1$, then $A_3$ is a zero-divisor with annihilator $\sum_{r=0}^{L/g-1} x^{r s_3}$, generating $2(g-1)$ additional shared stabilizers in each sector ($n_{\mathcal{I}_X} = n_{\mathcal{I}_Z} = (L-1) + 2(g-1)$) that decouple the cone coupling term. On Koszul-90 ($L=15, s_3=5, g=5$), this yields $n_{\mathcal{I}} = 22/22$ and rescues the exact in-place jump distance on the three 3D logicals to $d_{\mathrm{jump}}(X/Z) = 4^*/3^*$ (MILP-certified exact).
+\end{enumerate}
+\end{theorem}
+
+\subsection{6D Cohomological Polarization Law ($2\times 4\mathrm{D} \to 6\mathrm{D}$)}
+Extending the binomial Koszul complex to $D=6$ ($n = 20L$, $k = 20$, weight-$8$ checks, two-level metacheck towers $M_1$ weight $10$ and $M_2$ weight $12$) produces $c_4 = 0/0$ codes \textsc{Koszul-6D} $[[300,20]]$ ($\Z_{15}$, shifts $(1,2,4,5,3,6)$) and $[[460,20]]$ ($\Z_{23}$, shifts $(1,3,5,7,2,4)$) satisfying the 6D CRT theorem $n_{\mathcal{I}_X} = 10 r_X^C$, $n_{\mathcal{I}_Z} = 10 r_Z^C$.
+
+The $20$ qubit sectors $C_3^{(6\mathrm{D})}$ decompose canonically into two disjoint 4D Koszul slices $A = \{(i,j,5)\}$ and $B = \{(i,j,4)\}$ ($12$ sectors carrying $12$ logicals) plus eight complement sectors $C_3^{(4\mathrm{D})} = \{(i,j,k)\}$ ($4$ sectors) and $C_1^{(4\mathrm{D})} = \{(i,4,5)\}$ ($4$ sectors). Initializing the eight complement sectors in single-qubit product states preserves all $12/12$ logical qubits unmeasured and exhibits a sharp cohomological polarization phase transition (Table~\ref{tab:6d} and Fig.~\ref{fig:dimjump}b): matching the complement bases to the chain/cochain boundary orientation ($C_3^{(4\mathrm{D})} = |+\rangle^{\otimes 4L}$, $C_1^{(4\mathrm{D})} = |0\rangle^{\otimes 4L}$) increases shared stabilizers by $2.33\times$ ($154/154$ on $[[460,20]]$) and preserves exact $d_{\mathrm{switch}} = 6^*/6^*$ on $[[300,20]]$ and upper bound $\le 9/12$ on $[[460,20]]$, whereas inverting the polarization ($|0\rangle, |+\rangle$) collapses $[[460,20]]$ to exact $3^*/3^*$.
+
+\begin{table}[t]
+\centering
+\caption{Cohomological polarization law for $2\times 4\mathrm{D} \to 6\mathrm{D}$ in-place jumping of $12/12$ surviving logicals ($^*$ = exact MILP global optimum; $\le$ = MILP upper bound within $45\,\mathrm{s}$).}
+\label{tab:6d}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Complement Polarization & Koszul-6D $[[300,20]]$ & Koszul-6D $[[460,20]]$ \\
+$(C_3^{(4\mathrm{D})}, C_1^{(4\mathrm{D})})$ & $n_{\mathcal{I}_X}/n_{\mathcal{I}_Z}$, $d_{\mathrm{sw}}(X/Z)$ & $n_{\mathcal{I}_X}/n_{\mathcal{I}_Z}$, $d_{\mathrm{sw}}(X/Z)$ \\
+\midrule
+\textbf{Matched ($|+\rangle, |0\rangle$)} & $\mathbf{98/98,\; 6^*/6^*}$ & $\mathbf{154/154,\; \le 9 / \le 12}$ \\
+Inverted ($|0\rangle, |+\rangle$) & $54/54,\; \le 6 / \le 6$ & $66/66,\; 3^*/3^*$ \\
+Uniform $+$ ($|+\rangle, |+\rangle$) & $104/48,\; \le 6 / \le 6$ & $154/66,\; 3^*/\le 12$ \\
+Uniform $0$ ($|0\rangle, |0\rangle$) & $48/104,\; 6^*/\le 6$ & $66/154,\; \le 9/3^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_dimensional_jumping_tower.pdf}
+\caption{Homological dimensional jumping theorems. (a) $3\mathrm{D}\to 4\mathrm{D}$ zero-divisor Koszul cone rescue: controlled zero-divisor shift $\gcd(s_3=5, L=15)=5$ lifts the in-place jump distance from $1^*$ to exact $4^*/3^*$ ($6/6$ logicals, $1\times$ qubits). (b) $2\times 4\mathrm{D}\to 6\mathrm{D}$ cohomological polarization phase transition on Koszul-6D $[[460,20]]$ ($12/12$ surviving logicals).}
+\label{fig:dimjump}
+\end{figure*}
+
+% ==============================================================================
+\section{Discussion and Outlook}
+\label{sec:discussion}
+
+We have established a unified, fully open-source framework for single-shot in-place escape and homological dimensional jumping across odd-length 3D, 4D, and 6D binomial Koszul qLDPC codes. By proving that semisimple CRT splitting over odd $\Z_L$ unlocks zero-padding single-round escape, and pairing it with \textsc{MILP-Orbit} Round-1 sparsification, \textsc{T8-Depth8} zero-idle extraction, and zero-extra-qubit Chao--Reichardt flagging, we demonstrate end-to-end fault-tolerant state injection reaching $0/194{,}850$ accepted logical errors at $p=5\times 10^{-4}$ ($0/62{,}562$ at $p=10^{-3}$) on $[[17,1,5]] \to$ Koszul-102 in $22$ total CX ticks using exclusively open decoders.
+
+Two natural directions remain open. First, replacing naive joint $6$-block restarts in Stage-1 cultivation with independent per-sector reset/re-cultivation before the $1$-round escape will substantially increase acceptance rates at $p = 10^{-3}$. Second, because the composite Round-1 escape DEMs exhibit structured short cycles where standard parallel BP+LSD degrades by an order of magnitude relative to serial BP+OSD-CS10 and zero-OSD ensemble decoders, we publish all pre-generated `.stim` and `.dem` artifacts at \url{https://github.com/JVCSampaio/koszul4d-singleshot-escape} as an open decoding benchmark. In parallel to this open release, we maintain a separate proprietary zero-OSD hardware-oriented decoder; interested researchers are invited to verify its performance via blind syndrome benchmarks against these public DEMs.
+
+\begin{acknowledgments}
+All code, exact MILP distance certificates, pre-generated Stim circuits, and open benchmark datasets are publicly available under the Apache-2.0 license at \url{https://github.com/JVCSampaio/koszul4d-singleshot-escape}. In accordance with arXiv disclosure guidelines, AI coding assistants were used to assist with Python/Stim software engineering, MILP script automation, and LaTeX formatting; all algebraic theorems, code constructions, experimental designs, and verification audits were formulated and validated by the author.
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+
+\bibitem{bravyi2024gross}
+S.~Bravyi, A.~W.~Cross, J.~M.~Gambetta, D.~Maslov, P.~Rall, and T.~J.~Yoder,
+``High-threshold and low-overhead fault-tolerant quantum memory,''
+\emph{Nature} \textbf{627}, 778--782 (2024).
+
+\bibitem{lin2025amc}
+H.-K.~Lin, X.~Lim, A.~A.~Kovalev, and L.~P.~Pryadko,
+``Abelian multi-cycle codes for single-shot error correction,''
+arXiv:2506.16910 (2025).
+
+\bibitem{sampaio2026koszul4d}
+J.~V.~Sampaio,
+``Four-Cycle-Free $k=12$ 4D Binomial/Trinomial Koszul qLDPC Codes and Zero-OSD AVX2/INT6 Relay-BP Decoding,''
+\url{https://github.com/JVCSampaio/koszul4d-qec} (v0.3.1, 2026).
+
+\bibitem{gu2026inplace}
+B.~Gu, Y.~Chen, X.~Yu, Z.~Zhang, J.~Eisert, A.~Pesah, and X.~Li,
+``High-fidelity in-place preparation of logical states in qLDPC codes for universal computation,''
+arXiv:2612.29389 (2026).
+
+\bibitem{parallel2026escape}
+K.~Liu, S.~Xu, and Y.~Ding,
+``Parallel escape of cultivated magic states into quantum LDPC codes,''
+arXiv:2612.17257 (2026).
+
+\bibitem{quadcycle2026ss}
+V.~Menon, R.~Mehta, A.~Gu, A.~C.~Diaconu, D.~B.~Tan, X.~Xiao, M.~J.~Gullans, Q.~Xu, H.~Zhou, M.~D.~Lukin, and J.~P.~Bonilla~Ataides,
+``Single-shot magic state factories for quantum LDPC codes,''
+arXiv:2610.10731 (2026).
+
+\bibitem{gidney2024cultivation}
+C.~Gidney, N.~Shutty, and C.~Jones,
+``Magic state cultivation: growing $T$ states as cheap as CNOT gates,''
+arXiv:2409.17595 (2024).
+
+\bibitem{roffe2022ldpc}
+J.~Roffe,
+``LDPC: Python tools for low density parity check codes,''
+\url{https://pypi.org/project/ldpc/} (v2.4.1, 2022--2026).
+
+\bibitem{chao2018flag}
+R.~Chao and B.~W.~Reichardt,
+``Quantum error correction with only two extra qubits,''
+\emph{Phys. Rev. Lett.} \textbf{121}, 050502 (2018).
+
+\end{thebibliography}
+
+\end{document}

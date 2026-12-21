@@ -1,0 +1,131 @@
+"""
+Strict automated test suite verifying every algebraic theorem, MILP certificate,
+T8-Depth8 zero-idle schedule, and Stim p=0 determinism claim in koszul4d-singleshot-escape.
+"""
+import itertools
+import numpy as np
+import scipy.sparse as sp
+import pytest
+
+from koszul_escape.algebra import (
+    SECTORS_4D,
+    circulant_matrix,
+    build_koszul4d_binomial,
+    build_odd_lens_3d,
+    build_koszul6d_binomial,
+    build_cyclic_root_code,
+    gf2_rank,
+    gf2_rowspace_intersection,
+    certify_exact_distance_milp,
+)
+from koszul_escape.sparsifier import compute_r1_detector_space, sparsify_r1_detectors_milp_orbit
+from koszul_escape.circuits import (
+    build_sd6_depth8_escape_circuit,
+    build_end2end_ft_cultivation_escape,
+    extract_active_sector_dem,
+)
+
+
+@pytest.mark.parametrize("L,shifts,exp_c4,exp_dT", [
+    (7,  (1, 2, 3, 4), 21, 4),
+    (15, (1, 2, 4, 5),  0, 6),
+    (17, (1, 2, 4, 5),  0, 7),
+])
+def test_crt_koszul4d_theorem_and_exact_distances(L, shifts, exp_c4, exp_dT):
+    T = build_koszul4d_binomial(L, shifts)
+    S = build_cyclic_root_code(L)
+    assert T["c4_X"] == exp_c4 and T["c4_Z"] == exp_c4
+    IX = gf2_rowspace_intersection(S["H_SX"], T["H_X"])
+    IZ = gf2_rowspace_intersection(S["H_SZ"], T["H_Z"])
+    assert IX.shape[0] == 3 * S["r_X_C"]
+    assert IZ.shape[0] == 3 * S["r_Z_C"]
+    dT_X, ox = certify_exact_distance_milp(T["H_Z"], T["L_Z"], time_limit=15.0)
+    assert dT_X == exp_dT and ox
+
+
+def test_zero_divisor_koszul_cone_rescue_3d_to_4d():
+    L, sh = 15, (1, 2, 4, 5)  # gcd(s3=5, L=15) = 5 > 1!
+    T3 = build_odd_lens_3d(L, sh[:3])
+    T4 = build_koszul4d_binomial(L, sh)
+    c2_s, c1_s = [0, 1, 3], [2, 4, 5]
+    c2_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in c2_s])
+    c1_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in c1_s])
+    A = [circulant_matrix(L, [0, s]) for s in sh[:3]]
+    HZ_c1 = np.hstack(A)
+    HX_c1 = T3["H_Z"].T.copy()
+    assert np.array_equal(T4["H_X"][3 * L : 4 * L, c2_c], T3["H_X"])
+    assert np.array_equal(T4["H_Z"][3 * L : 4 * L, c1_c], HZ_c1)
+
+    H_cX = np.zeros((T3["H_X"].shape[0] + HX_c1.shape[0], 6 * L), dtype=np.uint8)
+    H_cX[: T3["H_X"].shape[0], c2_c] = T3["H_X"]
+    H_cX[T3["H_X"].shape[0] :, c1_c] = HX_c1
+    H_cZ = np.zeros((T3["H_Z"].shape[0] + HZ_c1.shape[0], 6 * L), dtype=np.uint8)
+    H_cZ[: T3["H_Z"].shape[0], c2_c] = T3["H_Z"]
+    H_cZ[T3["H_Z"].shape[0] :, c1_c] = HZ_c1
+
+    IX = gf2_rowspace_intersection(H_cX, T4["H_X"])
+    IZ = gf2_rowspace_intersection(H_cZ, T4["H_Z"])
+    assert IX.shape[0] == 22 and IZ.shape[0] == 22  # 14 + 2*(5-1) = 22!
+    dX, ox = certify_exact_distance_milp(IZ, T4["L_Z"][c2_s], time_limit=15.0)
+    dZ, oz = certify_exact_distance_milp(IX, T4["L_X"][c2_s], time_limit=15.0)
+    assert dX == 4 and ox and dZ == 3 and oz
+
+
+def test_koszul6d_cohomological_polarization_12_logicals():
+    L = 15
+    K6 = build_koszul6d_binomial(L, (1, 2, 4, 5, 3, 6))
+    T4 = build_koszul4d_binomial(L, (1, 2, 4, 5))
+    assert K6["c4_X"] == 0 and K6["c4_Z"] == 0
+    S1 = build_cyclic_root_code(L)
+    HX20 = sp.block_diag([sp.coo_matrix(S1["H_cx"])] * 20).toarray().astype(np.uint8)
+    HZ20 = sp.block_diag([sp.coo_matrix(S1["H_cz"])] * 20).toarray().astype(np.uint8)
+    assert gf2_rowspace_intersection(HX20, K6["H_X"]).shape[0] == 10 * S1["r_X_C"]
+    assert gf2_rowspace_intersection(HZ20, K6["H_Z"]).shape[0] == 10 * S1["r_Z_C"]
+
+    sA = [K6["idx3"][(i, j, 5)] for (i, j) in SECTORS_4D]
+    sB = [K6["idx3"][(i, j, 4)] for (i, j) in SECTORS_4D]
+    c3_i = [K6["idx3"][t] for t in itertools.combinations(range(4), 3)]
+    c1_i = [K6["idx3"][(i, 4, 5)] for i in range(4)]
+    sA_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in sA])
+    sB_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in sB])
+    c3_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in c3_i])
+    c1_c = np.concatenate([np.arange(s * L, (s + 1) * L) for s in c1_i])
+
+    hx = [np.zeros((T4["H_X"].shape[0], 20 * L), dtype=np.uint8) for _ in range(2)]
+    hz = [np.zeros((T4["H_Z"].shape[0], 20 * L), dtype=np.uint8) for _ in range(2)]
+    hx[0][:, sA_c] = T4["H_X"]; hx[1][:, sB_c] = T4["H_X"]
+    hz[0][:, sA_c] = T4["H_Z"]; hz[1][:, sB_c] = T4["H_Z"]
+    ex3 = np.zeros((len(c3_c), 20 * L), dtype=np.uint8)
+    for k, q in enumerate(c3_c): ex3[k, q] = 1
+    ez1 = np.zeros((len(c1_c), 20 * L), dtype=np.uint8)
+    for k, q in enumerate(c1_c): ez1[k, q] = 1
+    HsX, HsZ = np.vstack(hx + [ex3]), np.vstack(hz + [ez1])
+    L12 = K6["L_Z"][sA + sB]
+    assert gf2_rank(np.vstack([HsX, K6["H_X"], L12])) - gf2_rank(np.vstack([HsX, K6["H_X"]])) == 12
+    assert gf2_rank(np.vstack([HsZ, K6["H_Z"], L12])) - gf2_rank(np.vstack([HsZ, K6["H_Z"]])) == 12
+
+
+@pytest.mark.parametrize("L,shifts", [(15, (1, 2, 4, 5)), (17, (1, 2, 4, 5))])
+def test_t8_depth8_and_end2end_ft_circuits_deterministic(L, shifts):
+    T = build_koszul4d_binomial(L, shifts)
+    S = build_cyclic_root_code(L)
+    DZ = sparsify_r1_detectors_milp_orbit(compute_r1_detector_space(S["H_SZ"], T["H_Z"]), T["M_Z"], L, time_per_solve=2.0)
+    DX = sparsify_r1_detectors_milp_orbit(compute_r1_detector_space(S["H_SX"], T["H_X"]), T["M_X"], L, time_per_solve=2.0)
+    assert int(DX.sum(axis=1).max()) <= 8 and int(DZ.sum(axis=1).max()) <= 8
+
+    for basis in ("Z", "X"):
+        c0, _ = build_sd6_depth8_escape_circuit(L, shifts, basis, 1, 0.0, DZ, DX)
+        d0, o0 = c0.compile_detector_sampler().sample(shots=16, separate_observables=True)
+        assert not np.any(d0) and not np.any(o0)
+
+        c1, act = build_sd6_depth8_escape_circuit(L, shifts, basis, 1, 1e-3, DZ, DX)
+        _, _, _, undet = extract_active_sector_dem(c1.detector_error_model(decompose_errors=False), act)
+        assert undet == 0.0
+
+        cf0, _, _, _, _ = build_end2end_ft_cultivation_escape(L, shifts, basis, 0.0, DZ, DX)
+        df0, of0 = cf0.compile_detector_sampler().sample(shots=16, separate_observables=True)
+        assert not np.any(df0) and not np.any(of0)
+
+        cf1, actf, _, _, _ = build_end2end_ft_cultivation_escape(L, shifts, basis, 1e-3, DZ, DX)
+        _, _, _, undet_f = extract_active_sector_dem(cf1.detector_error_model(decompose_errors=False), actf)
+        assert undet_f == 0.0

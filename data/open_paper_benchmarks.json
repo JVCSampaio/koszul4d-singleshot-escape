@@ -1,0 +1,2779 @@
+{
+  "part_a_open_t8_curves": [
+    {
+      "family": "Koszul-90",
+      "L": 15,
+      "p": 0.0005,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 16540,
+          "pub_simd8_0osd": {
+            "block_fails": 3,
+            "logical_fails": 6,
+            "pL_block": 6e-05,
+            "ci95_block": [
+              2.0405619612978105e-05,
+              0.00017640843573912503
+            ],
+            "pL_per_logical": 2e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              143.5,
+              655.2
+            ],
+            "wall_ms": 252.3
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.69944,
+            "n_acc_blocks": 34972,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 2,
+            "logical_fails": 4,
+            "pL_block": 0.0004,
+            "ci95_block": [
+              0.00010970128207763504,
+              0.0014573865014234437
+            ],
+            "pL_per_logical": 0.00013333333333333334,
+            "p50_p99_us": [
+              0.0,
+              1973.8
+            ],
+            "wall_ms": 1509.7
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 1,
+            "pL_block": 0.0002,
+            "ci95_block": [
+              3.530578343936526e-05,
+              0.0011320890808397363
+            ],
+            "p50_p99_us": [
+              0.0,
+              921.2
+            ],
+            "wall_ms": 414.4
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 16481,
+          "pub_simd8_0osd": {
+            "block_fails": 43,
+            "logical_fails": 75,
+            "pL_block": 0.00086,
+            "ci95_block": [
+              0.0006385733997671296,
+              0.0011581177383463413
+            ],
+            "pL_per_logical": 0.00025,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              146.3,
+              220.9
+            ],
+            "wall_ms": 226.9
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.69464,
+            "n_acc_blocks": 34732,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 43,
+            "logical_fails": 60,
+            "pL_block": 0.0086,
+            "ci95_block": [
+              0.0063911756315949385,
+              0.011563321840007208
+            ],
+            "pL_per_logical": 0.002,
+            "p50_p99_us": [
+              0.0,
+              2634.6
+            ],
+            "wall_ms": 2162.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 40,
+            "pL_block": 0.008,
+            "ci95_block": [
+              0.005880681725099648,
+              0.010874736988836564
+            ],
+            "p50_p99_us": [
+              0.0,
+              1720.1
+            ],
+            "wall_ms": 442.9
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-90",
+      "L": 15,
+      "p": 0.001,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 27587,
+          "pub_simd8_0osd": {
+            "block_fails": 4,
+            "logical_fails": 9,
+            "pL_block": 8e-05,
+            "ci95_block": [
+              3.111086355358979e-05,
+              0.00020570011886754752
+            ],
+            "pL_per_logical": 3e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              145.5,
+              215.6
+            ],
+            "wall_ms": 364.2
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.49172,
+            "n_acc_blocks": 24586,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 10000,
+            "block_fails": 10,
+            "logical_fails": 20,
+            "pL_block": 0.001,
+            "ci95_block": [
+              0.0005432859864972464,
+              0.0018399443874379962
+            ],
+            "pL_per_logical": 0.0003333333333333333,
+            "p50_p99_us": [
+              519.6,
+              2059.2
+            ],
+            "wall_ms": 5277.6
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 10000,
+            "block_fails": 3,
+            "pL_block": 0.0003,
+            "ci95_block": [
+              0.00010203219941781007,
+              0.0008817357722363795
+            ],
+            "p50_p99_us": [
+              78.5,
+              1108.3
+            ],
+            "wall_ms": 1452.9
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 27617,
+          "pub_simd8_0osd": {
+            "block_fails": 270,
+            "logical_fails": 448,
+            "pL_block": 0.0054,
+            "ci95_block": [
+              0.004794530187856991,
+              0.006081463394927243
+            ],
+            "pL_per_logical": 0.0014933333333333333,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              150.3,
+              243.1
+            ],
+            "wall_ms": 388.2
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.48312,
+            "n_acc_blocks": 24156,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 10000,
+            "block_fails": 230,
+            "logical_fails": 342,
+            "pL_block": 0.023,
+            "ci95_block": [
+              0.02023997548271378,
+              0.02612635896291169
+            ],
+            "pL_per_logical": 0.0057,
+            "p50_p99_us": [
+              653.2,
+              4475.6
+            ],
+            "wall_ms": 9513.3
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 10000,
+            "block_fails": 183,
+            "pL_block": 0.0183,
+            "ci95_block": [
+              0.015851953288404896,
+              0.021117990741904933
+            ],
+            "p50_p99_us": [
+              78.4,
+              3276.6
+            ],
+            "wall_ms": 1937.8
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-90",
+      "L": 15,
+      "p": 0.0015,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 35015,
+          "pub_simd8_0osd": {
+            "block_fails": 14,
+            "logical_fails": 27,
+            "pL_block": 0.00028,
+            "ci95_block": [
+              0.0001668041917435913,
+              0.00046997606136788797
+            ],
+            "pL_per_logical": 9e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              146.4,
+              417.5
+            ],
+            "wall_ms": 530.9
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.3419,
+            "n_acc_blocks": 17095,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 4000,
+            "block_fails": 6,
+            "logical_fails": 12,
+            "pL_block": 0.0015,
+            "ci95_block": [
+              0.0006876391063442419,
+              0.003268925853488141
+            ],
+            "pL_per_logical": 0.0005,
+            "p50_p99_us": [
+              523.8,
+              2495.9
+            ],
+            "wall_ms": 2728.8
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 4000,
+            "block_fails": 7,
+            "pL_block": 0.00175,
+            "ci95_block": [
+              0.0008479657344337417,
+              0.00360811950375379
+            ],
+            "p50_p99_us": [
+              117.9,
+              1313.7
+            ],
+            "wall_ms": 792.5
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 35080,
+          "pub_simd8_0osd": {
+            "block_fails": 670,
+            "logical_fails": 1138,
+            "pL_block": 0.0134,
+            "ci95_block": [
+              0.012428900715183861,
+              0.014445863695214054
+            ],
+            "pL_per_logical": 0.0037933333333333335,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              149.8,
+              642.9
+            ],
+            "wall_ms": 581.7
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.33342,
+            "n_acc_blocks": 16671,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 4000,
+            "block_fails": 141,
+            "logical_fails": 229,
+            "pL_block": 0.03525,
+            "ci95_block": [
+              0.029966413015046694,
+              0.04142538952273084
+            ],
+            "pL_per_logical": 0.009541666666666667,
+            "p50_p99_us": [
+              930.5,
+              7648.9
+            ],
+            "wall_ms": 5739.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 4000,
+            "block_fails": 144,
+            "pL_block": 0.036,
+            "ci95_block": [
+              0.03065772052804423,
+              0.04223264284479875
+            ],
+            "p50_p99_us": [
+              116.3,
+              4276.4
+            ],
+            "wall_ms": 1314.5
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-90",
+      "L": 15,
+      "p": 0.002,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 25000,
+          "n_nonzero": 19851,
+          "pub_simd8_0osd": {
+            "block_fails": 9,
+            "logical_fails": 21,
+            "pL_block": 0.00036,
+            "ci95_block": [
+              0.00018941410723351092,
+              0.0006841100213155061
+            ],
+            "pL_per_logical": 0.00014,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              145.5,
+              372.8
+            ],
+            "wall_ms": 305.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.24584,
+            "n_acc_blocks": 6146,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 3000,
+            "block_fails": 6,
+            "logical_fails": 12,
+            "pL_block": 0.002,
+            "ci95_block": [
+              0.000916930269583324,
+              0.004356803060841335
+            ],
+            "pL_per_logical": 0.0006666666666666666,
+            "p50_p99_us": [
+              728.7,
+              3359.8
+            ],
+            "wall_ms": 3207.4
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 3000,
+            "block_fails": 10,
+            "pL_block": 0.0033333333333333335,
+            "ci95_block": [
+              0.0018116337615376185,
+              0.006125355972286172
+            ],
+            "p50_p99_us": [
+              160.1,
+              1932.5
+            ],
+            "wall_ms": 837.3
+          }
+        },
+        "X": {
+          "n_shots": 25000,
+          "n_nonzero": 20031,
+          "pub_simd8_0osd": {
+            "block_fails": 583,
+            "logical_fails": 1093,
+            "pL_block": 0.02332,
+            "ci95_block": [
+              0.02152118344702866,
+              0.02526528577400398
+            ],
+            "pL_per_logical": 0.007286666666666667,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              152.2,
+              737.3
+            ],
+            "wall_ms": 358.0
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.22868,
+            "n_acc_blocks": 5717,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 3000,
+            "block_fails": 152,
+            "logical_fails": 250,
+            "pL_block": 0.050666666666666665,
+            "ci95_block": [
+              0.04337731140028998,
+              0.05910528065420295
+            ],
+            "pL_per_logical": 0.013888888888888888,
+            "p50_p99_us": [
+              1276.4,
+              13782.6
+            ],
+            "wall_ms": 6040.2
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 3000,
+            "block_fails": 200,
+            "pL_block": 0.06666666666666667,
+            "ci95_block": [
+              0.058283278209758996,
+              0.0761583906855235
+            ],
+            "p50_p99_us": [
+              130.7,
+              4767.5
+            ],
+            "wall_ms": 1237.0
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-90",
+      "L": 15,
+      "p": 0.003,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 15000,
+          "n_nonzero": 13650,
+          "pub_simd8_0osd": {
+            "block_fails": 15,
+            "logical_fails": 34,
+            "pL_block": 0.001,
+            "ci95_block": [
+              0.0006061294598965533,
+              0.0016493901624331584
+            ],
+            "pL_per_logical": 0.00037777777777777777,
+            "conv_nz_pct": 99.99,
+            "p50_p99_us": [
+              147.0,
+              265.6
+            ],
+            "wall_ms": 195.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.1198,
+            "n_acc_blocks": 1797,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 2000,
+            "block_fails": 13,
+            "logical_fails": 24,
+            "pL_block": 0.0065,
+            "ci95_block": [
+              0.0038025964940741515,
+              0.011089529172522494
+            ],
+            "pL_per_logical": 0.002,
+            "p50_p99_us": [
+              1334.6,
+              5539.3
+            ],
+            "wall_ms": 3073.9
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 2000,
+            "block_fails": 18,
+            "pL_block": 0.009,
+            "ci95_block": [
+              0.005700499728577407,
+              0.014182040701612969
+            ],
+            "p50_p99_us": [
+              237.1,
+              5519.4
+            ],
+            "wall_ms": 832.5
+          }
+        },
+        "X": {
+          "n_shots": 15000,
+          "n_nonzero": 13606,
+          "pub_simd8_0osd": {
+            "block_fails": 852,
+            "logical_fails": 1591,
+            "pL_block": 0.0568,
+            "ci95_block": [
+              0.053208145152494946,
+              0.06061880133371052
+            ],
+            "pL_per_logical": 0.01767777777777778,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              172.9,
+              371.7
+            ],
+            "wall_ms": 223.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.11393333333333333,
+            "n_acc_blocks": 1709,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 2000,
+            "block_fails": 166,
+            "logical_fails": 302,
+            "pL_block": 0.083,
+            "ci95_block": [
+              0.07169373071300192,
+              0.09590508671956302
+            ],
+            "pL_per_logical": 0.025166666666666667,
+            "p50_p99_us": [
+              1800.3,
+              66405.9
+            ],
+            "wall_ms": 6721.4
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 2000,
+            "block_fails": 254,
+            "pL_block": 0.127,
+            "ci95_block": [
+              0.11311861187744655,
+              0.14231150539436807
+            ],
+            "p50_p99_us": [
+              236.1,
+              6514.5
+            ],
+            "wall_ms": 1676.6
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-90",
+      "L": 15,
+      "p": 0.001,
+      "p_in": 0.001,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 29078,
+          "pub_simd8_0osd": {
+            "block_fails": 3,
+            "logical_fails": 5,
+            "pL_block": 6e-05,
+            "ci95_block": [
+              2.0405619612978105e-05,
+              0.00017640843573912503
+            ],
+            "pL_per_logical": 1.6666666666666667e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              147.9,
+              204.0
+            ],
+            "wall_ms": 386.8
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.4594,
+            "n_acc_blocks": 22970,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 7,
+            "logical_fails": 14,
+            "pL_block": 0.0014,
+            "ci95_block": [
+              0.0006783326019524562,
+              0.0028872197776585087
+            ],
+            "pL_per_logical": 0.00046666666666666666,
+            "p50_p99_us": [
+              523.3,
+              2533.1
+            ],
+            "wall_ms": 3003.3
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 5,
+            "pL_block": 0.001,
+            "ci95_block": [
+              0.00042721349110879964,
+              0.002338953050058211
+            ],
+            "p50_p99_us": [
+              115.9,
+              1095.5
+            ],
+            "wall_ms": 825.0
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 29100,
+          "pub_simd8_0osd": {
+            "block_fails": 556,
+            "logical_fails": 971,
+            "pL_block": 0.01112,
+            "ci95_block": [
+              0.010237673767409637,
+              0.012077440957118378
+            ],
+            "pL_per_logical": 0.0032366666666666668,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              148.7,
+              864.1
+            ],
+            "wall_ms": 462.2
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.44932,
+            "n_acc_blocks": 22466,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 144,
+            "logical_fails": 230,
+            "pL_block": 0.0288,
+            "ci95_block": [
+              0.024513740513153512,
+              0.03380974179986833
+            ],
+            "pL_per_logical": 0.007666666666666666,
+            "p50_p99_us": [
+              908.5,
+              5169.3
+            ],
+            "wall_ms": 5328.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 136,
+            "pL_block": 0.0272,
+            "ci95_block": [
+              0.02304132562570655,
+              0.03208461333353947
+            ],
+            "p50_p99_us": [
+              103.2,
+              3120.2
+            ],
+            "wall_ms": 1142.2
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "L": 17,
+      "p": 0.0005,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 18160,
+          "pub_simd8_0osd": {
+            "block_fails": 3,
+            "logical_fails": 4,
+            "pL_block": 6e-05,
+            "ci95_block": [
+              2.0405619612978105e-05,
+              0.00017640843573912503
+            ],
+            "pL_per_logical": 1.3333333333333333e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              201.1,
+              894.4
+            ],
+            "wall_ms": 381.1
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.66908,
+            "n_acc_blocks": 33454,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 2,
+            "logical_fails": 4,
+            "pL_block": 0.0004,
+            "ci95_block": [
+              0.00010970128207763504,
+              0.0014573865014234437
+            ],
+            "pL_per_logical": 0.00013333333333333334,
+            "p50_p99_us": [
+              0.0,
+              5390.1
+            ],
+            "wall_ms": 4445.0
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 6,
+            "pL_block": 0.0012,
+            "ci95_block": [
+              0.0005500831677591558,
+              0.0026157762926298316
+            ],
+            "p50_p99_us": [
+              0.0,
+              1407.5
+            ],
+            "wall_ms": 712.1
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 18374,
+          "pub_simd8_0osd": {
+            "block_fails": 2,
+            "logical_fails": 3,
+            "pL_block": 4e-05,
+            "ci95_block": [
+              1.0969511301390302e-05,
+              0.0001458476169816786
+            ],
+            "pL_per_logical": 1e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              173.3,
+              472.2
+            ],
+            "wall_ms": 333.6
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.65854,
+            "n_acc_blocks": 32927,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 2,
+            "logical_fails": 3,
+            "pL_block": 0.0004,
+            "ci95_block": [
+              0.00010970128207763504,
+              0.0014573865014234437
+            ],
+            "pL_per_logical": 0.0001,
+            "p50_p99_us": [
+              0.0,
+              2951.6
+            ],
+            "wall_ms": 2947.8
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 1,
+            "pL_block": 0.0002,
+            "ci95_block": [
+              3.530578343936526e-05,
+              0.0011320890808397363
+            ],
+            "p50_p99_us": [
+              0.0,
+              839.6
+            ],
+            "wall_ms": 472.5
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "L": 17,
+      "p": 0.001,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 29885,
+          "pub_simd8_0osd": {
+            "block_fails": 15,
+            "logical_fails": 22,
+            "pL_block": 0.0003,
+            "ci95_block": [
+              0.0001818199086819212,
+              0.0004949572714985921
+            ],
+            "pL_per_logical": 7.333333333333333e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              202.7,
+              530.8
+            ],
+            "wall_ms": 625.2
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.44524,
+            "n_acc_blocks": 22262,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 10000,
+            "block_fails": 14,
+            "logical_fails": 24,
+            "pL_block": 0.0014,
+            "ci95_block": [
+              0.000834162028874972,
+              0.002348761146363729
+            ],
+            "pL_per_logical": 0.0004,
+            "p50_p99_us": [
+              1359.9,
+              8720.2
+            ],
+            "wall_ms": 17661.4
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 10000,
+            "block_fails": 67,
+            "pL_block": 0.0067,
+            "ci95_block": [
+              0.00527963331754198,
+              0.00849921947496755
+            ],
+            "p50_p99_us": [
+              141.3,
+              3627.6
+            ],
+            "wall_ms": 3013.7
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 29854,
+          "pub_simd8_0osd": {
+            "block_fails": 11,
+            "logical_fails": 18,
+            "pL_block": 0.00022,
+            "ci95_block": [
+              0.00012285301612294255,
+              0.0003939364557814342
+            ],
+            "pL_per_logical": 6e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              175.3,
+              486.9
+            ],
+            "wall_ms": 547.3
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.4367,
+            "n_acc_blocks": 21835,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 10000,
+            "block_fails": 11,
+            "logical_fails": 13,
+            "pL_block": 0.0011,
+            "ci95_block": [
+              0.0006143506542303221,
+              0.0019688029200307855
+            ],
+            "pL_per_logical": 0.00021666666666666666,
+            "p50_p99_us": [
+              962.8,
+              3748.5
+            ],
+            "wall_ms": 10207.7
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 10000,
+            "block_fails": 17,
+            "pL_block": 0.0017,
+            "ci95_block": [
+              0.0010617073611205116,
+              0.0027209854150957837
+            ],
+            "p50_p99_us": [
+              133.8,
+              1283.0
+            ],
+            "wall_ms": 1837.4
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "L": 17,
+      "p": 0.0015,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 37198,
+          "pub_simd8_0osd": {
+            "block_fails": 45,
+            "logical_fails": 68,
+            "pL_block": 0.0009,
+            "ci95_block": [
+              0.0006727321294463088,
+              0.0012039528628052306
+            ],
+            "pL_per_logical": 0.00022666666666666666,
+            "conv_nz_pct": 99.99,
+            "p50_p99_us": [
+              207.8,
+              385.6
+            ],
+            "wall_ms": 724.0
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.29878,
+            "n_acc_blocks": 14939,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 4000,
+            "block_fails": 15,
+            "logical_fails": 27,
+            "pL_block": 0.00375,
+            "ci95_block": [
+              0.002273916270746389,
+              0.006178331194282336
+            ],
+            "pL_per_logical": 0.001125,
+            "p50_p99_us": [
+              1376.4,
+              11905.7
+            ],
+            "wall_ms": 9943.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 4000,
+            "block_fails": 58,
+            "pL_block": 0.0145,
+            "ci95_block": [
+              0.011233895537857731,
+              0.018697723896442416
+            ],
+            "p50_p99_us": [
+              194.2,
+              8268.6
+            ],
+            "wall_ms": 1840.5
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 37132,
+          "pub_simd8_0osd": {
+            "block_fails": 37,
+            "logical_fails": 62,
+            "pL_block": 0.00074,
+            "ci95_block": [
+              0.000536945914372768,
+              0.0010197636613264976
+            ],
+            "pL_per_logical": 0.00020666666666666666,
+            "conv_nz_pct": 99.99,
+            "p50_p99_us": [
+              177.4,
+              286.1
+            ],
+            "wall_ms": 604.9
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.29252,
+            "n_acc_blocks": 14626,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 4000,
+            "block_fails": 12,
+            "logical_fails": 14,
+            "pL_block": 0.003,
+            "ci95_block": [
+              0.0017169926319577002,
+              0.005236693998005578
+            ],
+            "pL_per_logical": 0.0005833333333333334,
+            "p50_p99_us": [
+              972.6,
+              5273.0
+            ],
+            "wall_ms": 5522.2
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 4000,
+            "block_fails": 36,
+            "pL_block": 0.009,
+            "ci95_block": [
+              0.006508115623053612,
+              0.01243405768743325
+            ],
+            "p50_p99_us": [
+              156.2,
+              3400.2
+            ],
+            "wall_ms": 1211.7
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "L": 17,
+      "p": 0.002,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 25000,
+          "n_nonzero": 20959,
+          "pub_simd8_0osd": {
+            "block_fails": 52,
+            "logical_fails": 91,
+            "pL_block": 0.00208,
+            "ci95_block": [
+              0.0015866315994999582,
+              0.002726364025524313
+            ],
+            "pL_per_logical": 0.0006066666666666667,
+            "conv_nz_pct": 99.97,
+            "p50_p99_us": [
+              206.1,
+              399.2
+            ],
+            "wall_ms": 410.9
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.19888,
+            "n_acc_blocks": 4972,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 3000,
+            "block_fails": 14,
+            "logical_fails": 17,
+            "pL_block": 0.004666666666666667,
+            "ci95_block": [
+              0.0027819139335313083,
+              0.007818332203691613
+            ],
+            "pL_per_logical": 0.0009444444444444445,
+            "p50_p99_us": [
+              1913.1,
+              28290.5
+            ],
+            "wall_ms": 9749.4
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 3000,
+            "block_fails": 74,
+            "pL_block": 0.024666666666666667,
+            "ci95_block": [
+              0.01969455109224335,
+              0.030854541095966533
+            ],
+            "p50_p99_us": [
+              249.6,
+              9130.8
+            ],
+            "wall_ms": 1811.1
+          }
+        },
+        "X": {
+          "n_shots": 25000,
+          "n_nonzero": 20983,
+          "pub_simd8_0osd": {
+            "block_fails": 47,
+            "logical_fails": 74,
+            "pL_block": 0.00188,
+            "ci95_block": [
+              0.0014141753958628236,
+              0.0024988816830596736
+            ],
+            "pL_per_logical": 0.0004933333333333334,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              176.9,
+              324.7
+            ],
+            "wall_ms": 354.2
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.19036,
+            "n_acc_blocks": 4759,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 3000,
+            "block_fails": 22,
+            "logical_fails": 39,
+            "pL_block": 0.007333333333333333,
+            "ci95_block": [
+              0.004847868521937734,
+              0.011078890422083449
+            ],
+            "pL_per_logical": 0.0021666666666666666,
+            "p50_p99_us": [
+              1763.4,
+              16063.9
+            ],
+            "wall_ms": 6365.6
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 3000,
+            "block_fails": 34,
+            "pL_block": 0.011333333333333334,
+            "ci95_block": [
+              0.008121612371847138,
+              0.015794915782371438
+            ],
+            "p50_p99_us": [
+              223.8,
+              4950.8
+            ],
+            "wall_ms": 1138.1
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "L": 17,
+      "p": 0.003,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 15000,
+          "n_nonzero": 14003,
+          "pub_simd8_0osd": {
+            "block_fails": 94,
+            "logical_fails": 184,
+            "pL_block": 0.006266666666666667,
+            "ci95_block": [
+              0.00512406645331993,
+              0.00766208963525373
+            ],
+            "pL_per_logical": 0.0020444444444444447,
+            "conv_nz_pct": 99.89,
+            "p50_p99_us": [
+              204.4,
+              1484.5
+            ],
+            "wall_ms": 358.1
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.09093333333333334,
+            "n_acc_blocks": 1364,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 2000,
+            "block_fails": 36,
+            "logical_fails": 72,
+            "pL_block": 0.018,
+            "ci95_block": [
+              0.01302999144428223,
+              0.024818042134845595
+            ],
+            "pL_per_logical": 0.006,
+            "p50_p99_us": [
+              2641.1,
+              120302.7
+            ],
+            "wall_ms": 11808.4
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 2000,
+            "block_fails": 151,
+            "pL_block": 0.0755,
+            "ci95_block": [
+              0.06471759454279065,
+              0.08790997859899309
+            ],
+            "p50_p99_us": [
+              308.8,
+              10363.5
+            ],
+            "wall_ms": 2158.6
+          }
+        },
+        "X": {
+          "n_shots": 15000,
+          "n_nonzero": 13992,
+          "pub_simd8_0osd": {
+            "block_fails": 94,
+            "logical_fails": 144,
+            "pL_block": 0.006266666666666667,
+            "ci95_block": [
+              0.00512406645331993,
+              0.00766208963525373
+            ],
+            "pL_per_logical": 0.0016,
+            "conv_nz_pct": 99.99,
+            "p50_p99_us": [
+              176.9,
+              947.1
+            ],
+            "wall_ms": 288.3
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.08746666666666666,
+            "n_acc_blocks": 1312,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 2000,
+            "block_fails": 21,
+            "logical_fails": 34,
+            "pL_block": 0.0105,
+            "ci95_block": [
+              0.006877887380873443,
+              0.015998901907473176
+            ],
+            "pL_per_logical": 0.0028333333333333335,
+            "p50_p99_us": [
+              1425.3,
+              20502.2
+            ],
+            "wall_ms": 5168.5
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 2000,
+            "block_fails": 67,
+            "pL_block": 0.0335,
+            "ci95_block": [
+              0.026465276470638475,
+              0.042323328642770504
+            ],
+            "p50_p99_us": [
+              278.4,
+              9125.3
+            ],
+            "wall_ms": 1373.5
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "L": 17,
+      "p": 0.001,
+      "p_in": 0.001,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 31238,
+          "pub_simd8_0osd": {
+            "block_fails": 36,
+            "logical_fails": 64,
+            "pL_block": 0.00072,
+            "ci95_block": [
+              0.0005201460394530849,
+              0.0009965666091771468
+            ],
+            "pL_per_logical": 0.00021333333333333333,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              202.0,
+              1165.8
+            ],
+            "wall_ms": 683.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.41422,
+            "n_acc_blocks": 20711,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 21,
+            "logical_fails": 29,
+            "pL_block": 0.0042,
+            "ci95_block": [
+              0.002748774410314672,
+              0.006412478838403972
+            ],
+            "pL_per_logical": 0.0009666666666666667,
+            "p50_p99_us": [
+              1346.6,
+              10381.7
+            ],
+            "wall_ms": 9491.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 68,
+            "pL_block": 0.0136,
+            "ci95_block": [
+              0.0107425918316195,
+              0.017204228620532072
+            ],
+            "p50_p99_us": [
+              142.0,
+              6794.4
+            ],
+            "wall_ms": 1914.3
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 31246,
+          "pub_simd8_0osd": {
+            "block_fails": 31,
+            "logical_fails": 57,
+            "pL_block": 0.00062,
+            "ci95_block": [
+              0.00043684042751609265,
+              0.000879887585768968
+            ],
+            "pL_per_logical": 0.00019,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              176.3,
+              277.0
+            ],
+            "wall_ms": 511.7
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.4062,
+            "n_acc_blocks": 20310,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 6,
+            "logical_fails": 10,
+            "pL_block": 0.0012,
+            "ci95_block": [
+              0.0005500831677591558,
+              0.0026157762926298316
+            ],
+            "pL_per_logical": 0.0003333333333333333,
+            "p50_p99_us": [
+              951.4,
+              4464.2
+            ],
+            "wall_ms": 5914.7
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 11,
+            "pL_block": 0.0022,
+            "ci95_block": [
+              0.001228915407138813,
+              0.003935408649360061
+            ],
+            "p50_p99_us": [
+              134.0,
+              1422.4
+            ],
+            "wall_ms": 1031.8
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "L": 23,
+      "p": 0.0005,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 22898,
+          "pub_simd8_0osd": {
+            "block_fails": 3,
+            "logical_fails": 3,
+            "pL_block": 6e-05,
+            "ci95_block": [
+              2.0405619612978105e-05,
+              0.00017640843573912503
+            ],
+            "pL_per_logical": 1e-05,
+            "conv_nz_pct": 100.0,
+            "p50_p99_us": [
+              312.3,
+              431.6
+            ],
+            "wall_ms": 647.3
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.58106,
+            "n_acc_blocks": 29053,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 0,
+            "logical_fails": 0,
+            "pL_block": 0.0,
+            "ci95_block": [
+              0.0,
+              0.0007677019450571244
+            ],
+            "pL_per_logical": 0.0,
+            "p50_p99_us": [
+              0.0,
+              12993.2
+            ],
+            "wall_ms": 11918.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 13,
+            "pL_block": 0.0026,
+            "ci95_block": [
+              0.0015201269998326157,
+              0.004443582895110211
+            ],
+            "p50_p99_us": [
+              0.0,
+              3100.6
+            ],
+            "wall_ms": 1675.7
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 23043,
+          "pub_simd8_0osd": {
+            "block_fails": 3,
+            "logical_fails": 6,
+            "pL_block": 6e-05,
+            "ci95_block": [
+              2.0405619612978105e-05,
+              0.00017640843573912503
+            ],
+            "pL_per_logical": 2e-05,
+            "conv_nz_pct": 99.99,
+            "p50_p99_us": [
+              304.4,
+              416.3
+            ],
+            "wall_ms": 632.9
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.57092,
+            "n_acc_blocks": 28546,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 1,
+            "logical_fails": 1,
+            "pL_block": 0.0002,
+            "ci95_block": [
+              3.530578343936526e-05,
+              0.0011320890808397363
+            ],
+            "pL_per_logical": 3.3333333333333335e-05,
+            "p50_p99_us": [
+              0.0,
+              10550.5
+            ],
+            "wall_ms": 10268.9
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 2,
+            "pL_block": 0.0004,
+            "ci95_block": [
+              0.00010970128207763504,
+              0.0014573865014234437
+            ],
+            "p50_p99_us": [
+              0.0,
+              2347.5
+            ],
+            "wall_ms": 1406.2
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "L": 23,
+      "p": 0.001,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 100000,
+          "n_nonzero": 70829,
+          "pub_simd8_0osd": {
+            "block_fails": 15,
+            "logical_fails": 24,
+            "pL_block": 0.00015,
+            "ci95_block": [
+              9.09079268645651e-05,
+              0.00024749366178469963
+            ],
+            "pL_per_logical": 4e-05,
+            "conv_nz_pct": 99.98,
+            "p50_p99_us": [
+              321.2,
+              1776.3
+            ],
+            "wall_ms": 2448.1
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.33454,
+            "n_acc_blocks": 33454,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 10000,
+            "block_fails": 9,
+            "logical_fails": 13,
+            "pL_block": 0.0009,
+            "ci95_block": [
+              0.00047357706058500574,
+              0.0017097301130243718
+            ],
+            "pL_per_logical": 0.00021666666666666666,
+            "p50_p99_us": [
+              2496.2,
+              26613.0
+            ],
+            "wall_ms": 41903.5
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 10000,
+            "block_fails": 66,
+            "pL_block": 0.0066,
+            "ci95_block": [
+              0.005191478817931517,
+              0.008387450774252148
+            ],
+            "p50_p99_us": [
+              217.4,
+              5453.1
+            ],
+            "wall_ms": 5591.1
+          }
+        },
+        "X": {
+          "n_shots": 100000,
+          "n_nonzero": 70740,
+          "pub_simd8_0osd": {
+            "block_fails": 20,
+            "logical_fails": 35,
+            "pL_block": 0.0002,
+            "ci95_block": [
+              0.00012947884947003775,
+              0.0003089188978679687
+            ],
+            "pL_per_logical": 5.833333333333333e-05,
+            "conv_nz_pct": 99.98,
+            "p50_p99_us": [
+              306.6,
+              1243.7
+            ],
+            "wall_ms": 2324.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.32654,
+            "n_acc_blocks": 32654,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 10000,
+            "block_fails": 6,
+            "logical_fails": 9,
+            "pL_block": 0.0006,
+            "ci95_block": [
+              0.0002750134763309977,
+              0.001308524096300786
+            ],
+            "pL_per_logical": 0.00015,
+            "p50_p99_us": [
+              2241.3,
+              15413.3
+            ],
+            "wall_ms": 37439.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 10000,
+            "block_fails": 43,
+            "pL_block": 0.0043,
+            "ci95_block": [
+              0.003194074401536842,
+              0.005786621583151935
+            ],
+            "p50_p99_us": [
+              273.9,
+              4024.3
+            ],
+            "wall_ms": 5130.7
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "L": 23,
+      "p": 0.0015,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 42219,
+          "pub_simd8_0osd": {
+            "block_fails": 28,
+            "logical_fails": 43,
+            "pL_block": 0.00056,
+            "ci95_block": [
+              0.00038749165561139927,
+              0.0008092455764665587
+            ],
+            "pL_per_logical": 0.00014333333333333334,
+            "conv_nz_pct": 99.96,
+            "p50_p99_us": [
+              321.1,
+              2173.4
+            ],
+            "wall_ms": 1565.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.19174,
+            "n_acc_blocks": 9587,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 4000,
+            "block_fails": 5,
+            "logical_fails": 9,
+            "pL_block": 0.00125,
+            "ci95_block": [
+              0.0005340397696758721,
+              0.002923004911801361
+            ],
+            "pL_per_logical": 0.000375,
+            "p50_p99_us": [
+              3485.3,
+              49143.4
+            ],
+            "wall_ms": 25399.6
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 4000,
+            "block_fails": 70,
+            "pL_block": 0.0175,
+            "ci95_block": [
+              0.013875054978724221,
+              0.022050807795837717
+            ],
+            "p50_p99_us": [
+              415.0,
+              13516.2
+            ],
+            "wall_ms": 3755.8
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 42011,
+          "pub_simd8_0osd": {
+            "block_fails": 21,
+            "logical_fails": 37,
+            "pL_block": 0.00042,
+            "ci95_block": [
+              0.00027473515097850034,
+              0.0006420235916162183
+            ],
+            "pL_per_logical": 0.00012333333333333334,
+            "conv_nz_pct": 99.95,
+            "p50_p99_us": [
+              302.6,
+              1930.6
+            ],
+            "wall_ms": 1515.4
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.18796,
+            "n_acc_blocks": 9398,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 4000,
+            "block_fails": 4,
+            "logical_fails": 7,
+            "pL_block": 0.001,
+            "ci95_block": [
+              0.00038894703739082324,
+              0.0025685773657312607
+            ],
+            "pL_per_logical": 0.0002916666666666667,
+            "p50_p99_us": [
+              4227.7,
+              52336.7
+            ],
+            "wall_ms": 23425.2
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 4000,
+            "block_fails": 51,
+            "pL_block": 0.01275,
+            "ci95_block": [
+              0.009710997880426916,
+              0.01672397960538718
+            ],
+            "p50_p99_us": [
+              410.1,
+              9517.6
+            ],
+            "wall_ms": 3166.6
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "L": 23,
+      "p": 0.002,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 25000,
+          "n_nonzero": 22887,
+          "pub_simd8_0osd": {
+            "block_fails": 26,
+            "logical_fails": 38,
+            "pL_block": 0.00104,
+            "ci95_block": [
+              0.0007098525403704324,
+              0.0015234626449246147
+            ],
+            "pL_per_logical": 0.00025333333333333333,
+            "conv_nz_pct": 99.93,
+            "p50_p99_us": [
+              315.6,
+              1811.9
+            ],
+            "wall_ms": 952.4
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.11132,
+            "n_acc_blocks": 2783,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 3000,
+            "block_fails": 12,
+            "logical_fails": 21,
+            "pL_block": 0.004,
+            "ci95_block": [
+              0.002289680812108521,
+              0.006978937123414833
+            ],
+            "pL_per_logical": 0.0011666666666666668,
+            "p50_p99_us": [
+              4838.0,
+              202102.2
+            ],
+            "wall_ms": 27455.9
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 3000,
+            "block_fails": 101,
+            "pL_block": 0.033666666666666664,
+            "ci95_block": [
+              0.027785326467104215,
+              0.04074074644404979
+            ],
+            "p50_p99_us": [
+              532.8,
+              16968.8
+            ],
+            "wall_ms": 4047.7
+          }
+        },
+        "X": {
+          "n_shots": 25000,
+          "n_nonzero": 22935,
+          "pub_simd8_0osd": {
+            "block_fails": 25,
+            "logical_fails": 58,
+            "pL_block": 0.001,
+            "ci95_block": [
+              0.0006774664941213626,
+              0.0014758609819533301
+            ],
+            "pL_per_logical": 0.00038666666666666667,
+            "conv_nz_pct": 99.9,
+            "p50_p99_us": [
+              309.1,
+              1676.4
+            ],
+            "wall_ms": 854.2
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.10468,
+            "n_acc_blocks": 2617,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 3000,
+            "block_fails": 13,
+            "logical_fails": 24,
+            "pL_block": 0.004333333333333333,
+            "ci95_block": [
+              0.002534219690460811,
+              0.007400212345912326
+            ],
+            "pL_per_logical": 0.0013333333333333333,
+            "p50_p99_us": [
+              4311.1,
+              172911.8
+            ],
+            "wall_ms": 23513.7
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 3000,
+            "block_fails": 83,
+            "pL_block": 0.027666666666666666,
+            "ci95_block": [
+              0.02237431560323675,
+              0.03416710349262118
+            ],
+            "p50_p99_us": [
+              541.7,
+              14170.7
+            ],
+            "wall_ms": 3394.5
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "L": 23,
+      "p": 0.003,
+      "p_in": 0.0,
+      "sectors": {
+        "Z": {
+          "n_shots": 15000,
+          "n_nonzero": 14626,
+          "pub_simd8_0osd": {
+            "block_fails": 103,
+            "logical_fails": 207,
+            "pL_block": 0.006866666666666667,
+            "ci95_block": [
+              0.005665538616641476,
+              0.008320310233909344
+            ],
+            "pL_per_logical": 0.0023,
+            "conv_nz_pct": 99.43,
+            "p50_p99_us": [
+              379.5,
+              3173.5
+            ],
+            "wall_ms": 659.1
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.03966666666666667,
+            "n_acc_blocks": 595,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 2000,
+            "block_fails": 27,
+            "logical_fails": 61,
+            "pL_block": 0.0135,
+            "ci95_block": [
+              0.009294493997659236,
+              0.019570793006999862
+            ],
+            "pL_per_logical": 0.005083333333333333,
+            "p50_p99_us": [
+              6907.7,
+              265007.4
+            ],
+            "wall_ms": 35426.0
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 2000,
+            "block_fails": 204,
+            "pL_block": 0.102,
+            "ci95_block": [
+              0.08948985374022951,
+              0.11603611589564782
+            ],
+            "p50_p99_us": [
+              746.4,
+              21134.4
+            ],
+            "wall_ms": 5427.2
+          }
+        },
+        "X": {
+          "n_shots": 15000,
+          "n_nonzero": 14593,
+          "pub_simd8_0osd": {
+            "block_fails": 83,
+            "logical_fails": 151,
+            "pL_block": 0.005533333333333334,
+            "ci95_block": [
+              0.004466242021720496,
+              0.0068536229133255265
+            ],
+            "pL_per_logical": 0.0016777777777777778,
+            "conv_nz_pct": 99.53,
+            "p50_p99_us": [
+              380.0,
+              2813.6
+            ],
+            "wall_ms": 615.5
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.038733333333333335,
+            "n_acc_blocks": 581,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 2000,
+            "block_fails": 31,
+            "logical_fails": 63,
+            "pL_block": 0.0155,
+            "ci95_block": [
+              0.010940972933704062,
+              0.021916645881830028
+            ],
+            "pL_per_logical": 0.00525,
+            "p50_p99_us": [
+              6028.4,
+              231267.7
+            ],
+            "wall_ms": 27680.5
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 2000,
+            "block_fails": 146,
+            "pL_block": 0.073,
+            "ci95_block": [
+              0.06239935949340271,
+              0.08523779888478729
+            ],
+            "p50_p99_us": [
+              734.7,
+              19260.5
+            ],
+            "wall_ms": 4076.6
+          }
+        }
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "L": 23,
+      "p": 0.001,
+      "p_in": 0.001,
+      "sectors": {
+        "Z": {
+          "n_shots": 50000,
+          "n_nonzero": 36642,
+          "pub_simd8_0osd": {
+            "block_fails": 19,
+            "logical_fails": 28,
+            "pL_block": 0.00038,
+            "ci95_block": [
+              0.0002432968568167562,
+              0.000593468031639894
+            ],
+            "pL_per_logical": 9.333333333333333e-05,
+            "conv_nz_pct": 99.96,
+            "p50_p99_us": [
+              311.6,
+              2086.3
+            ],
+            "wall_ms": 1365.0
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.30582,
+            "n_acc_blocks": 15291,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 10,
+            "logical_fails": 16,
+            "pL_block": 0.002,
+            "ci95_block": [
+              0.0010867468609438854,
+              0.0036778842763330113
+            ],
+            "pL_per_logical": 0.0005333333333333334,
+            "p50_p99_us": [
+              2477.3,
+              36997.8
+            ],
+            "wall_ms": 25093.6
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 67,
+            "pL_block": 0.0134,
+            "ci95_block": [
+              0.010565931089532108,
+              0.01698119644339749
+            ],
+            "p50_p99_us": [
+              298.2,
+              9747.7
+            ],
+            "wall_ms": 3802.3
+          }
+        },
+        "X": {
+          "n_shots": 50000,
+          "n_nonzero": 36590,
+          "pub_simd8_0osd": {
+            "block_fails": 16,
+            "logical_fails": 20,
+            "pL_block": 0.00032,
+            "ci95_block": [
+              0.00019698957251332964,
+              0.000519784534736218
+            ],
+            "pL_per_logical": 6.666666666666667e-05,
+            "conv_nz_pct": 99.97,
+            "p50_p99_us": [
+              306.1,
+              545.4
+            ],
+            "wall_ms": 1052.6
+          },
+          "r1_ps_pub_simd8": {
+            "acc": 0.29844,
+            "n_acc_blocks": 14922,
+            "fails_log": 0,
+            "pL_log": 0.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "n_shots": 5000,
+            "block_fails": 3,
+            "logical_fails": 9,
+            "pL_block": 0.0006,
+            "ci95_block": [
+              0.00020407465419434642,
+              0.001762706048528709
+            ],
+            "pL_per_logical": 0.0003,
+            "p50_p99_us": [
+              2262.2,
+              40531.0
+            ],
+            "wall_ms": 24377.3
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "n_shots": 5000,
+            "block_fails": 34,
+            "pL_block": 0.0068,
+            "ci95_block": [
+              0.0048703334305700095,
+              0.009486927768034338
+            ],
+            "p50_p99_us": [
+              303.3,
+              5876.8
+            ],
+            "wall_ms": 3127.3
+          }
+        }
+      }
+    }
+  ],
+  "part_b_open_ft_k90": [
+    {
+      "p": 0.0005,
+      "n_shots_X": 40000,
+      "n_shots_Z": 10000,
+      "Z_active_pub_pL_T": 0.002116666666666667,
+      "X_cult_acc": 0.592125,
+      "X_cult_r1_acc": 0.365725,
+      "X_n_ps_T": 87774,
+      "X_pub_active_pL_T": 0.0070416666666666666,
+      "X_pub_cult_ps_pL_T": 0.0030187882626134684,
+      "X_pub_both_ps_fails": 1,
+      "X_pub_both_ps_pL_T": 1.1392895390434525e-05,
+      "X_osd10_active_pL_T": 0.022066666666666665,
+      "X_osd10_both_ps_fails": 1,
+      "X_osd10_both_ps_pL_T": 1.1392895390434525e-05
+    },
+    {
+      "p": 0.001,
+      "n_shots_X": 40000,
+      "n_shots_Z": 10000,
+      "Z_active_pub_pL_T": 0.012733333333333333,
+      "X_cult_acc": 0.3551,
+      "X_cult_r1_acc": 0.134675,
+      "X_n_ps_T": 32322,
+      "X_pub_active_pL_T": 0.026420833333333334,
+      "X_pub_cult_ps_pL_T": 0.0106425420069464,
+      "X_pub_both_ps_fails": 1,
+      "X_pub_both_ps_pL_T": 3.093867953715735e-05,
+      "X_osd10_active_pL_T": 0.0491,
+      "X_osd10_both_ps_fails": 1,
+      "X_osd10_both_ps_pL_T": 3.093867953715735e-05
+    },
+    {
+      "p": 0.002,
+      "n_shots_X": 15000,
+      "n_shots_Z": 10000,
+      "Z_active_pub_pL_T": 0.06635,
+      "X_cult_acc": 0.12773333333333334,
+      "X_cult_r1_acc": 0.0184,
+      "X_n_ps_T": 1656,
+      "X_pub_active_pL_T": 0.08913333333333333,
+      "X_pub_cult_ps_pL_T": 0.03644745998608211,
+      "X_pub_both_ps_fails": 0,
+      "X_pub_both_ps_pL_T": 0.0,
+      "X_osd10_active_pL_T": 0.11325,
+      "X_osd10_both_ps_fails": 0,
+      "X_osd10_both_ps_pL_T": 0.0
+    }
+  ],
+  "part_c_open_ablation": [
+    {
+      "family": "Koszul-102",
+      "basis": "X",
+      "p": 0.002,
+      "config": "NoFlg-D12 [RREF]",
+      "n_shots": 5000,
+      "n_nonzero": 4364,
+      "pub_simd8_0osd": {
+        "block_fails": 461,
+        "logical_fails": 970,
+        "pL_block": 0.0922,
+        "ci95_block": [
+          0.0844909731146427,
+          0.1005351645917459
+        ],
+        "pL_per_logical": 0.03233333333333333,
+        "conv_nz_pct": 100.0,
+        "p50_p99_us": [
+          248.3,
+          1541.5
+        ],
+        "wall_ms": 127.4
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 682,
+        "logical_fails": 1386,
+        "pL_block": 0.22733333333333333,
+        "ci95_block": [
+          0.212690199497621,
+          0.24267386600725674
+        ],
+        "pL_per_logical": 0.077,
+        "p50_p99_us": [
+          6292.5,
+          173897.7
+        ],
+        "wall_ms": 37040.8
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 541,
+        "pL_block": 0.18033333333333335,
+        "ci95_block": [
+          0.166987216883172,
+          0.19449706040188644
+        ],
+        "p50_p99_us": [
+          735.1,
+          11283.9
+        ],
+        "wall_ms": 5910.0
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "basis": "X",
+      "p": 0.002,
+      "config": "NoFlg-D12 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 4364,
+      "pub_simd8_0osd": {
+        "block_fails": 243,
+        "logical_fails": 529,
+        "pL_block": 0.0486,
+        "ci95_block": [
+          0.042978532307529155,
+          0.05491454900846843
+        ],
+        "pL_per_logical": 0.017633333333333334,
+        "conv_nz_pct": 99.98,
+        "p50_p99_us": [
+          182.5,
+          2012.2
+        ],
+        "wall_ms": 105.8
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 171,
+        "logical_fails": 361,
+        "pL_block": 0.057,
+        "ci95_block": [
+          0.04925627402901687,
+          0.06587678594162194
+        ],
+        "pL_per_logical": 0.020055555555555556,
+        "p50_p99_us": [
+          2229.9,
+          114270.9
+        ],
+        "wall_ms": 18366.0
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 344,
+        "pL_block": 0.11466666666666667,
+        "ci95_block": [
+          0.10375465754882172,
+          0.1265642418688295
+        ],
+        "p50_p99_us": [
+          212.6,
+          5928.0
+        ],
+        "wall_ms": 2357.2
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "basis": "X",
+      "p": 0.002,
+      "config": "T8-Depth8 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 4160,
+      "pub_simd8_0osd": {
+        "block_fails": 8,
+        "logical_fails": 14,
+        "pL_block": 0.0016,
+        "ci95_block": [
+          0.0008109751397282834,
+          0.0031542701591046594
+        ],
+        "pL_per_logical": 0.00046666666666666666,
+        "conv_nz_pct": 100.0,
+        "p50_p99_us": [
+          168.2,
+          428.6
+        ],
+        "wall_ms": 78.0
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 17,
+        "logical_fails": 26,
+        "pL_block": 0.005666666666666667,
+        "ci95_block": [
+          0.0035410565832478284,
+          0.00905663185652444
+        ],
+        "pL_per_logical": 0.0014444444444444444,
+        "p50_p99_us": [
+          1332.5,
+          8844.9
+        ],
+        "wall_ms": 5446.8
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 38,
+        "pL_block": 0.012666666666666666,
+        "ci95_block": [
+          0.00924242683594685,
+          0.01733735772167086
+        ],
+        "p50_p99_us": [
+          224.2,
+          5818.4
+        ],
+        "wall_ms": 1241.1
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "basis": "X",
+      "p": 0.001,
+      "config": "NoFlg-D12 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 3189,
+      "pub_simd8_0osd": {
+        "block_fails": 38,
+        "logical_fails": 79,
+        "pL_block": 0.0076,
+        "ci95_block": [
+          0.0055422231900968295,
+          0.010413809685395427
+        ],
+        "pL_per_logical": 0.0026333333333333334,
+        "conv_nz_pct": 100.0,
+        "p50_p99_us": [
+          165.7,
+          837.0
+        ],
+        "wall_ms": 60.2
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 49,
+        "logical_fails": 91,
+        "pL_block": 0.01633333333333333,
+        "ci95_block": [
+          0.012377016667028243,
+          0.02152672299993707
+        ],
+        "pL_per_logical": 0.005055555555555555,
+        "p50_p99_us": [
+          1143.1,
+          34422.7
+        ],
+        "wall_ms": 7578.5
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 127,
+        "pL_block": 0.042333333333333334,
+        "ci95_block": [
+          0.03569444849435774,
+          0.05014279103889063
+        ],
+        "p50_p99_us": [
+          129.6,
+          4703.8
+        ],
+        "wall_ms": 1118.8
+      }
+    },
+    {
+      "family": "Koszul-102",
+      "basis": "X",
+      "p": 0.001,
+      "config": "T8-Depth8 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 3001,
+      "pub_simd8_0osd": {
+        "block_fails": 1,
+        "logical_fails": 1,
+        "pL_block": 0.0002,
+        "ci95_block": [
+          3.530578343936526e-05,
+          0.0011320890808397363
+        ],
+        "pL_per_logical": 3.3333333333333335e-05,
+        "conv_nz_pct": 100.0,
+        "p50_p99_us": [
+          160.9,
+          441.3
+        ],
+        "wall_ms": 54.7
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 2,
+        "logical_fails": 3,
+        "pL_block": 0.0006666666666666666,
+        "ci95_block": [
+          0.00018284308780954395,
+          0.0024276338392159843
+        ],
+        "pL_per_logical": 0.00016666666666666666,
+        "p50_p99_us": [
+          923.6,
+          3532.0
+        ],
+        "wall_ms": 2876.1
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 1,
+        "pL_block": 0.0003333333333333333,
+        "ci95_block": [
+          5.8843941871566247e-05,
+          0.0018858188843041794
+        ],
+        "p50_p99_us": [
+          123.7,
+          1133.7
+        ],
+        "wall_ms": 496.7
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "basis": "X",
+      "p": 0.002,
+      "config": "NoFlg-D12 [RREF]",
+      "n_shots": 5000,
+      "n_nonzero": 4671,
+      "pub_simd8_0osd": {
+        "block_fails": 592,
+        "logical_fails": 1297,
+        "pL_block": 0.1184,
+        "ci95_block": [
+          0.10973641235958609,
+          0.12764949776488152
+        ],
+        "pL_per_logical": 0.04323333333333333,
+        "conv_nz_pct": 99.98,
+        "p50_p99_us": [
+          540.5,
+          2420.6
+        ],
+        "wall_ms": 307.9
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 838,
+        "logical_fails": 1681,
+        "pL_block": 0.2793333333333333,
+        "ci95_block": [
+          0.26356810783697737,
+          0.29566295740046644
+        ],
+        "pL_per_logical": 0.09338888888888888,
+        "p50_p99_us": [
+          28476.9,
+          602398.1
+        ],
+        "wall_ms": 206972.4
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 906,
+        "pL_block": 0.302,
+        "ci95_block": [
+          0.28583248391988314,
+          0.3186739401753459
+        ],
+        "p50_p99_us": [
+          4288.6,
+          44173.7
+        ],
+        "wall_ms": 24974.7
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "basis": "X",
+      "p": 0.002,
+      "config": "NoFlg-D12 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 4671,
+      "pub_simd8_0osd": {
+        "block_fails": 267,
+        "logical_fails": 576,
+        "pL_block": 0.0534,
+        "ci95_block": [
+          0.047503970713696914,
+          0.05998174066362813
+        ],
+        "pL_per_logical": 0.0192,
+        "conv_nz_pct": 95.63,
+        "p50_p99_us": [
+          436.1,
+          8844.2
+        ],
+        "wall_ms": 441.2
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 208,
+        "logical_fails": 456,
+        "pL_block": 0.06933333333333333,
+        "ci95_block": [
+          0.06078339797179763,
+          0.07898478373028311
+        ],
+        "pL_per_logical": 0.025333333333333333,
+        "p50_p99_us": [
+          10040.7,
+          403517.0
+        ],
+        "wall_ms": 154358.1
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 672,
+        "pL_block": 0.224,
+        "ci95_block": [
+          0.20943923759001998,
+          0.23926668690635994
+        ],
+        "p50_p99_us": [
+          865.0,
+          19526.9
+        ],
+        "wall_ms": 10587.9
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "basis": "X",
+      "p": 0.002,
+      "config": "T8-Depth8 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 4561,
+      "pub_simd8_0osd": {
+        "block_fails": 9,
+        "logical_fails": 17,
+        "pL_block": 0.0018,
+        "ci95_block": [
+          0.0009472935076811986,
+          0.003417644710373721
+        ],
+        "pL_per_logical": 0.0005666666666666667,
+        "conv_nz_pct": 99.89,
+        "p50_p99_us": [
+          308.6,
+          1372.7
+        ],
+        "wall_ms": 175.6
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 8,
+        "logical_fails": 11,
+        "pL_block": 0.0026666666666666666,
+        "ci95_block": [
+          0.0013518647401935516,
+          0.005253496791930672
+        ],
+        "pL_per_logical": 0.0006111111111111111,
+        "p50_p99_us": [
+          4569.9,
+          159067.2
+        ],
+        "wall_ms": 25234.1
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 80,
+        "pL_block": 0.02666666666666667,
+        "ci95_block": [
+          0.02147891981997193,
+          0.03306505697333666
+        ],
+        "p50_p99_us": [
+          567.1,
+          16222.2
+        ],
+        "wall_ms": 3581.7
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "basis": "X",
+      "p": 0.001,
+      "config": "NoFlg-D12 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 3719,
+      "pub_simd8_0osd": {
+        "block_fails": 43,
+        "logical_fails": 82,
+        "pL_block": 0.0086,
+        "ci95_block": [
+          0.0063911756315949385,
+          0.011563321840007208
+        ],
+        "pL_per_logical": 0.0027333333333333333,
+        "conv_nz_pct": 99.19,
+        "p50_p99_us": [
+          332.6,
+          4242.5
+        ],
+        "wall_ms": 170.5
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 41,
+        "logical_fails": 82,
+        "pL_block": 0.013666666666666667,
+        "ci95_block": [
+          0.010090333246530282,
+          0.018486893613636774
+        ],
+        "pL_per_logical": 0.004555555555555556,
+        "p50_p99_us": [
+          6328.1,
+          345094.0
+        ],
+        "wall_ms": 53321.1
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 228,
+        "pL_block": 0.076,
+        "ci95_block": [
+          0.06705013576453428,
+          0.08603432795454213
+        ],
+        "p50_p99_us": [
+          487.1,
+          14094.3
+        ],
+        "wall_ms": 4833.0
+      }
+    },
+    {
+      "family": "Koszul-138",
+      "basis": "X",
+      "p": 0.001,
+      "config": "T8-Depth8 [MILP-Sparse]",
+      "n_shots": 5000,
+      "n_nonzero": 3541,
+      "pub_simd8_0osd": {
+        "block_fails": 0,
+        "logical_fails": 0,
+        "pL_block": 0.0,
+        "ci95_block": [
+          0.0,
+          0.0007677019450571244
+        ],
+        "pL_per_logical": 0.0,
+        "conv_nz_pct": 100.0,
+        "p50_p99_us": [
+          301.3,
+          1317.4
+        ],
+        "wall_ms": 111.7
+      },
+      "ldpc_bposd_cs10_ms_ser": {
+        "n_shots": 3000,
+        "block_fails": 2,
+        "logical_fails": 2,
+        "pL_block": 0.0006666666666666666,
+        "ci95_block": [
+          0.00018284308780954395,
+          0.0024276338392159843
+        ],
+        "pL_per_logical": 0.00011111111111111112,
+        "p50_p99_us": [
+          2325.6,
+          17710.6
+        ],
+        "wall_ms": 12672.5
+      },
+      "ldpc_bplsd_cs7_ms_par": {
+        "n_shots": 3000,
+        "block_fails": 12,
+        "pL_block": 0.004,
+        "ci95_block": [
+          0.002289680812108521,
+          0.006978937123414833
+        ],
+        "p50_p99_us": [
+          304.4,
+          3743.9
+        ],
+        "wall_ms": 1737.1
+      }
+    }
+  ],
+  "part_d_6d_milp_tight": [
+    {
+      "n": 300,
+      "k": 20,
+      "n_IX": 98,
+      "n_IZ": 98,
+      "d_X": 6,
+      "d_X_exact": true,
+      "d_Z": 6,
+      "d_Z_exact": true
+    },
+    {
+      "n": 460,
+      "k": 20,
+      "n_IX": 154,
+      "n_IZ": 154,
+      "d_X": 9,
+      "d_X_exact": false,
+      "d_Z": 12,
+      "d_Z_exact": false
+    }
+  ],
+  "elapsed_s": 1498.9
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, circuits, or theorems in your research, please cite this work."
+type: software
+title: "koszul4d-singleshot-escape: Single-Shot In-Place Escape and Homological Dimensional Jumping in Odd-Length Binomial Koszul qLDPC Codes"
+version: 0.1.0
+date-released: 2026-12-21
+license: Apache-2.0
+repository-code: "https://github.com/JVCSampaio/koszul4d-singleshot-escape"
+authors:
+  - family-names: "Sampaio"
+    given-names: "João Vitor"
+    email: "costa.sampaio163@gmail.com"
+keywords:
+  - quantum error correction
+  - qLDPC codes
+  - single-shot decoding
+  - in-place escape
+  - Koszul complexes
+  - magic state cultivation

@@ -1,0 +1,314 @@
+{
+  "structural": {
+    "Z": {
+      "stage1_proj_ticks": 8,
+      "stage1_ver_ticks": 6,
+      "stage2_t8_ticks": 8,
+      "total_cx_ticks": 22,
+      "m_det": 208,
+      "n_err": 1406,
+      "nnz": 14629,
+      "d_circ_stim": -1,
+      "d_circ_milp": -1,
+      "d_circ_milp_exact": false
+    },
+    "X": {
+      "stage1_proj_ticks": 8,
+      "stage1_ver_ticks": 6,
+      "stage2_t8_ticks": 8,
+      "total_cx_ticks": 22,
+      "m_det": 208,
+      "n_err": 1406,
+      "nnz": 11547,
+      "d_circ_stim": -1,
+      "d_circ_milp": -1,
+      "d_circ_milp_exact": false
+    }
+  },
+  "benchmarks": [
+    {
+      "p": 0.0005,
+      "n_shots_per_basis": 50000,
+      "osd_cap": 10000,
+      "sectors": {
+        "Z": {
+          "cult_acc": 0.54272,
+          "cult_r1_acc": 0.3291,
+          "n_ps_both_shots": 16455,
+          "n_ps_both_logicals": 98730,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.00242,
+            "active_pL_log": 0.00044333333333333334,
+            "cult_ps_pL_log": 7.370283018867924e-05,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 1374.9
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.0251,
+            "active_pL_log": 0.005483333333333333,
+            "cult_ps_pL_log": 0.00113797133542474,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 133649.0
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.0278,
+            "active_pL_log": 0.008183333333333334
+          }
+        },
+        "X": {
+          "cult_acc": 0.53752,
+          "cult_r1_acc": 0.3204,
+          "n_ps_both_shots": 16020,
+          "n_ps_both_logicals": 96120,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.0021,
+            "active_pL_log": 0.00039,
+            "cult_ps_pL_log": 4.961055712655653e-05,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 1322.3
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.018,
+            "active_pL_log": 0.0031666666666666666,
+            "cult_ps_pL_log": 9.099181073703367e-05,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 61120.8
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.016,
+            "active_pL_log": 0.0037
+          }
+        }
+      },
+      "combined": {
+        "joint_cult_r1_acc": 0.10544,
+        "V_ST_eff_q_ticks": 8276.1,
+        "active_osd10": 0.00865,
+        "active_pub_relay": 0.0008333333333333333,
+        "ps_both_osd10": 0.0,
+        "ps_both_pub_relay": 0.0
+      }
+    },
+    {
+      "p": 0.001,
+      "n_shots_per_basis": 50000,
+      "osd_cap": 10000,
+      "sectors": {
+        "Z": {
+          "cult_acc": 0.28966,
+          "cult_r1_acc": 0.10484,
+          "n_ps_both_shots": 5242,
+          "n_ps_both_logicals": 31452,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.01184,
+            "active_pL_log": 0.0024733333333333335,
+            "cult_ps_pL_log": 0.00040277106492669565,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 2201.8
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.0564,
+            "active_pL_log": 0.01255,
+            "cult_ps_pL_log": 0.002579092159559835,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 271079.7
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.0926,
+            "active_pL_log": 0.02955
+          }
+        },
+        "X": {
+          "cult_acc": 0.28854,
+          "cult_r1_acc": 0.1037,
+          "n_ps_both_shots": 5185,
+          "n_ps_both_logicals": 31110,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.01046,
+            "active_pL_log": 0.00204,
+            "cult_ps_pL_log": 0.0002657055058801784,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 1954.0
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.0453,
+            "active_pL_log": 0.00825,
+            "cult_ps_pL_log": 0.0007233273056057866,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 105536.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 10000,
+            "active_pL_blk": 0.0515,
+            "active_pL_log": 0.013833333333333333
+          }
+        }
+      },
+      "combined": {
+        "joint_cult_r1_acc": 0.01087,
+        "V_ST_eff_q_ticks": 80268.0,
+        "active_osd10": 0.0208,
+        "active_pub_relay": 0.004513333333333334,
+        "ps_both_osd10": 0.0,
+        "ps_both_pub_relay": 0.0
+      }
+    },
+    {
+      "p": 0.0015,
+      "n_shots_per_basis": 25000,
+      "osd_cap": 5000,
+      "sectors": {
+        "Z": {
+          "cult_acc": 0.15868,
+          "cult_r1_acc": 0.03468,
+          "n_ps_both_shots": 867,
+          "n_ps_both_logicals": 5202,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.03392,
+            "active_pL_log": 0.007886666666666667,
+            "cult_ps_pL_log": 0.002268716914544996,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 1708.7
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 5000,
+            "active_pL_blk": 0.0908,
+            "active_pL_log": 0.021833333333333333,
+            "cult_ps_pL_log": 0.004779717373233583,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 201861.9
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 5000,
+            "active_pL_blk": 0.1894,
+            "active_pL_log": 0.06443333333333333
+          }
+        },
+        "X": {
+          "cult_acc": 0.15564,
+          "cult_r1_acc": 0.03372,
+          "n_ps_both_shots": 843,
+          "n_ps_both_logicals": 5058,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.02868,
+            "active_pL_log": 0.006413333333333333,
+            "cult_ps_pL_log": 0.0011993489248693567,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 1217.2
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 5000,
+            "active_pL_blk": 0.0712,
+            "active_pL_log": 0.014733333333333333,
+            "cult_ps_pL_log": 0.001451077943615257,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 84495.3
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 5000,
+            "active_pL_blk": 0.1172,
+            "active_pL_log": 0.0349
+          }
+        }
+      },
+      "combined": {
+        "joint_cult_r1_acc": 0.00117,
+        "V_ST_eff_q_ticks": 746245.5,
+        "active_osd10": 0.036566666666666664,
+        "active_pub_relay": 0.0143,
+        "ps_both_osd10": 0.0,
+        "ps_both_pub_relay": 0.0
+      }
+    },
+    {
+      "p": 0.002,
+      "n_shots_per_basis": 15000,
+      "osd_cap": 3000,
+      "sectors": {
+        "Z": {
+          "cult_acc": 0.08466666666666667,
+          "cult_r1_acc": 0.0126,
+          "n_ps_both_shots": 189,
+          "n_ps_both_logicals": 1134,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.07066666666666667,
+            "active_pL_log": 0.0183,
+            "cult_ps_pL_log": 0.004330708661417323,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 1255.9
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 3000,
+            "active_pL_blk": 0.13866666666666666,
+            "active_pL_log": 0.036166666666666666,
+            "cult_ps_pL_log": 0.013031550068587106,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 200564.1
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 3000,
+            "active_pL_blk": 0.29533333333333334,
+            "active_pL_log": 0.10494444444444445
+          }
+        },
+        "X": {
+          "cult_acc": 0.08493333333333333,
+          "cult_r1_acc": 0.0106,
+          "n_ps_both_shots": 159,
+          "n_ps_both_logicals": 954,
+          "pub_relaybp_0osd": {
+            "active_pL_blk": 0.055466666666666664,
+            "active_pL_log": 0.013366666666666667,
+            "cult_ps_pL_log": 0.0031397174254317113,
+            "both_ps_fails_log": 0,
+            "both_ps_pL_log": 0.0,
+            "wall_ms": 809.3
+          },
+          "ldpc_bposd_cs10_ms_ser": {
+            "cap_shots": 3000,
+            "active_pL_blk": 0.098,
+            "active_pL_log": 0.022166666666666668,
+            "cult_ps_pL_log": 0.004629629629629629,
+            "both_ps_fails_log_allN": 0,
+            "both_ps_pL_log_allN": 0.0,
+            "wall_ms_cap": 73648.4
+          },
+          "ldpc_bplsd_cs7_ms_par": {
+            "cap_shots": 3000,
+            "active_pL_blk": 0.18366666666666667,
+            "active_pL_log": 0.059833333333333336
+          }
+        }
+      },
+      "combined": {
+        "joint_cult_r1_acc": 0.00013,
+        "V_ST_eff_q_ticks": 6533892.4,
+        "active_osd10": 0.058333333333333334,
+        "active_pub_relay": 0.03166666666666667,
+        "ps_both_osd10": 0.0,
+        "ps_both_pub_relay": 0.0
+      }
+    }
+  ]
+}

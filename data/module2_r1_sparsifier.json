@@ -1,0 +1,646 @@
+[
+  {
+    "family": "Koszul-90",
+    "L": 15,
+    "shifts": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "root": "Tetrahedral [[15,1,dX=7/dZ=3]]",
+    "sectors": {
+      "X": {
+        "dim_D": 30,
+        "stats_rref": {
+          "rows": 30,
+          "min_wt": 7,
+          "median_wt": 13.0,
+          "mean_wt": 12.33,
+          "max_wt": 20,
+          "total_nnz": 370
+        },
+        "stats_indep": {
+          "rows": 30,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.33,
+          "max_wt": 8,
+          "total_nnz": 220
+        },
+        "stats_local": {
+          "rows": 30,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.33,
+          "max_wt": 8,
+          "total_nnz": 220
+        },
+        "stats_sym": {
+          "rows": 75,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.2,
+          "max_wt": 8,
+          "total_nnz": 540
+        },
+        "orbits": [
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 5,
+            "rep": [
+              15,
+              18,
+              19,
+              21,
+              22,
+              23,
+              28
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 5,
+            "rep": [
+              0,
+              3,
+              4,
+              6,
+              7,
+              8,
+              13
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 5,
+            "rep": [
+              30,
+              31,
+              33,
+              34,
+              35,
+              40,
+              42
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 5,
+            "rep": [
+              45,
+              46,
+              48,
+              49,
+              50,
+              55,
+              57
+            ]
+          },
+          {
+            "wt": 8,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 10,
+            "kind": "metacheck_M"
+          }
+        ]
+      },
+      "Z": {
+        "dim_D": 48,
+        "stats_rref": {
+          "rows": 48,
+          "min_wt": 3,
+          "median_wt": 4.0,
+          "mean_wt": 4.75,
+          "max_wt": 9,
+          "total_nnz": 228
+        },
+        "stats_indep": {
+          "rows": 48,
+          "min_wt": 3,
+          "median_wt": 3.0,
+          "mean_wt": 3.08,
+          "max_wt": 4,
+          "total_nnz": 148
+        },
+        "stats_local": {
+          "rows": 48,
+          "min_wt": 3,
+          "median_wt": 3.0,
+          "mean_wt": 3.08,
+          "max_wt": 4,
+          "total_nnz": 148
+        },
+        "stats_sym": {
+          "rows": 75,
+          "min_wt": 3,
+          "median_wt": 3.0,
+          "mean_wt": 3.2,
+          "max_wt": 4,
+          "total_nnz": 240
+        },
+        "orbits": [
+          {
+            "wt": 3,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 11,
+            "rep": [
+              30,
+              31,
+              42
+            ]
+          },
+          {
+            "wt": 3,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 11,
+            "rep": [
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "wt": 3,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 11,
+            "rep": [
+              17,
+              18,
+              29
+            ]
+          },
+          {
+            "wt": 3,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 11,
+            "rep": [
+              46,
+              53,
+              59
+            ]
+          },
+          {
+            "wt": 4,
+            "exact": true,
+            "orbit_size": 15,
+            "rank_added": 4,
+            "rep": [
+              3,
+              15,
+              39,
+              46
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "family": "Koszul-102",
+    "L": 17,
+    "shifts": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "root": "QR-Color [[17,1,5]]",
+    "sectors": {
+      "X": {
+        "dim_D": 44,
+        "stats_rref": {
+          "rows": 44,
+          "min_wt": 5,
+          "median_wt": 6.0,
+          "mean_wt": 8.36,
+          "max_wt": 18,
+          "total_nnz": 368
+        },
+        "stats_indep": {
+          "rows": 44,
+          "min_wt": 5,
+          "median_wt": 5.0,
+          "mean_wt": 5.55,
+          "max_wt": 8,
+          "total_nnz": 244
+        },
+        "stats_local": {
+          "rows": 44,
+          "min_wt": 5,
+          "median_wt": 5.0,
+          "mean_wt": 5.55,
+          "max_wt": 8,
+          "total_nnz": 244
+        },
+        "stats_sym": {
+          "rows": 85,
+          "min_wt": 5,
+          "median_wt": 5.0,
+          "mean_wt": 5.6,
+          "max_wt": 8,
+          "total_nnz": 476
+        },
+        "orbits": [
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              36,
+              37,
+              38,
+              41,
+              50
+            ]
+          },
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              0,
+              1,
+              2,
+              5,
+              14
+            ]
+          },
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              18,
+              21,
+              22,
+              23,
+              26
+            ]
+          },
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              53,
+              54,
+              55,
+              58,
+              67
+            ]
+          },
+          {
+            "wt": 8,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 8,
+            "kind": "metacheck_M"
+          }
+        ]
+      },
+      "Z": {
+        "dim_D": 44,
+        "stats_rref": {
+          "rows": 44,
+          "min_wt": 5,
+          "median_wt": 7.0,
+          "mean_wt": 8.91,
+          "max_wt": 17,
+          "total_nnz": 392
+        },
+        "stats_indep": {
+          "rows": 44,
+          "min_wt": 5,
+          "median_wt": 5.0,
+          "mean_wt": 5.36,
+          "max_wt": 7,
+          "total_nnz": 236
+        },
+        "stats_local": {
+          "rows": 44,
+          "min_wt": 5,
+          "median_wt": 5.0,
+          "mean_wt": 5.36,
+          "max_wt": 7,
+          "total_nnz": 236
+        },
+        "stats_sym": {
+          "rows": 85,
+          "min_wt": 5,
+          "median_wt": 5.0,
+          "mean_wt": 5.4,
+          "max_wt": 7,
+          "total_nnz": 459
+        },
+        "orbits": [
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              36,
+              37,
+              40,
+              41,
+              47
+            ]
+          },
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              4,
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              18,
+              19,
+              22,
+              23,
+              29
+            ]
+          },
+          {
+            "wt": 5,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 9,
+            "rep": [
+              51,
+              53,
+              60,
+              62,
+              65
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 17,
+            "rank_added": 8,
+            "rep": [
+              7,
+              24,
+              25,
+              38,
+              47,
+              53,
+              67
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "family": "Koszul-138",
+    "L": 23,
+    "shifts": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "root": "Golay [[23,1,7]]",
+    "sectors": {
+      "X": {
+        "dim_D": 59,
+        "stats_rref": {
+          "rows": 59,
+          "min_wt": 7,
+          "median_wt": 8.0,
+          "mean_wt": 11.56,
+          "max_wt": 21,
+          "total_nnz": 682
+        },
+        "stats_indep": {
+          "rows": 59,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.19,
+          "max_wt": 8,
+          "total_nnz": 424
+        },
+        "stats_local": {
+          "rows": 59,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.19,
+          "max_wt": 8,
+          "total_nnz": 424
+        },
+        "stats_sym": {
+          "rows": 115,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.2,
+          "max_wt": 8,
+          "total_nnz": 828
+        },
+        "orbits": [
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              1,
+              6,
+              9,
+              12,
+              14,
+              17,
+              18
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              48,
+              51,
+              54,
+              56,
+              59,
+              60,
+              66
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              23,
+              27,
+              28,
+              29,
+              31,
+              33,
+              45
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              72,
+              77,
+              78,
+              85,
+              86,
+              87,
+              90
+            ]
+          },
+          {
+            "wt": 8,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 11,
+            "kind": "metacheck_M"
+          }
+        ]
+      },
+      "Z": {
+        "dim_D": 59,
+        "stats_rref": {
+          "rows": 59,
+          "min_wt": 7,
+          "median_wt": 8.0,
+          "mean_wt": 11.56,
+          "max_wt": 21,
+          "total_nnz": 682
+        },
+        "stats_indep": {
+          "rows": 59,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.19,
+          "max_wt": 8,
+          "total_nnz": 424
+        },
+        "stats_local": {
+          "rows": 59,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.19,
+          "max_wt": 8,
+          "total_nnz": 424
+        },
+        "stats_sym": {
+          "rows": 115,
+          "min_wt": 7,
+          "median_wt": 7.0,
+          "mean_wt": 7.2,
+          "max_wt": 8,
+          "total_nnz": 828
+        },
+        "orbits": [
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              52,
+              54,
+              55,
+              56,
+              57,
+              63,
+              66
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              23,
+              30,
+              31,
+              33,
+              34,
+              37,
+              38
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              5,
+              7,
+              8,
+              9,
+              10,
+              16,
+              19
+            ]
+          },
+          {
+            "wt": 7,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 12,
+            "rep": [
+              69,
+              72,
+              74,
+              76,
+              79,
+              81,
+              82
+            ]
+          },
+          {
+            "wt": 8,
+            "exact": true,
+            "orbit_size": 23,
+            "rank_added": 11,
+            "kind": "metacheck_M"
+          }
+        ]
+      }
+    }
+  }
+]

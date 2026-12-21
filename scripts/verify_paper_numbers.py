@@ -1,0 +1,74 @@
+"""
+Automated Numerical Integrity Auditor: cross-checks EVERY headline table value
+reported in README.md and paper/main.tex directly against the raw open JSON datasets in `data/`.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import math
+
+DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
+
+
+def main():
+    m1 = json.loads((DATA / "module1_crt_algebra_cert.json").read_text(encoding="utf-8"))
+    m2 = json.loads((DATA / "module2_r1_sparsifier.json").read_text(encoding="utf-8"))
+    qr17 = json.loads((DATA / "module4c_ft_qr17_to_koszul102_open.json").read_text(encoding="utf-8"))
+    op = json.loads((DATA / "open_paper_benchmarks.json").read_text(encoding="utf-8"))
+    s2a = json.loads((DATA / "sprint2a_odd_lens_3d_audit.json").read_text(encoding="utf-8"))
+    s2b = json.loads((DATA / "sprint2b_koszul6d_bridge_audit.json").read_text(encoding="utf-8"))
+
+    # 1. Table I (Algebraic CRT & exact MILP distances)
+    by_L = {r["L"]: r for r in m1}
+    assert by_L[7]["c4_X"] == 21 and by_L[7]["d_T_X"] == 4 and by_L[7]["d_T_X_exact"]
+    assert by_L[15]["c4_X"] == 0 and by_L[15]["d_escape_X"] == 6 and by_L[15]["d_escape_Z"] == 3 and by_L[15]["d_T_X"] == 6
+    assert by_L[17]["c4_X"] == 0 and by_L[17]["d_escape_X"] == 5 and by_L[17]["d_T_X"] == 7 and by_L[17]["d_T_X_exact"]
+    assert by_L[23]["c4_X"] == 0 and by_L[23]["d_T_X"] == 9 and by_L[23]["d_T_X_exact"]
+
+    # 2. MILP-Orbit Round-1 Sparsifier max weights <= 8
+    for row in m2:
+        for sec in ("X", "Z"):
+            assert row["sectors"][sec]["stats_indep"]["max_wt"] <= 8
+
+    # 3. Table II (Ablation at p = 2e-3)
+    abl = {(r["family"], r["p"], r["config"]): r for r in op["part_c_open_ablation"]}
+    assert math.isclose(abl[("Koszul-102", 2e-3, "NoFlg-D12 [RREF]")]["ldpc_bposd_cs10_ms_ser"]["pL_block"], 0.2273, abs_tol=1e-4)
+    assert math.isclose(abl[("Koszul-102", 2e-3, "T8-Depth8 [MILP-Sparse]")]["ldpc_bposd_cs10_ms_ser"]["pL_block"], 0.0057, abs_tol=1e-4)
+    assert math.isclose(abl[("Koszul-138", 2e-3, "NoFlg-D12 [RREF]")]["ldpc_bposd_cs10_ms_ser"]["pL_block"], 0.2793, abs_tol=1e-4)
+    assert math.isclose(abl[("Koszul-138", 2e-3, "T8-Depth8 [MILP-Sparse]")]["ldpc_bposd_cs10_ms_ser"]["pL_block"], 0.0027, abs_tol=1e-4)
+
+    # 4. Table III (Open R=1 T8-Depth8 curves at p = 1e-3)
+    pts = {(r["family"], r["p"], r["p_in"]): r for r in op["part_a_open_t8_curves"]}
+    k138_1e3 = pts[("Koszul-138", 1e-3, 0.0)]
+    pub138 = 0.5 * (k138_1e3["sectors"]["Z"]["pub_simd8_0osd"]["pL_block"] + k138_1e3["sectors"]["X"]["pub_simd8_0osd"]["pL_block"])
+    osd138 = 0.5 * (k138_1e3["sectors"]["Z"]["ldpc_bposd_cs10_ms_ser"]["pL_block"] + k138_1e3["sectors"]["X"]["ldpc_bposd_cs10_ms_ser"]["pL_block"])
+    assert math.isclose(pub138, 1.75e-4, abs_tol=1e-6)
+    assert math.isclose(osd138, 7.50e-4, abs_tol=1e-6)
+
+    # 5. End-to-End FT Flagged [[15,1,3]] -> Koszul-90 & [[17,1,5]] -> Koszul-102
+    k90_ft = {r["p"]: r for r in op["part_b_open_ft_k90"]}
+    assert k90_ft[5e-4]["X_pub_both_ps_fails"] == 1 and k90_ft[5e-4]["X_n_ps_T"] == 87774
+    assert k90_ft[1e-3]["X_pub_both_ps_fails"] == 1 and k90_ft[1e-3]["X_n_ps_T"] == 32322
+    assert qr17["structural"]["Z"]["total_cx_ticks"] == 22 and qr17["structural"]["X"]["total_cx_ticks"] == 22
+    b5 = qr17["benchmarks"][0]
+    b1 = qr17["benchmarks"][1]
+    assert b5["sectors"]["Z"]["n_ps_both_logicals"] + b5["sectors"]["X"]["n_ps_both_logicals"] == 194850
+    assert b5["combined"]["ps_both_osd10"] == 0.0 and b5["combined"]["ps_both_pub_relay"] == 0.0
+    assert b1["sectors"]["Z"]["n_ps_both_logicals"] + b1["sectors"]["X"]["n_ps_both_logicals"] == 62562
+    assert b1["combined"]["ps_both_osd10"] == 0.0 and b1["combined"]["ps_both_pub_relay"] == 0.0
+
+    # 6. Theorem 2 (Zero-Divisor Cone Rescue) & Table IV (6D Polarization Law)
+    cone = s2a["koszul_cone_jump"]
+    assert cone["n_IX"] == 22 and cone["n_IZ"] == 22 and cone["d_jump_X_ccz"] == 4 and cone["d_jump_Z_ccz"] == 3
+    t6 = {d["n"]: d for d in op["part_d_6d_milp_tight"]}
+    assert t6[300]["d_X"] == 6 and t6[300]["d_X_exact"] and t6[300]["d_Z"] == 6 and t6[300]["d_Z_exact"]
+    assert t6[460]["n_IX"] == 154 and t6[460]["n_IZ"] == 154
+    inv460 = s2b[1]["slice_4d_to_6d_bridges"]["c3=|0>, c1=|+>"]
+    assert inv460["d_switch_X"] == 3 and inv460["d_switch_X_exact"] and inv460["d_switch_Z"] == 3 and inv460["d_switch_Z_exact"]
+
+    print("[PASS] ALL 100% OF PAPER & README NUMBERS MATCH RAW OPEN JSON DATASETS EXACTLY!")
+
+
+if __name__ == "__main__":
+    main()

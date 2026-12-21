@@ -1,0 +1,158 @@
+{
+  "odd_lens_3d_crt": [
+    {
+      "family": "OddLens3D-45 (Z_15)",
+      "L": 15,
+      "n": 45,
+      "k": 3,
+      "shifts": [
+        1,
+        2,
+        4
+      ],
+      "root": "Tetrahedral [[15,1,dX=7/dZ=3]]",
+      "c4_X": 0,
+      "c4_Z": 0,
+      "n_IX": 4,
+      "n_IZ": 20,
+      "d_esc_X": 7,
+      "d_esc_X_exact": true,
+      "d_esc_Z": 2,
+      "d_esc_Z_exact": true,
+      "d_T_X": 7,
+      "d_T_X_exact": true,
+      "d_T_Z": 3,
+      "d_T_Z_exact": true
+    },
+    {
+      "family": "OddLens3D-69 (Z_23)",
+      "L": 23,
+      "n": 69,
+      "k": 3,
+      "shifts": [
+        1,
+        3,
+        5
+      ],
+      "root": "Golay [[23,1,7]]",
+      "c4_X": 0,
+      "c4_Z": 0,
+      "n_IX": 11,
+      "n_IZ": 22,
+      "d_esc_X": 7,
+      "d_esc_X_exact": false,
+      "d_esc_Z": 4,
+      "d_esc_Z_exact": true,
+      "d_T_X": 9,
+      "d_T_X_exact": true,
+      "d_T_Z": 4,
+      "d_T_Z_exact": true
+    },
+    {
+      "family": "OddLens3D-189 (Z_63)",
+      "L": 63,
+      "n": 189,
+      "k": 3,
+      "shifts": [
+        1,
+        5,
+        21
+      ],
+      "root": "Asym-BCH [[63,1]] (rX=24, rZ=38)",
+      "c4_X": 0,
+      "c4_Z": 0,
+      "n_IX": 24,
+      "n_IZ": 76,
+      "d_esc_X": 13,
+      "d_esc_X_exact": false,
+      "d_esc_Z": 3,
+      "d_esc_Z_exact": true,
+      "d_T_X": 18,
+      "d_T_X_exact": false,
+      "d_T_Z": 3,
+      "d_T_Z_exact": true
+    },
+    {
+      "family": "OddLens3D-189 (Z_63)",
+      "L": 63,
+      "n": 189,
+      "k": 3,
+      "shifts": [
+        1,
+        4,
+        13
+      ],
+      "root": "Asym-BCH [[63,1]] (rX=24, rZ=38)",
+      "c4_X": 0,
+      "c4_Z": 0,
+      "n_IX": 24,
+      "n_IZ": 76,
+      "d_esc_X": 13,
+      "d_esc_X_exact": false,
+      "d_esc_Z": 5,
+      "d_esc_Z_exact": false,
+      "d_T_X": 18,
+      "d_T_X_exact": false,
+      "d_T_Z": 5,
+      "d_T_Z_exact": true
+    }
+  ],
+  "sector_mixing_720": {
+    "same_orientation": {
+      "histogram": {
+        "(0, 14)": 672,
+        "(14, 28)": 12,
+        "(2, 16)": 36
+      },
+      "best_perm": [
+        0,
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "n_IX": 14,
+      "n_IZ": 28,
+      "d_esc_X": 3,
+      "d_esc_X_exact": true,
+      "d_esc_Z": 1,
+      "d_esc_Z_exact": true
+    },
+    "dual_orientation_C2_plus_C1": {
+      "best_perm": [
+        0,
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "n_IX": 18,
+      "n_IZ": 18,
+      "d_esc_X": 3,
+      "d_esc_X_exact": true,
+      "d_esc_Z": 1,
+      "d_esc_Z_exact": true
+    }
+  },
+  "koszul_cone_jump": {
+    "koszul_cone_exact": true,
+    "c2_sectors": [
+      0,
+      1,
+      3
+    ],
+    "c1_sectors": [
+      2,
+      4,
+      5
+    ],
+    "n_IX": 22,
+    "n_IZ": 22,
+    "d_jump_X_ccz": 4,
+    "d_jump_X_exact": true,
+    "d_jump_Z_ccz": 3,
+    "d_jump_Z_exact": true
+  }
+}

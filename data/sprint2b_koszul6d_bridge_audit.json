@@ -1,0 +1,142 @@
+[
+  {
+    "family": "Koszul-6D-300 (Z_15)",
+    "L": 15,
+    "n": 300,
+    "k": 20,
+    "shifts": [
+      1,
+      2,
+      4,
+      5,
+      3,
+      6
+    ],
+    "c4_X": 0,
+    "c4_Z": 0,
+    "metacheck_ranks": {
+      "M_X1": 70,
+      "M_X2": 14,
+      "M_Z1": 70,
+      "M_Z2": 14
+    },
+    "crt_20x_root": {
+      "root": "Tetrahedral [[15,1,dX=7/dZ=3]]",
+      "n_IX": 40,
+      "n_IZ": 100
+    },
+    "slice_4d_to_6d_bridges": {
+      "c3=|+>, c1=|0>": {
+        "n_IX": 98,
+        "n_IZ": 98,
+        "d_switch_X": 6,
+        "d_switch_X_exact": true,
+        "d_switch_Z": 6,
+        "d_switch_Z_exact": false
+      },
+      "c3=|0>, c1=|+>": {
+        "n_IX": 54,
+        "n_IZ": 54,
+        "d_switch_X": 6,
+        "d_switch_X_exact": false,
+        "d_switch_Z": 6,
+        "d_switch_Z_exact": false
+      },
+      "c3=|+>, c1=|+>": {
+        "n_IX": 104,
+        "n_IZ": 48,
+        "d_switch_X": 6,
+        "d_switch_X_exact": false,
+        "d_switch_Z": 6,
+        "d_switch_Z_exact": false
+      },
+      "c3=|0>, c1=|0>": {
+        "n_IX": 48,
+        "n_IZ": 104,
+        "d_switch_X": 6,
+        "d_switch_X_exact": true,
+        "d_switch_Z": 6,
+        "d_switch_Z_exact": false
+      },
+      "ancilla_8x_cyclic_C": {
+        "n_IX": 64,
+        "n_IZ": 88,
+        "d_switch_X": 6,
+        "d_switch_X_exact": false,
+        "d_switch_Z": 6,
+        "d_switch_Z_exact": false
+      }
+    },
+    "elapsed_s": 97.5
+  },
+  {
+    "family": "Koszul-6D-460 (Z_23)",
+    "L": 23,
+    "n": 460,
+    "k": 20,
+    "shifts": [
+      1,
+      3,
+      5,
+      7,
+      2,
+      4
+    ],
+    "c4_X": 0,
+    "c4_Z": 0,
+    "metacheck_ranks": {
+      "M_X1": 110,
+      "M_X2": 22,
+      "M_Z1": 110,
+      "M_Z2": 22
+    },
+    "crt_20x_root": {
+      "root": "Golay [[23,1,7]]",
+      "n_IX": 110,
+      "n_IZ": 110
+    },
+    "slice_4d_to_6d_bridges": {
+      "c3=|+>, c1=|0>": {
+        "n_IX": 154,
+        "n_IZ": 154,
+        "d_switch_X": 9,
+        "d_switch_X_exact": false,
+        "d_switch_Z": 12,
+        "d_switch_Z_exact": false
+      },
+      "c3=|0>, c1=|+>": {
+        "n_IX": 66,
+        "n_IZ": 66,
+        "d_switch_X": 3,
+        "d_switch_X_exact": true,
+        "d_switch_Z": 3,
+        "d_switch_Z_exact": true
+      },
+      "c3=|+>, c1=|+>": {
+        "n_IX": 154,
+        "n_IZ": 66,
+        "d_switch_X": 3,
+        "d_switch_X_exact": true,
+        "d_switch_Z": 12,
+        "d_switch_Z_exact": false
+      },
+      "c3=|0>, c1=|0>": {
+        "n_IX": 66,
+        "n_IZ": 154,
+        "d_switch_X": 9,
+        "d_switch_X_exact": false,
+        "d_switch_Z": 3,
+        "d_switch_Z_exact": true
+      },
+      "ancilla_8x_cyclic_C": {
+        "n_IX": 110,
+        "n_IZ": 110,
+        "d_switch_X": 9,
+        "d_switch_X_exact": false,
+        "d_switch_Z": 9,
+        "d_switch_Z_exact": false
+      }
+    },
+    "elapsed_s": 72.82
+  }
+]
