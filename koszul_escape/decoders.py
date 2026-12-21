@@ -136,3 +136,64 @@ def decode_public_simd8_0osd(
         "p50_p99_us": [round(float(p50), 1), round(float(p99), 1)],
         "wall_ms": round(wall_ms, 1),
     }
+
+
+class ExactWt2LookupDecoder:
+    """
+    Certified Exact Weight-<=2 Syndrome Lookup Decoder D_2(H e) = L e for circuits
+    with proven exact d_circ >= 5 (zero logical collisions across all patterns |e| <= 2).
+    Keys are full lossless bit-packed syndromes (ceil(m/8) bytes -> ZERO hash collisions).
+    Unmatched syndromes (|e| >= 3) fall back cleanly to any downstream decoder (e.g. Simd8).
+    """
+
+    def __init__(self, H_dense: np.ndarray, L_dense: np.ndarray):
+        t0 = time.perf_counter()
+        self.m, self.n = H_dense.shape
+        self.k = L_dense.shape[0]
+        self.n_bytes = (self.m + 7) // 8
+        H_pack = np.packbits(H_dense.T, axis=1)
+        L_int = (L_dense.T @ (1 << np.arange(self.k, dtype=np.uint8))).astype(np.uint8)
+
+        table: dict[bytes, int] = {bytes(self.n_bytes): 0}
+        # Weight 1
+        for i in range(self.n):
+            key = H_pack[i].tobytes()
+            li = int(L_int[i])
+            prev = table.get(key)
+            if prev is not None:
+                assert prev == li, f"Logical collision at weight <= 2 (col {i}): circuit has d_circ < 5!"
+            else:
+                table[key] = li
+        # Weight 2
+        for i in range(self.n - 1):
+            xh = np.bitwise_xor(H_pack[i + 1 :], H_pack[i]).tobytes()
+            xl = np.bitwise_xor(L_int[i + 1 :], L_int[i])
+            nb = self.n_bytes
+            for off in range(self.n - 1 - i):
+                key = xh[off * nb : (off + 1) * nb]
+                li = int(xl[off])
+                prev = table.get(key)
+                if prev is not None:
+                    assert prev == li, f"Logical collision at weight <= 4 (pair {i},{i+1+off}): circuit has d_circ < 5!"
+                else:
+                    table[key] = li
+
+        self.table = table
+        self.build_time_s = round(time.perf_counter() - t0, 3)
+        self.n_unique_syndromes = len(table)
+
+    def lookup_batch(self, dets: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Returns (hit_mask [N bool], logical_pred [N x k uint8]) for packed lossless syndrome lookup."""
+        n_shots = dets.shape[0]
+        packed = np.packbits(dets, axis=1).tobytes()
+        nb = self.n_bytes
+        tab = self.table
+        hit = np.zeros(n_shots, dtype=bool)
+        pred_int = np.zeros(n_shots, dtype=np.uint8)
+        for s in range(n_shots):
+            val = tab.get(packed[s * nb : (s + 1) * nb])
+            if val is not None:
+                hit[s] = True
+                pred_int[s] = val
+        pred_bits = ((pred_int[:, None] >> np.arange(self.k, dtype=np.uint8)) & 1).astype(np.uint8)
+        return hit, pred_bits

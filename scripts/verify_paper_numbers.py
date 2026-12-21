@@ -129,8 +129,22 @@ def main():
     assert h_map[("SD6", 2e-3, 32)]["codes"]["Koszul-186"]["combined_fails"] == 50
     assert h_map[("SI1000", 2e-3, 32)]["codes"]["MS-96"]["combined_fails"] == 200
     assert h_map[("SI1000", 2e-3, 32)]["codes"]["Koszul-174"]["combined_fails"] == 83
+    # Verify exact aggregate block & logical-qubit-round counts (940,000 blocks, 203.52M logical-qubit rounds!)
+    tot_blks = sum(r["total_shots_ZX"] * len(r["codes"]) for r in v22h["highstat_showdown"])
+    tot_q_rnds = sum(r["total_shots_ZX"] * len(r["codes"]) * 6 * r["R"] for r in v22h["highstat_showdown"])
+    assert tot_blks == 940000 and tot_q_rnds == 203520000
 
-    print("[PASS] ALL v0.2.2 HEADLINE NUMBERS VERIFIED AGAINST RAW OPEN JSON DATASETS!")
+    # 10. v0.2.3 Certified ExactWt2LookupDecoder (D_2 + Simd8) -> 0/2.40M wt-2 fails, cubic O(p^3) crossover & wt-5 serialized witnesses
+    v23 = json.loads((DATA / "v023_exact_wt2_cubic_decoder.json").read_text(encoding="utf-8"))
+    for b in ("Z", "X"):
+        assert v23["exact_wt2_lookup_tables"][b]["all_wt2_active_fails"] == 0
+        assert v23["exact_wt2_lookup_tables"][b]["all_wt2_pairs_verified"] == 1200475
+        assert v23["wt5_serialized_witnesses"][b]["weight"] == 5 and len(v23["wt5_serialized_witnesses"][b]["dem_col_indices"]) == 5
+    p1e4 = v23["mc_cubic_scaling_showdown"][0]
+    assert p1e4["p"] == 1e-4 and p1e4["2flag_D2_plus_Simd8_blk_fails"] == 27 and p1e4["1flag_22cx_Simd8_blk_fails"] == 35
+    assert v23["slopes"]["2flag_D2_plus_Simd8_log_slope"] > 2.6
+
+    print("[PASS] ALL v0.2.3 HEADLINE NUMBERS VERIFIED AGAINST RAW OPEN JSON DATASETS!")
 
 
 if __name__ == "__main__":

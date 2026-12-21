@@ -2,6 +2,13 @@
 
 All notable changes to `koszul4d-singleshot-escape` are documented here.
 
+## [0.2.3] - 2026-12-21
+
+### Added & Polished (Certified Exact Weight-2 Lookup Decoder -> Cubic $O(p^3)$ Crossover & Final arXiv Polish)
+- **Certified Exact Weight-$\le 2$ Lookup Decoder (`ExactWt2LookupDecoder` $\mathcal{D}_2$ + `Simd8` fallback):** Added to `koszul_escape/decoders.py` and benchmarked in `scripts/run_v023_exact_wt2_cubic.py`. Exploiting the proven bilateral $d_{\mathrm{circ}}=5^*/5^*$ of `2-Flag + DEPTH8_T8_HODGE`, $\mathcal{D}_2$ builds a lossless 32-byte-key lookup table of `1,188,671` unique syndromes per sector (`37.41 MB` raw payload, `0.6 s` build time), collapsing active weight-2 failures from **`6,231 -> 0 / 2,400,950` (`100.00000%` recovery!)**. Under SD6 Monte Carlo (`p ∈ [1e-4, 1e-3]`), `2-Flag + D_2 + Simd8` shifts the empirical log-log slope from `2.11` (quadratic 1-Flag) to **`2.63`** (cubic $P_L(p) \approx 1.87\times 10^7 p^3$, $c_2 \equiv 0$), crosses below compact 1-Flag at $p = 10^{-4}$ (`3.00e-5` [`27/300k`] vs. `3.89e-5` [`35/300k`], **`1.30x`** lower than 1-Flag and **`3.40x`** lower than 2-Flag `Simd8`-only, `99.52%` $O(1)$ lookup hit rate), with zero high-noise degradation at $p = 10^{-3}$ (`2,722` vs. `2,792` fails).
+- **Serialized Weight-5 Witnesses:** Complete DEM column indices (`[1046, 1068, 1084, 1100, 1204]` in Z, `[679, 687, 693, 703, 1449]` in X) and circuit error mechanisms exported in `data/v023_exact_wt2_cubic_decoder.json` and independently verified in CI.
+- **Precision & Terminology Fixes:** Corrected the aggregate high-statistics simulation count to **`940,000` evaluated memory blocks (`203.52 million` logical-qubit rounds)** across all architectures and noise regimes; standardized phrasing to **`SI1000-inspired circuit-level noise model`**; and cleanly distinguished 3-way single-circuit correlation (`rho_3way`) from the earlier marginal Z×X product estimator.
+
 ## [0.2.2] - 2026-12-21
 
 ### Added & Verified (High-Statistics SOTA vs. Microsoft, Exact Bilateral $d_{\mathrm{circ}}=5^*$, and $d_T=11^*$ Family)

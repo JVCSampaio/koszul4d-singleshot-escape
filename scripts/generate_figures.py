@@ -215,19 +215,19 @@ def make_fig3_dimensional_jumping(s2a: dict, s2b: dict, open_data: dict):
     plt.close(fig)
 
 
-def make_fig4_sustained_and_lowp(v02: dict, v022_h: dict, v022_e: dict):
+def make_fig4_sustained_and_lowp(v02: dict, v022_h: dict, v022_e: dict, v023_d2: dict):
     h_map = {(r["noise_model"], r["p"], r["R"]): r for r in v022_h["highstat_showdown"]}
     lp = v02["part4_qr17_low_p_poly_fit"]
-    mc2 = v022_e["mc_1flag_vs_2flag_sd6"]
+    d2_pts = v023_d2["mc_cubic_scaling_showdown"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.55))
 
-    # Left: High-Statistics Bilateral (Z+X) Pure-Memory Showdown (SD6 & SI1000, W=2, 95% Wilson CIs!)
+    # Left: High-Statistics Bilateral (Z+X) Pure-Memory Showdown (SD6 & SI1000-inspired, W=2, 95% Wilson CIs!)
     regimes = [
         ("SD6\n$10^{-3}, R=32$\n(160k)", ("SD6", 1e-3, 32)),
         ("SD6\n$10^{-3}, R=64$\n(60k)",  ("SD6", 1e-3, 64)),
         ("SD6\n$2\\times 10^{-3}, R=32$\n(40k)", ("SD6", 2e-3, 32)),
-        ("SI1000\n$2\\times 10^{-3}, R=32$\n(20k)", ("SI1000", 2e-3, 32)),
+        ("SI1000-insp.\n$2\\times 10^{-3}, R=32$\n(20k)", ("SI1000", 2e-3, 32)),
     ]
     x = np.arange(len(regimes))
     w = 0.25
@@ -267,34 +267,29 @@ def make_fig4_sustained_and_lowp(v02: dict, v022_h: dict, v022_e: dict):
     ax1.set_ylim(4e-9, 3.0e-4)
     ax1.legend(loc="upper left", fontsize=6.8, framealpha=0.92)
 
-    # Right: Low-p Scaling, Converged c2_dem, and 1-Flag (22 CX, d=4*) vs 2-Flag (34 CX, d=5*)
+    # Right: Certified Exact Wt-<=2 Lookup (D_2 + Simd8) -> Cubic O(p^3) Crossover vs 1-Flag!
     pts = lp["points"]
     ps = np.array([r["p"] for r in pts])
-    y_act = np.array([r["combined_active_pL"] for r in pts])
-    y_cps = np.array([r["combined_cult_ps_pL"] for r in pts])
     ub_blk = np.array([1.0 - 0.05 ** (1.0 / max(r["combined_both_ps_n_log"] / 6.0, 1)) for r in pts])
 
-    p2f = np.array([r["p"] for r in mc2])
-    y2_act = np.array([r["variants"]["2flag_hodge_34cx_d5"]["combined_active_pL_log"] for r in mc2])
-    y2_cps = np.array([r["variants"]["2flag_hodge_34cx_d5"]["combined_cult_ps_pL_log"] for r in mc2])
+    pd2 = np.array([r["p"] for r in d2_pts])
+    y_2f_s8 = np.array([r["2flag_Simd8_only_pL_log"] for r in d2_pts])
+    y_2f_d2 = np.array([r["2flag_D2_plus_Simd8_pL_log"] for r in d2_pts])
+    y_1f_s8 = np.array([r["1flag_22cx_Simd8_pL_log"] for r in d2_pts])
 
-    c2_fit, c3_fit = lp["nnls_poly_fit"]["c2"], lp["nnls_poly_fit"]["c3"]
-    p_fine = np.geomspace(9e-5, 1.1e-3, 100)
-    y_fit = c2_fit * p_fine**2 + c3_fit * p_fine**3
-
-    ax2.loglog(ps, y_act, "o", color="#2471a3", markersize=6.0, label=r"1-Flag Active (22 CX, $d=4^*$; $c_2^{\rm DEM}\!\approx\!2779$)")
-    ax2.loglog(p_fine, y_fit, "-", color="#2471a3", alpha=0.72, lw=1.4, label=r"NNLS Fit: $2.5\times 10^3 p^2 + 2.5\times 10^6 p^3$")
-    ax2.loglog(p2f, y2_act, "^--", color="#c0392b", markersize=6.0, label=r"2-Flag Active (34 CX, $d=5^*$ bilateral)")
-    ax2.loglog(ps, y_cps, "s-", color="#1e8449", markersize=5.2, label="1-Flag Stage-1 PS")
-    ax2.loglog(p2f, y2_cps, "D--", color="#d35400", markersize=5.2, label="2-Flag Stage-1 PS (3.1x lower at $10^{-3}$)")
+    ax2.loglog(pd2, y_2f_s8, "^--", color="#c0392b", markersize=6.0, label=r"2-Flag + Simd8 only (34 CX, $d=5^*$)")
+    ax2.loglog(pd2, y_1f_s8, "o-", color="#2471a3", markersize=5.8, label=r"1-Flag + Simd8 (22 CX, $d=4^*$; slope 2.11)")
+    ax2.loglog(pd2, y_2f_d2, "D-", color="#8e44ad", markersize=6.2, lw=1.9, label=r"2-Flag + $\mathcal{D}_2$+Simd8 ($c_2\equiv 0$; slope 2.63)")
     ax2.loglog(ps, ub_blk, "v", color="#117a65", markersize=6.5, label="Cult+R1-PS Block 95% UB (0/517k blks)")
-    ax2.annotate("0 / 239,108 blks\n(0 / 1.43M logs)", xy=(1e-4, ub_blk[0]), xytext=(1.9e-4, 2.2e-6),
-                 arrowprops=dict(arrowstyle="->", color="#117a65", lw=1.0), fontsize=7.4, fontweight="bold", color="#117a65")
+    ax2.annotate("Cubic crossover:\n1.30x < 1-Flag\n3.40x < 2F-Simd8!", xy=(1e-4, y_2f_d2[0]), xytext=(2.8e-4, 1.1e-5),
+                 arrowprops=dict(arrowstyle="->", color="#8e44ad", lw=1.1), fontsize=7.2, fontweight="bold", color="#8e44ad")
+    ax2.annotate("0 / 239,108 blks\n(0 / 1.43M logs)", xy=(1e-4, ub_blk[0]), xytext=(1.25e-4, 3.2e-6),
+                 arrowprops=dict(arrowstyle="->", color="#117a65", lw=1.0), fontsize=7.2, fontweight="bold", color="#117a65")
     ax2.set_xlabel("Physical SD6 gate error rate $p$")
     ax2.set_ylabel("End-to-End Combined Logical Error Rate ($Z+X$)")
-    ax2.set_title("(b) 1-Flag ($d=4^*$) vs. 2-Flag ($d=5^*$) & Low-$p$ Audit")
-    ax2.set_ylim(5e-7, 4e-2)
-    ax2.legend(loc="upper left", fontsize=6.4, framealpha=0.92)
+    ax2.set_title(r"(b) Exact $\mathcal{D}_2$+Simd8 Cubic Crossover ($[[17,1,5]]\to$K102)")
+    ax2.set_ylim(2e-6, 4e-2)
+    ax2.legend(loc="upper left", fontsize=6.5, framealpha=0.92)
 
     fig.tight_layout()
     fig.savefig(FIGS / "fig4_sustained_vs_ms96_and_lowp.pdf", bbox_inches="tight")
@@ -310,11 +305,12 @@ def main():
     v02 = json.loads((DATA / "v02_sota_4d_upgrades.json").read_text(encoding="utf-8"))
     v022_h = json.loads((DATA / "v022_highstat_vs_ms96.json").read_text(encoding="utf-8"))
     v022_e = json.loads((DATA / "v022_exact_2flag_and_family.json").read_text(encoding="utf-8"))
+    v023_d2 = json.loads((DATA / "v023_exact_wt2_cubic_decoder.json").read_text(encoding="utf-8"))
 
     make_fig1_t8_scaling(open_data)
     make_fig2_end2end_ft(open_data, qr17_data)
     make_fig3_dimensional_jumping(s2a, s2b, open_data)
-    make_fig4_sustained_and_lowp(v02, v022_h, v022_e)
+    make_fig4_sustained_and_lowp(v02, v022_h, v022_e, v023_d2)
     print("Generated all 4 publication-grade figures (PDF + 300 DPI PNG) in paper/figures/!")
 
 

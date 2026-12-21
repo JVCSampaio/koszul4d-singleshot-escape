@@ -132,13 +132,23 @@ def test_t8_depth8_and_end2end_ft_circuits_deterministic(L, shifts):
         assert undet_f == 0.0
 
         if L == 17:
+            from koszul_escape.decoders import ExactWt2LookupDecoder
+            import json, pathlib
             c2f0, _, _, _, info2 = build_end2end_ft_2flag_escape(L, shifts, basis, 0.0, DZ, DX, use_hodge_t8=True)
             assert info2["cx_ticks"] == 34
             d2f0, o2f0 = c2f0.compile_detector_sampler().sample(shots=16, separate_observables=True)
             assert not np.any(d2f0) and not np.any(o2f0)
             c2f1, act2f, _, _, _ = build_end2end_ft_2flag_escape(L, shifts, basis, 1e-3, DZ, DX, use_hodge_t8=True)
-            _, _, _, undet_2f = extract_active_sector_dem(c2f1.detector_error_model(decompose_errors=False), act2f)
+            H2f, L2f, _, undet_2f = extract_active_sector_dem(c2f1.detector_error_model(decompose_errors=False), act2f)
             assert undet_2f == 0.0
+            # Verify serialized wt-5 witness AND zero logical collisions in ExactWt2LookupDecoder!
+            v23 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "data" / "v023_exact_wt2_cubic_decoder.json").read_text(encoding="utf-8"))
+            H2d, L2d = H2f.toarray().astype(np.uint8), L2f.toarray().astype(np.uint8)
+            w5 = np.zeros(H2d.shape[1], dtype=np.uint8)
+            w5[v23["wt5_serialized_witnesses"][basis]["dem_col_indices"]] = 1
+            assert int(w5.sum()) == 5 and np.all(((H2d @ w5) & 1) == 0) and np.any(((L2d @ w5) & 1) == 1)
+            d2 = ExactWt2LookupDecoder(H2d, L2d)
+            assert d2.n_unique_syndromes == 1188671
 
 
 def test_machine_checkable_milp_witnesses_and_nonclifford_phases():

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, circuits, or theorems in your research, please cite this work."
 type: software
 title: "koszul4d-singleshot-escape: Single-Shot In-Place Escape and Homological Dimensional Jumping in Odd-Length Binomial Koszul qLDPC Codes"
-version: 0.2.2
+version: 0.2.3
 date-released: 2026-12-21
 license: Apache-2.0
 repository-code: "https://github.com/JVCSampaio/koszul4d-singleshot-escape"

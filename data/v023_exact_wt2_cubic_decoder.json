@@ -1,0 +1,330 @@
+{
+  "exact_wt2_lookup_tables": {
+    "Z": {
+      "m_detectors": 256,
+      "n_dem_cols": 1550,
+      "key_bytes": 32,
+      "n_unique_wt_le_2_syndromes": 1188671,
+      "raw_payload_mb": 37.41,
+      "build_time_s": 0.585,
+      "all_wt2_pairs_verified": 1200475,
+      "all_wt2_active_fails": 0,
+      "all_wt2_recovery_pct": 100.0
+    },
+    "X": {
+      "m_detectors": 256,
+      "n_dem_cols": 1550,
+      "key_bytes": 32,
+      "n_unique_wt_le_2_syndromes": 1188671,
+      "raw_payload_mb": 37.41,
+      "build_time_s": 0.625,
+      "all_wt2_pairs_verified": 1200475,
+      "all_wt2_active_fails": 0,
+      "all_wt2_recovery_pct": 100.0
+    }
+  },
+  "wt5_serialized_witnesses": {
+    "Z": {
+      "weight": 5,
+      "dem_col_indices": [
+        1046,
+        1068,
+        1084,
+        1100,
+        1204
+      ],
+      "mechanisms": [
+        {
+          "active_dem_col": 1046,
+          "active_detectors": [
+            153,
+            154,
+            155,
+            156,
+            157,
+            161,
+            163,
+            164,
+            169
+          ],
+          "logical_observables": [
+            0
+          ],
+          "prior_at_p1e3": 0.00266116,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 1068,
+          "active_detectors": [
+            153,
+            154,
+            158,
+            160,
+            166,
+            168,
+            170
+          ],
+          "logical_observables": [
+            0
+          ],
+          "prior_at_p1e3": 0.00266116,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 1084,
+          "active_detectors": [
+            153,
+            155,
+            159,
+            160,
+            161,
+            163,
+            165,
+            167
+          ],
+          "logical_observables": [
+            0
+          ],
+          "prior_at_p1e3": 0.00332428,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 1100,
+          "active_detectors": [
+            153,
+            157,
+            159,
+            165,
+            167,
+            169
+          ],
+          "logical_observables": [
+            0
+          ],
+          "prior_at_p1e3": 0.00266116,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 1204,
+          "active_detectors": [
+            156,
+            158,
+            164,
+            166,
+            168,
+            170
+          ],
+          "logical_observables": [
+            0
+          ],
+          "prior_at_p1e3": 0.00266116,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        }
+      ]
+    },
+    "X": {
+      "weight": 5,
+      "dem_col_indices": [
+        679,
+        687,
+        693,
+        703,
+        1449
+      ],
+      "mechanisms": [
+        {
+          "active_dem_col": 679,
+          "active_detectors": [
+            129,
+            130,
+            147,
+            148,
+            150,
+            153,
+            158,
+            161
+          ],
+          "logical_observables": [
+            4
+          ],
+          "prior_at_p1e3": 0.00053333,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 687,
+          "active_detectors": [
+            129,
+            144,
+            145,
+            147,
+            150,
+            152,
+            155,
+            158,
+            160
+          ],
+          "logical_observables": [
+            4
+          ],
+          "prior_at_p1e3": 0.00053333,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 693,
+          "active_detectors": [
+            130,
+            132,
+            145,
+            148,
+            150,
+            151,
+            153,
+            156,
+            158,
+            160
+          ],
+          "logical_observables": [
+            4
+          ],
+          "prior_at_p1e3": 0.00053333,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 703,
+          "active_detectors": [
+            132,
+            150,
+            151,
+            153,
+            156,
+            161
+          ],
+          "logical_observables": [
+            4
+          ],
+          "prior_at_p1e3": 0.00053333,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        },
+        {
+          "active_dem_col": 1449,
+          "active_detectors": [
+            144,
+            152,
+            153,
+            155,
+            158
+          ],
+          "logical_observables": [
+            4
+          ],
+          "prior_at_p1e3": 0.00119929,
+          "circuit_location_summary": "CircuitErrorLocation {"
+        }
+      ]
+    }
+  },
+  "mc_cubic_scaling_showdown": [
+    {
+      "p": 0.0001,
+      "shots_per_basis": 150000,
+      "total_blocks_ZX": 300000,
+      "2flag_D2_plus_Simd8_pL_log": 3e-05,
+      "2flag_D2_plus_Simd8_blk_fails": 27,
+      "2flag_D2_hit_rates": {
+        "Z": 0.99538,
+        "X": 0.99512
+      },
+      "2flag_D2_hit_wt3plus_collision_fails": 3,
+      "2flag_D2_fallback_fails": 24,
+      "2flag_Simd8_only_pL_log": 0.00010222222222222222,
+      "2flag_Simd8_only_blk_fails": 92,
+      "1flag_22cx_Simd8_pL_log": 3.888888888888889e-05,
+      "1flag_22cx_Simd8_blk_fails": 35,
+      "gain_D2_vs_2flag_Simd8": 3.41,
+      "gain_D2_vs_1flag_22cx": 1.3
+    },
+    {
+      "p": 0.0002,
+      "shots_per_basis": 120000,
+      "total_blocks_ZX": 240000,
+      "2flag_D2_plus_Simd8_pL_log": 0.0002236111111111111,
+      "2flag_D2_plus_Simd8_blk_fails": 154,
+      "2flag_D2_hit_rates": {
+        "Z": 0.97034,
+        "X": 0.96928
+      },
+      "2flag_D2_hit_wt3plus_collision_fails": 10,
+      "2flag_D2_fallback_fails": 144,
+      "2flag_Simd8_only_pL_log": 0.00038055555555555553,
+      "2flag_Simd8_only_blk_fails": 266,
+      "1flag_22cx_Simd8_pL_log": 0.00012361111111111112,
+      "1flag_22cx_Simd8_blk_fails": 82,
+      "gain_D2_vs_2flag_Simd8": 1.7,
+      "gain_D2_vs_1flag_22cx": 0.55
+    },
+    {
+      "p": 0.0003,
+      "shots_per_basis": 80000,
+      "total_blocks_ZX": 160000,
+      "2flag_D2_plus_Simd8_pL_log": 0.0006166666666666666,
+      "2flag_D2_plus_Simd8_blk_fails": 282,
+      "2flag_D2_hit_rates": {
+        "Z": 0.92219,
+        "X": 0.91927
+      },
+      "2flag_D2_hit_wt3plus_collision_fails": 14,
+      "2flag_D2_fallback_fails": 268,
+      "2flag_Simd8_only_pL_log": 0.0009104166666666666,
+      "2flag_Simd8_only_blk_fails": 422,
+      "1flag_22cx_Simd8_pL_log": 0.00023541666666666665,
+      "1flag_22cx_Simd8_blk_fails": 109,
+      "gain_D2_vs_2flag_Simd8": 1.48,
+      "gain_D2_vs_1flag_22cx": 0.38
+    },
+    {
+      "p": 0.0005,
+      "shots_per_basis": 60000,
+      "total_blocks_ZX": 120000,
+      "2flag_D2_plus_Simd8_pL_log": 0.0022944444444444444,
+      "2flag_D2_plus_Simd8_blk_fails": 771,
+      "2flag_D2_hit_rates": {
+        "Z": 0.76863,
+        "X": 0.77095
+      },
+      "2flag_D2_hit_wt3plus_collision_fails": 15,
+      "2flag_D2_fallback_fails": 756,
+      "2flag_Simd8_only_pL_log": 0.0027,
+      "2flag_Simd8_only_blk_fails": 916,
+      "1flag_22cx_Simd8_pL_log": 0.0009277777777777778,
+      "1flag_22cx_Simd8_blk_fails": 294,
+      "gain_D2_vs_2flag_Simd8": 1.18,
+      "gain_D2_vs_1flag_22cx": 0.4
+    },
+    {
+      "p": 0.001,
+      "shots_per_basis": 40000,
+      "total_blocks_ZX": 80000,
+      "2flag_D2_plus_Simd8_pL_log": 0.013266666666666666,
+      "2flag_D2_plus_Simd8_blk_fails": 2722,
+      "2flag_D2_hit_rates": {
+        "Z": 0.3605,
+        "X": 0.36097
+      },
+      "2flag_D2_hit_wt3plus_collision_fails": 26,
+      "2flag_D2_fallback_fails": 2696,
+      "2flag_Simd8_only_pL_log": 0.0135625,
+      "2flag_Simd8_only_blk_fails": 2792,
+      "1flag_22cx_Simd8_pL_log": 0.004720833333333334,
+      "1flag_22cx_Simd8_blk_fails": 908,
+      "gain_D2_vs_2flag_Simd8": 1.02,
+      "gain_D2_vs_1flag_22cx": 0.36
+    }
+  ],
+  "slopes": {
+    "2flag_D2_plus_Simd8_log_slope": 2.631,
+    "1flag_22cx_Simd8_log_slope": 2.105,
+    "cubic_nnls_c3": 18733929.10822443,
+    "cubic_nnls_c4": 0.0
+  },
+  "elapsed_s": 94.8
+}
