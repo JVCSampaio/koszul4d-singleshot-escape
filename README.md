@@ -1,15 +1,27 @@
-# `koszul4d-singleshot-escape`
+# Koszul4D Single-Shot Escape
 
 [![CI Verification](https://github.com/JVCSampaio/koszul4d-singleshot-escape/actions/workflows/ci.yml/badge.svg)](https://github.com/JVCSampaio/koszul4d-singleshot-escape/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-**Single-Shot In-Place Escape and Homological Dimensional Jumping in Odd-Length 3D, 4D, and 6D Binomial Koszul qLDPC Codes**
+What happens to error protection when a quantum state moves between codes? This project studies two ways to make that transition in 3D, 4D and 6D Koszul codes. In-place escape reuses the data qubits. Dimensional jumping connects codes of different dimensions.
 
-This repository provides open-source verification code, exact HiGHS MILP + lossless 128-bit MITM distance certificates, pre-generated Stim 1.16 circuit and Detector Error Model (`.stim` / `.dem`) benchmarks, and REVTeX 4.2 preprint source (`v0.2.4`, camera-ready for arXiv) for:
+Start with the [open verification suite](#verify-the-results). It includes X- and Z-sector distance certificates, Stim circuits and detector error models. The [proposed blind benchmark](#separate-proposal-for-a-blind-benchmark-of-a-proprietary-decoder) uses a separate, unpublished decoder.
 
 > **João Vitor Sampaio**, *"Single-Shot In-Place Escape and Homological Dimensional Jumping in Odd-Length Binomial Koszul qLDPC Codes"* (December 2026).
 
----
+## Verify the results
+
+From the repository root, install the development dependencies and check the paper’s reported values.
+
+```bash
+pip install -e ".[dev]"
+python scripts/verify_paper_numbers.py
+pytest -v tests/test_suite.py
+python scripts/reproduce_all.py --fast
+python scripts/generate_figures.py
+```
+
+All pre-generated Stim circuits and Detector Error Models (`.stim` / `.dem`) are published in [`circuits/`](circuits/README.md), and all verified open JSON certificates and benchmark datasets are in [`data/`](data/).
 
 ## Results and open-source verification
 
@@ -58,20 +70,6 @@ Evaluated in Stim 1.16 circuit-level simulations under **identical** Depth-8 zer
 ![End-to-End FT Flagged Cultivation](paper/figures/fig2_end2end_ft_cultivation.png)
 ![Homological Dimensional Jumping](paper/figures/fig3_dimensional_jumping_tower.png)
 ![High-Stat Pure Memory vs MS 96 and 1-Flag vs 2-Flag Audit](paper/figures/fig4_sustained_vs_ms96_and_lowp.png)
-
----
-
-## Quickstart & Exact Reproduction
-
-```bash
-pip install -e ".[dev]"
-python scripts/verify_paper_numbers.py
-pytest -v tests/test_suite.py
-python scripts/reproduce_all.py --fast
-python scripts/generate_figures.py
-```
-
-All pre-generated Stim circuits and Detector Error Models (`.stim` / `.dem`) are published in [`circuits/`](circuits/README.md), and all verified open JSON certificates and benchmark datasets are in [`data/`](data/).
 
 ---
 
